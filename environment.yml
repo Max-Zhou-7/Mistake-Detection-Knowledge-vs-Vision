@@ -1,0 +1,19 @@
+# Base env for this project. Build on Explorer with slurm/build_env.sbatch (do not build on a login node).
+# GPU packages (torch cu126 etc.) are in requirements-gpu.txt and installed by the same job.
+name: mdkv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - ffmpeg
+  - pip:
+      - numpy
+      - pandas
+      - pyyaml
+      - scikit-learn
+      - tqdm
+      - opencv-python-headless
+      - av
+      - decord
+      - huggingface_hub
