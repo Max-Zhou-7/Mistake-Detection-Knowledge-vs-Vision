@@ -1,0 +1,65 @@
+# CLAUDE.md
+
+## Project
+Study how much, and what kind of, prior knowledge a video-language model (VLM) needs to detect procedural mistakes. Keep the model and videos fixed, vary only the text knowledge in the prompt, and split results by mistake tag.
+
+## Environment
+- Cluster: Northeastern Explorer HPC, Slurm, H200 GPUs. Username: zhou.zilu.
+- Submit GPU jobs with sbatch; never run heavy jobs on login nodes.
+- Workflow: edit locally, sync via GitHub, pull on cluster.
+- PROJECT_ROOT=/projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision (persistent lab storage).
+- /projects/MCADS is shared lab storage: check free space before downloading large data. If space is tight, put EgoPER videos on /scratch/zhou.zilu/egoper (purged regularly, but can be downloaded again) and symlink them into $PROJECT_ROOT/data.
+- /home is full (75 GB quota): never write data, model weights or caches to /home. Use HF_HOME=/scratch/zhou.zilu/hf_cache and keep pip/conda caches on scratch.
+- Use a new conda env for this project (do not modify the `aria` env). Create it with `--prefix` under $PROJECT_ROOT and keep an `environment.yml` in the repo.
+
+## Data: EgoPER
+- Official repo: https://github.com/robert80203/EgoPER_official (no public download links; access by email request, see First tasks). Field notes: `docs/egoper_format.md`.
+- 5 cooking tasks: coffee, tea, oatmeal, pinwheels, quesadilla. Recorded with HoloLens2.
+- Files: `annotation.json` (timestamps, step names, step descriptions, action types incl. error type), `{task}_videos.zip`, `training.txt` / `validation.txt` / `test.txt`, `trim_start_end.txt`, `active_object.json`, `{task}_other_modalities.zip` (depth, audio, gaze, hands; not needed at first).
+- Expected layout: `$PROJECT_ROOT/data/EgoPER/{task}/trim_videos/` and `frames_10fps/`.
+- Error types in EgoPER: omission, addition, modification, slip, correction.
+- Start with ONE task (tea or coffee) before downloading everything.
+
+## Experiment design
+Question per step clip: "Was this step done correctly? Answer YES or NO."
+
+Knowledge levels (prompt context):
+1. Video only
+2. + task goal
+3. + step list
+4. + key states per step
+5. + precise details (times, amounts, temperatures)
+
+Knowledge text per task lives in `knowledge/{task}.yaml`, one field per level. Written by hand or LLM-drafted then checked by me. Do not invent details not supported by the recipe.
+
+Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: video_id, segment_id, egoper_error_type, tag, unsure, note):
+- `visible`: a person with perfect eyesight who has never seen the task could spot it.
+- `needs_knowledge`: evidence is on screen, but only wrong if you know the rule; once told the rule, judge from video alone.
+- `needs_signals`: even with the rule, cannot judge from frames; needs time, amount, temperature or a hidden state.
+- Rules: ask in order; if torn, pick the earlier tag and set unsure=1; omissions default to needs_knowledge.
+
+Control: use paired correct vs mistaken clips of the same step, to check the model uses the video and not just the text.
+
+## Metrics
+Precision, recall, F1 for mistake=YES; report per knowledge level x tag. Also report a text-only baseline (no video) to measure guessing from the prompt.
+
+## Planned code structure
+- `scripts/download_egoper.sh`
+- `scripts/extract_clips.py`: cut step segments from annotation.json
+- `scripts/prelabel_tags.py`: LLM proposes tags from step descriptions; I verify
+- `scripts/run_vlm.py`: model x level x clip, saves raw outputs to `results/`
+- `scripts/evaluate.py`
+- `slurm/`: sbatch templates
+
+## Working rules for Claude
+- Read the official EgoPER README and annotation format before writing parsing code; do not guess field names.
+- Keep changes small and explain them in plain words.
+- Log every run's config (model, level, task, seed) next to its results.
+- Ask before deleting or overwriting data.
+
+## First tasks
+EgoPER has no public download links. Access is by email request to the authors (see the README), and they reply with a OneDrive link that expires after 2 weeks. Do not try to download until I have that link.
+1. Done: read the official code and document the annotation.json fields in `docs/egoper_format.md`, marking which details are confirmed and which are still unknown.
+2. Blocked on access: download annotation.json, the split files and trim_start_end.txt (no videos yet; ask before downloading videos).
+3. Blocked on access: check `docs/egoper_format.md` against the real file and fill in the unknowns (e.g. the action_type code map).
+4. Blocked on access: count mistake segments per task and error type.
