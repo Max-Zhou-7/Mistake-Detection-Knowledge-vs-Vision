@@ -1,0 +1,135 @@
+# CaptainCook4D annotation format (from the real files)
+
+Source: https://github.com/CaptainCook4D/annotations, commit `a8a920a` (2024-08-06), cloned into
+`external/captaincook4d_annotations/` (8.4 MB, git-ignored). Unlike EgoPER, we have the actual files, so most
+claims below were checked by loading them. The repo's own `ANNOTATIONS.md` is **out of date in places** (see
+"README vs real files" below); trust this doc and the files over it.
+
+Each claim is marked:
+- **[confirmed]**: checked by loading the real file.
+- **[inferred]**: follows from the data, but is not stated anywhere.
+- **[unknown]**: needs the videos, the paper or the authors to settle.
+
+## Overview
+
+| Fact | Value | Status |
+|---|---|---|
+| Recordings | 384 | confirmed |
+| Recipes (activities) | 24, with 12 to 20 recordings each | confirmed |
+| People / environments | 8 `person_id`s / 10 `environment`s | confirmed |
+| Recordings with at least one error step | 220 (the other 164 are fully normal) | confirmed |
+| Step segments (rows) | 5,700, of which 1,964 have errors | confirmed |
+| Total video length | 94.5 h (mean 14.8 min, max 41.2 min per recording), from `metadata/video_information.csv` | confirmed |
+| Step length | median 35 s, 90th percentile 118 s, min 1 s | confirmed |
+| Times unit | seconds from the start of the recording video (matches durations in `video_information.csv`) | inferred |
+
+Recording id is `"<activity_id>_<take>"`, e.g. `"1_7"`; the prefix always equals `activity_id` [confirmed].
+Step ids are **global** across all recipes (350 unique ids, matching `step_idx_description.json`) [confirmed].
+Step descriptions look like `"<Verb>-<instruction>"`, e.g. `"Pour-Pour 1 egg into the ramekin cup"`, with
+inconsistent spaces around the dash [confirmed].
+
+## The file to use: `annotation_json/error_annotations.json`
+
+This is the only file with error **categories** and **descriptions**.
+
+```
+error_annotations.json                    # list, one item per recording (384)               [confirmed]
+└── {
+      "recording_id": "1_10",
+      "activity_id": 1,                   # int                                               [confirmed]
+      "is_error": bool,                   # == any step has errors (0 mismatches)             [confirmed]
+      "step_annotations": [               # in the order performed                            [confirmed]
+        {
+          "step_id": int,                 # global step id                                    [confirmed]
+          "description": str,             # recipe text for the step                          [confirmed]
+          "start_time": float|int,        # seconds; -1 if the step has no segment            [confirmed]
+          "end_time":   float|int,        # -1 exactly when start_time is -1                  [confirmed]
+          "errors": [                     # key PRESENT ONLY on error steps (1,964)           [confirmed]
+            {"tag": str, "description": str}   # tag = one of the 8 categories below          [confirmed]
+          ],
+          "modified_description": str     # optional (1,348 steps): what was actually done    [confirmed key]
+        }, ...
+      ]
+    }
+```
+
+Step order and times are identical to `complete_step_annotations.json` and `step_annotations.json`
+(0 mismatches) [confirmed]. So a step can be joined across files by `(recording_id, position in list)`.
+
+### Error categories
+
+From `error_category_idx.json` [confirmed]: Preparation 0, Measurement 1, Order 2, Timing 3, Technique 4,
+Temperature 5, Missing Step 6, Other 7.
+
+Counts of error tags (a step can carry several) [confirmed]:
+
+| Tag | Count |
+|---|---|
+| Order Error | 795 |
+| Technique Error | 502 |
+| Preparation Error | 410 |
+| Measurement Error | 331 |
+| Missing Step | 285 |
+| Timing Error | 177 |
+| Temperature Error | 66 |
+| Other | 8 |
+
+Tags per error step: 1 tag on 1,432 steps, 2 on 458, 3 on 70, 4 on 4 [confirmed]. The most common pairs are
+Order+Technique (111), Measurement+Order (79) and Order+Preparation (77). 22 steps list the same tag twice
+[confirmed]; dedupe when counting steps per category.
+
+Error steps per recipe range from 27 (Microwave French Toast) to 179 (Scrambled Eggs) [confirmed].
+
+### Missing steps and `-1` times
+
+- 287 steps have `start_time == end_time == -1` [confirmed].
+- 281 of these carry a `Missing Step` tag. The other 6 have **no errors**, e.g. `18_3` step 195 "Top with more
+  parmesan if desired": probably optional steps that were skipped without counting as an error [inferred].
+- 4 `Missing Step` steps **do** have real times [confirmed]; what that means is **unknown** (check in the video).
+
+**What this means for us:** as with EgoPER omissions, a missing step usually has no clip. `extract_clips.py` must
+skip `-1` steps and handle omissions with a different unit (the gap where the step should be, or the whole video).
+
+### Notes for the mistake tags
+
+These are first impressions for `prelabel_tags.py`, not decisions [inferred]:
+- Order Error is the most common tag, but whether a step is out of order depends on what came before, so a
+  single-step clip may not show it. It may need neighbouring steps or the step list in the prompt.
+- Timing and Temperature errors look like `needs_signals` candidates. Their descriptions say things like
+  "Microwaved for 10 secs instead of 30 seconds".
+- `modified_description` and `errors[].description` describe what went wrong in words; they are useful for
+  pre-labelling tags but must **never** go into the VLM prompt.
+
+## Other files
+
+| File | Content | Status |
+|---|---|---|
+| `annotation_json/complete_step_annotations.json` | dict `recording_id -> {recording_id, activity_id, activity_name, person_id, environment, steps:[{step_id, start_time, end_time, description, has_errors}]}`. **No error tags.** | confirmed |
+| `annotation_json/step_annotations.json` | dict `recording_id -> {recording_id, steps:[...]}`, same steps as above | confirmed |
+| `annotation_json/recording_id_step_idx.json` | dict `recording_id -> [step_id, ...]` in performed order, repeats kept | confirmed |
+| `annotation_json/activity_idx_step_idx.json` | dict `activity_id -> [step_id, ...]`. It is **all recordings' step lists concatenated** (activity 1: 216 items, 12 unique), not the recipe's step list | confirmed |
+| `annotation_json/step_idx_description.json` | dict `step_id (str) -> description` (350) | confirmed |
+| `annotation_csv/error_annotations.csv` | one row per step (5,700); 8 category columns (0/1), each followed by a column **all named `error_description`** | confirmed; use the JSON instead |
+| `annotation_csv/*.csv` (others) | CSV copies of the JSON files | confirmed |
+| `metadata/video_information.csv` | `recording_id, environment_id, person_id, duration(min), duration(sec)` | confirmed |
+| `metadata/average_segment_length.csv` | `activity_id, activity_name, average_segment_length` (no header row) | confirmed |
+| `task_graphs/<recipe>.json` | `{"steps": {node_id: description}, "edges": [[a, b], ...]}` with node 0 = START. Node ids are **local** to the graph, not global step ids | confirmed |
+| task graph edge direction | `[a, b]` means a comes before b (e.g. coffee: "transfer grounds" → "pour water to wet grounds") | inferred |
+| `data_splits/{environment,person,recordings}_data_split_{combined,normal}.json` | `{"train": [recording_id, ...], "val": [...], "test": [...]}`. `combined` = all 384, `normal` = the 164 normal ones | confirmed |
+| `data_splits/recipes_data_split_*.json` | **empty** (train/val/test all length 0) | confirmed |
+
+## README vs real files
+
+`ANNOTATIONS.md` in the repo disagrees with the files in these places [confirmed]:
+- `complete_step_annotations.json`: README says it has `person`, `is_error` and `step_annotations` with `errors`.
+  The real file has `person_id`, no `is_error`, a `steps` list, and no error tags at all.
+- CSV file names: README says `activity_id_step_id_mapping.csv`; the real file is `activity_idx_step_idx.csv`.
+- `average_segment_length.csv` has no header row, though the README lists column names.
+
+## Unknown, to check later
+
+1. How video files are named and laid out, and whether times are relative to the raw or a trimmed video
+   (needs the videos; see the download step).
+2. Which camera views exist (the paper mentions GoPro and HoloLens2) and which one the times refer to.
+3. What the 4 `Missing Step` steps with real times are.
+4. Whether `Order Error` is attached to the moved step, the step it displaced, or both.
