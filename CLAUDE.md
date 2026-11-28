@@ -3,16 +3,30 @@
 ## Project
 Study how much, and what kind of, prior knowledge a video-language model (VLM) needs to detect procedural mistakes. Keep the model and videos fixed, vary only the text knowledge in the prompt, and split results by mistake tag.
 
-## Environment
-- Cluster: Northeastern Explorer HPC, Slurm, H200 GPUs. Username: zhou.zilu.
-- Submit GPU jobs with sbatch; never run heavy jobs on login nodes.
-- Workflow: edit locally, sync via GitHub, pull on cluster.
-- PROJECT_ROOT=/projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision (persistent lab storage).
-- /projects/MCADS is shared lab storage: check free space before downloading large data. If space is tight, put EgoPER videos on /scratch/zhou.zilu/egoper (purged regularly, but can be downloaded again) and symlink them into $PROJECT_ROOT/data.
-- /home is full (75 GB quota): never write data, model weights or caches to /home. Use HF_HOME=/scratch/zhou.zilu/hf_cache and keep pip/conda caches on scratch.
-- Use a new conda env for this project (do not modify the `aria` env). Create it with `--prefix` under $PROJECT_ROOT and keep an `environment.yml` in the repo.
+## How to run things
+- Repo: git@github.com:Max-Zhou-7/Mistake-Detection-Knowledge-vs-Vision.git (branch `main`).
+- Code is edited here on the laptop, pushed to GitHub, then pulled on Explorer.
+- Run cluster commands through SSH: `ssh explorer "cd /projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision && <cmd>"`
+- PROJECT_ROOT=/projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision (the cluster checkout).
+- Conda env: `mdkv` (at /projects/MCADS/zilu/envs/mdkv). Activate with `source ~/.bashrc; conda activate mdkv`.
+- Logs: `logs/<jobname>_<jobid>.log`.
 
-## Data: EgoPER
+## Cluster rules (Northeastern Explorer)
+- Never run heavy work on login nodes: no installs, downloads, extraction or model runs. Use `sbatch`, or one-shot `srun -p short ... <command>`.
+- Never paste commands after `srun --pty bash`; use batch jobs or one-shot srun.
+- Check `squeue -u zhou.zilu` before resubmitting a job.
+- GPU partition `gpu`, 8 h limit. Use A100 (H200 is often unavailable; avoid V100/T4).
+- torch must be the CUDA 12.6 build (`+cu126`).
+- HF_HOME=/scratch/zhou.zilu/hf_cache. Scratch is wiped the first Tuesday of each month; only re-creatable data goes there.
+- /home is full (75 GB quota): never write data, weights or caches there; keep pip/conda caches on scratch.
+- /projects/MCADS is shared lab storage: check free space before large downloads. Do not modify the `aria` env.
+
+## Data: CaptainCook4D (main dataset)
+- Annotations: https://github.com/CaptainCook4D/annotations (cloned into `external/`, which is git-ignored). Field notes: `docs/captaincook4d_format.md`.
+- Egocentric cooking recordings of many recipes, with normal and mistaken recordings and step-level error labels.
+- Check `docs/captaincook4d_format.md` for what is confirmed before writing parsing code. Ask before downloading videos.
+
+## Data: EgoPER (second dataset, pending access)
 - Official repo: https://github.com/robert80203/EgoPER_official (no public download links; access by email request, see First tasks). Field notes: `docs/egoper_format.md`.
 - 5 cooking tasks: coffee, tea, oatmeal, pinwheels, quesadilla. Recorded with HoloLens2.
 - Files: `annotation.json` (timestamps, step names, step descriptions, action types incl. error type), `{task}_videos.zip`, `training.txt` / `validation.txt` / `test.txt`, `trim_start_end.txt`, `active_object.json`, `{task}_other_modalities.zip` (depth, audio, gaze, hands; not needed at first).
@@ -32,7 +46,7 @@ Knowledge levels (prompt context):
 
 Knowledge text per task lives in `knowledge/{task}.yaml`, one field per level. Written by hand or LLM-drafted then checked by me. Do not invent details not supported by the recipe.
 
-Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: video_id, segment_id, egoper_error_type, tag, unsure, note):
+Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: dataset, video_id, segment_id, dataset_error_type, tag, unsure, note):
 - `visible`: a person with perfect eyesight who has never seen the task could spot it.
 - `needs_knowledge`: evidence is on screen, but only wrong if you know the rule; once told the rule, judge from video alone.
 - `needs_signals`: even with the rule, cannot judge from frames; needs time, amount, temperature or a hidden state.
@@ -44,21 +58,26 @@ Control: use paired correct vs mistaken clips of the same step, to check the mod
 Precision, recall, F1 for mistake=YES; report per knowledge level x tag. Also report a text-only baseline (no video) to measure guessing from the prompt.
 
 ## Planned code structure
-- `scripts/download_egoper.sh`
-- `scripts/extract_clips.py`: cut step segments from annotation.json
+- `scripts/download_{dataset}.sh`
+- `scripts/extract_clips.py`: cut step segments from the dataset annotations
 - `scripts/prelabel_tags.py`: LLM proposes tags from step descriptions; I verify
 - `scripts/run_vlm.py`: model x level x clip, saves raw outputs to `results/`
 - `scripts/evaluate.py`
 - `slurm/`: sbatch templates
 
 ## Working rules for Claude
-- Read the official EgoPER README and annotation format before writing parsing code; do not guess field names.
+- Read the dataset's official README and annotation format before writing parsing code; do not guess field names.
 - Keep changes small and explain them in plain words.
 - Log every run's config (model, level, task, seed) next to its results.
 - Ask before deleting or overwriting data.
 
 ## First tasks
-EgoPER has no public download links. Access is by email request to the authors (see the README), and they reply with a OneDrive link that expires after 2 weeks. Do not try to download until I have that link.
+CaptainCook4D (now):
+1. Clone the annotations and document them in `docs/captaincook4d_format.md` (confirmed / inferred / unknown).
+2. Find the video sizes; ask before downloading any.
+3. Count mistake segments per recipe and error type.
+
+EgoPER (blocked): no public download links. Access is by email request to the authors (see the README), and they reply with a OneDrive link that expires after 2 weeks. Do not try to download until I have that link.
 1. Done: read the official code and document the annotation.json fields in `docs/egoper_format.md`, marking which details are confirmed and which are still unknown.
 2. Blocked on access: download annotation.json, the split files and trim_start_end.txt (no videos yet; ask before downloading videos).
 3. Blocked on access: check `docs/egoper_format.md` against the real file and fill in the unknowns (e.g. the action_type code map).
