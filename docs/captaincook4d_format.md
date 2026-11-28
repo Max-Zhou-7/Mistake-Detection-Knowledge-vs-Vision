@@ -126,6 +126,23 @@ These are first impressions for `prelabel_tags.py`, not decisions [inferred]:
 - CSV file names: README says `activity_id_step_id_mapping.csv`; the real file is `activity_idx_step_idx.csv`.
 - `average_segment_length.csv` has no header row, though the README lists column names.
 
+## Video sizes (measured 2026-11-28, nothing downloaded)
+
+Links come from `metadata/download_links.json` in https://github.com/CaptainCook4D/downloader (one entry per
+recording, Box `shared/static` URLs). The site publishes no sizes, so each size was read from the
+`Content-Range` header of a 1-byte range request [confirmed for the measured files].
+
+| Stream | Links | Total | Per file | How measured |
+|---|---|---|---|---|
+| `gopro_360p` (.mp4) | 383 (none for `12_6`) | **40.9 GB** | 23 to 287 MB | every link |
+| `hololens_sync_pv_video` (.mp4, 360p) | 335 | **166.6 GB** | 95 MB to 2.2 GB | every link |
+| `gopro_4k` (.mp4) | 363 | **1.81 TB** | 1.1 to 13.9 GB | every link |
+| HoloLens depth/AB/PV-frame zips (raw + sync, 6 kinds) | 277 to 333 each | **about 7.4 TB together** | 0.9 to 15 GB | estimate from 22 to 26 random recordings per kind |
+| HoloLens pose/IMU/spatial .pkl (raw + sync) | 242 to 294 each | about 160 GB together | 1 to 440 MB | same sample |
+
+GoPro 360p is the obvious starting point: the whole set fits in 41 GB. Whether the annotation times are
+aligned to the GoPro or the HoloLens video is still **unknown** (see below).
+
 ## Unknown, to check later
 
 1. How video files are named and laid out, and whether times are relative to the raw or a trimmed video
