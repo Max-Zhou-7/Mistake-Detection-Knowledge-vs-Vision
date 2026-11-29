@@ -140,13 +140,23 @@ recording, Box `shared/static` URLs). The site publishes no sizes, so each size 
 | HoloLens depth/AB/PV-frame zips (raw + sync, 6 kinds) | 277 to 333 each | **about 7.4 TB together** | 0.9 to 15 GB | estimate from 22 to 26 random recordings per kind |
 | HoloLens pose/IMU/spatial .pkl (raw + sync) | 242 to 294 each | about 160 GB together | 1 to 440 MB | same sample |
 
-GoPro 360p is the obvious starting point: the whole set fits in 41 GB. Whether the annotation times are
-aligned to the GoPro or the HoloLens video is still **unknown** (see below).
+GoPro 360p is the obvious starting point: the whole set fits in 41 GB.
+
+## GoPro 360p videos (pilot, 2026-11-29)
+
+From the pilot (recordings 10_6, 10_50, 10_31; frame sheets in `figs/pilot/`):
+- Files are 640x360, 29.97 fps (30000/1001) [confirmed for these 3].
+- The file length equals `duration(sec)` in `video_information.csv` (10_6: 328.36 s both) [confirmed for 10_6].
+- The step times line up with the GoPro 360p video: all 5 clips show the labelled step (inserting toothpicks,
+  toasting the tortilla on a pan, slicing with a knife) [confirmed for 5 clips; assume the same for the rest].
+- Mistakes carry over between steps: 10_50 used a plate instead of a cutting board in step 115, and the plate is
+  still in view in its later "Secure" clip. A clip can show an earlier step's mistake [confirmed for 1 case].
+- Step boundaries are loose: the 10_6 "Place tortilla" clip (0 to 11.5 s) is mostly fetching the cutting board
+  and tortilla bag [confirmed for 1 case].
 
 ## Unknown, to check later
 
-1. How video files are named and laid out, and whether times are relative to the raw or a trimmed video
-   (needs the videos; see the download step).
-2. Which camera views exist (the paper mentions GoPro and HoloLens2) and which one the times refer to.
+1. Whether the HoloLens PV video uses the same time base as the GoPro one (GoPro is confirmed above).
+2. Whether every GoPro 360p file matches its `duration(sec)` (checked for 1 so far).
 3. What the 4 `Missing Step` steps with real times are.
 4. Whether `Order Error` is attached to the moved step, the step it displaced, or both.
