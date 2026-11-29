@@ -8,18 +8,23 @@ Study how much, and what kind of, prior knowledge a video-language model (VLM) n
 - Code is edited here on the laptop, pushed to GitHub, then pulled on Explorer.
 - Run cluster commands through SSH: `ssh explorer "cd /projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision && <cmd>"`
 - PROJECT_ROOT=/projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision (the cluster checkout).
-- Conda env: `mdkv` (at /projects/MCADS/zilu/envs/mdkv). Activate with `source ~/.bashrc; conda activate mdkv`.
-- Logs: `logs/<jobname>_<jobid>.log`.
+- Layout under $PROJECT_ROOT (git-ignored unless noted):
+  - `data/`: datasets (e.g. `data/captaincook4d/`, `data/EgoPER/`)
+  - `envs/mdkv`: the conda env
+  - `cache/`: all caches (`cache/hf` = HF_HOME, `cache/pip`, `cache/conda_pkgs`, `cache/torch`, `cache/xdg`)
+  - `logs/<jobname>_<jobid>.log`: Slurm logs
+  - `figs/`: figures and frames for checking by eye
+- Every sbatch script sources `slurm/env.sh`, which sets these paths and activates the env. By hand: `source ~/.bashrc; conda activate $PROJECT_ROOT/envs/mdkv`.
 
 ## Cluster rules (Northeastern Explorer)
+- **Only read and write inside $PROJECT_ROOT.** No project files, data, envs or caches anywhere else on Explorer (not /home, /scratch, or other /projects/MCADS folders).
 - Never run heavy work on login nodes: no installs, downloads, extraction or model runs. Use `sbatch`, or one-shot `srun -p short ... <command>`.
 - Never paste commands after `srun --pty bash`; use batch jobs or one-shot srun.
 - Check `squeue -u zhou.zilu` before resubmitting a job.
 - GPU partition `gpu`, 8 h limit. Use A100 (H200 is often unavailable; avoid V100/T4).
 - torch must be the CUDA 12.6 build (`+cu126`).
-- HF_HOME=/scratch/zhou.zilu/hf_cache. Scratch is wiped the first Tuesday of each month; only re-creatable data goes there.
-- /home is full (75 GB quota): never write data, weights or caches there; keep pip/conda caches on scratch.
-- /projects/MCADS is shared lab storage: check free space before large downloads. Do not modify the `aria` env.
+- HF_HOME=$PROJECT_ROOT/cache/hf; pip and conda caches also go in `cache/` (/home is full and must not be written to).
+- /projects/MCADS is shared lab storage: check free space with `df -h /projects/MCADS` before large downloads. Do not modify the `aria` env.
 
 ## Data: CaptainCook4D (main dataset)
 - Annotations: https://github.com/CaptainCook4D/annotations (cloned into `external/`, which is git-ignored). Field notes: `docs/captaincook4d_format.md`.

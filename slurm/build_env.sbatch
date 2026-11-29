@@ -5,14 +5,8 @@
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%x_%j.log
-# Builds the mdkv env. Run from the repo root: sbatch slurm/build_env.sbatch
-ENV_PREFIX=/projects/MCADS/zilu/envs/mdkv
-# Keep caches off /home (quota is full).
-export CONDA_PKGS_DIRS=/scratch/zhou.zilu/conda_pkgs
-export PIP_CACHE_DIR=/scratch/zhou.zilu/pip_cache
-mkdir -p "$CONDA_PKGS_DIRS" "$PIP_CACHE_DIR"
-# /etc/bashrc breaks under set -u, so source it before strict mode.
-source ~/.bashrc
+# Builds the mdkv env at $PROJECT_ROOT/envs/mdkv. Run from the repo root: sbatch slurm/build_env.sbatch
+source slurm/env.sh   # sets ENV_PREFIX and the cache dirs, all inside PROJECT_ROOT
 set -euo pipefail
 if [ -d "$ENV_PREFIX" ]; then echo "$ENV_PREFIX already exists; refusing to overwrite"; exit 1; fi
 conda env create --prefix "$ENV_PREFIX" -f environment.yml

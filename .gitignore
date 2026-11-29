@@ -1,3 +1,6 @@
 external/
 logs/
+data/
+envs/
+cache/
 __pycache__/
