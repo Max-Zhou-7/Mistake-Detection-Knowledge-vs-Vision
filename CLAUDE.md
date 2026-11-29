@@ -60,7 +60,7 @@ Knowledge levels (prompt context):
 
 Knowledge text per task lives in `knowledge/{task}.yaml`, one field per level. Written by hand or LLM-drafted then checked by me. Do not invent details not supported by the recipe.
 
-Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: dataset, video_id, segment_id, dataset_error_type, tag, unsure, note):
+Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: dataset, video_id, segment_id, clip, dataset_error_type, tag, unsure, note, status; status is `proposed` until I check a row, then `checked`):
 - `visible`: a person with perfect eyesight who has never seen the task could spot it.
 - `needs_knowledge`: evidence is on screen, but only wrong if you know the rule; once told the rule, judge from video alone.
 - `needs_signals`: even with the rule, cannot judge from frames; needs time, amount, temperature or a hidden state.
