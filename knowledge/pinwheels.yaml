@@ -1,29 +1,31 @@
 # Knowledge levels for CaptainCook4D "Pinwheels" (activity 10).
-# Source: the 19 step descriptions and the task graph in
+# Source: the step descriptions and task graph in
 #   external/captaincook4d_annotations/task_graphs/pinwheels.json (annotations commit a8a920a).
+# The graph has 19 step nodes but 17 distinct steps: "Continue slicing with floss to create 1 more pinwheel"
+# (step 102) appears as 3 nodes. The other 16 steps appear once.
 # Nothing here goes beyond that text. Levels are cumulative: the prompt for level k joins level1..levelk.
-# Numbers (sizes, counts, distances) appear only in level5.
-# Status: DRAFT by Claude, not yet checked by Zilu.
+# Level 2 has only the goal and end product; tools and ingredients first appear in level 3.
+# Numbers (sizes, counts, distances) appear only in level 5.
 task: pinwheels
 dataset: captaincook4d
 activity_id: 10
-status: draft_unchecked
+status: checked
+checked: "2026-11-29, Zilu's review: level 2 cut to goal + end product; level 4 traced to step texts; order note; two knife-cleaning steps told apart"
 
 level1: ""   # video only
 
 level2: |
-  Task goal: the person is making pinwheels. A flour tortilla is spread with nut butter and jelly,
-  rolled into a log, secured with toothpicks, and sliced into pinwheels with floss.
+  Task goal: the person is making pinwheels. The end product is pinwheels placed on a plate.
 
 level3: |
   Recipe steps, in order:
   1. Place a flour tortilla on a cutting board.
   2. Use a butter knife to scoop nut butter from the jar.
   3. Spread nut butter onto the tortilla, leaving the edges uncovered.
-  4. Clean the knife by wiping it with a paper towel.
+  4. Clean the knife by wiping it with a paper towel (first cleaning: after the nut butter, before the jelly).
   5. Use the knife to scoop jelly from the jar.
   6. Spread jelly over the nut butter.
-  7. Clean the knife by wiping it with a paper towel.
+  7. Clean the knife again by wiping it with a paper towel (second cleaning: after the jelly).
   8. Roll the tortilla from one end to the other into a log shape.
   9. Secure the rolled tortilla by inserting toothpicks.
   10. Trim the ends of the tortilla roll with the butter knife.
@@ -34,21 +36,50 @@ level3: |
   15. Pull the floss ends in opposite directions to slice.
   16. Continue slicing with floss to create more pinwheels.
   17. Place the pinwheels on a plate.
+  Steps 1 to 10 must happen in this order. Step 11 (discard the ends) only has to come after step 10;
+  it may happen before, during or after steps 12 to 17. Steps 12 to 17 must happen in this order.
 
+# Each level-4 line names the step(s) it comes from (CaptainCook4D step id: description).
+# Ordering words ("first", "again", "before the jelly") come from the task graph, not from a description.
 level4: |
   What each step should look like when done right:
-  - The tortilla lies on a cutting board.
-  - Nut butter is scooped with a butter knife and spread over the tortilla, with the edges left uncovered.
-  - The knife is wiped clean with a paper towel before it goes into the jelly, and again after the jelly.
-  - Jelly is scooped with the knife and spread on top of the nut butter.
-  - The tortilla is rolled from one end to the other into a log, tight enough that there are no gaps,
+  - The tortilla is on a cutting board.
+  - Nut butter is scooped with a butter knife and spread onto the tortilla, with the edges left uncovered.
+  - The knife is cleaned by wiping it with a paper towel after the nut butter, before the jelly.
+  - Jelly is scooped with the knife and spread over the nut butter.
+  - The knife is cleaned again by wiping it with a paper towel after the jelly.
+  - The tortilla is rolled from one end to the other into a log shape, tight enough to prevent gaps,
     but not so tight that the filling leaks.
-  - Toothpicks are inserted along the roll, spaced apart.
-  - Both ends of the roll are trimmed off with the butter knife, leaving a margin past the last toothpick,
-    and the ends are discarded.
-  - Slicing is done with floss: the floss goes under the roll, across its length, between two toothpicks;
-    its two ends are crossed over the top and pulled in opposite directions.
-  - The finished pinwheels are placed on a plate.
+  - Toothpicks are inserted into the rolled tortilla, spaced apart.
+  - The ends of the roll are trimmed with the butter knife, leaving a margin between the last toothpick
+    and the end of the roll, and the ends are discarded.
+  - Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between
+    toothpicks; its two ends are crossed over the top and pulled in opposite directions.
+  - The pinwheels are placed on a plate.
+# Sources, line by line:
+#   cutting board        115: Place 8-inch flour tortilla on cutting board
+#   nut butter           113: Use a butter knife to scoop nut butter from the jar
+#                        112: Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges
+#   first cleaning       118: Clean the knife by wiping it with a paper towel   (+ graph: after 112, before 111)
+#   jelly                111: Use the knife to scoop jelly from the jar
+#                        107: Spread jelly over the nut butter
+#   second cleaning      104: Clean the knife by wiping with a paper towel      (+ graph: after 107, before 116)
+#   roll                 116: Roll the tortilla from one end to the other into a log shape, about 1.5 inches
+#                             thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks
+#   toothpicks           110: Secure the rolled tortilla by inserting 5 toothpicks about 1 inch apart
+#                             ("spaced apart" = "about 1 inch apart" without the number)
+#   trim + discard       114: Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin
+#                             between the last toothpick and the end of the roll
+#                        103: Discard ends of the tortilla
+#   floss slicing        106: Slide floss under the tortilla, perpendicular to the length of the roll
+#                             ("across the roll" = perpendicular to its length)
+#                        117: Place the floss halfway between toothpicks
+#                        105: Cross the floss's two ends over the tortilla roll's top
+#                        108: pull the floss ends in opposite directions to slice
+#                        102: Continue slicing with floss to create 1 more pinwheel
+#   plate                109: Place the pinwheels on a plate
+# Cut in this review (not in any description): "along the roll" (toothpicks), "both" (ends),
+#   "two" (toothpicks around the floss), "finished" (pinwheels).
 
 level5: |
   Precise details:
@@ -67,10 +98,10 @@ step_names:
   115: Place a flour tortilla on a cutting board.
   113: Use a butter knife to scoop nut butter from the jar.
   112: Spread nut butter onto the tortilla, leaving the edges uncovered.
-  118: Clean the knife by wiping it with a paper towel.
+  118: Clean the knife by wiping it with a paper towel (first cleaning, after the nut butter).
   111: Use the knife to scoop jelly from the jar.
   107: Spread jelly over the nut butter.
-  104: Clean the knife by wiping it with a paper towel.
+  104: Clean the knife again by wiping it with a paper towel (second cleaning, after the jelly).
   116: Roll the tortilla from one end to the other into a log shape.
   110: Secure the rolled tortilla by inserting toothpicks.
   114: Trim the ends of the tortilla roll with the butter knife.
