@@ -1,0 +1,6 @@
+recording_id,step_id,occurrence,why
+10_6,110,1,correct: secure with 5 toothpicks (pair with 10_50)
+10_50,110,1,Measurement Error: 3 instead of 5 toothpicks
+10_6,115,1,correct: place tortilla on cutting board (pair with 10_31)
+10_31,115,1,Preparation Error: toast tortilla on pan first
+10_50,102,1,Preparation Error: knife instead of floss
