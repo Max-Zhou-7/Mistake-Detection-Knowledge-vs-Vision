@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--data", default=str(ROOT / "data" / "captaincook4d"))
     ap.add_argument("--frames", type=int, default=0, help="frames per clip for the check sheet (0 = none)")
     ap.add_argument("--figs", default=str(ROOT / "figs" / "clips"))
+    ap.add_argument("--manifest-out", default=None, help="default: <data>/clips/manifest.csv")
     args = ap.parse_args()
 
     recs = {r["recording_id"]: r for r in json.load(open(ANN))}
@@ -76,8 +77,9 @@ def main():
         video = data / args.stream / f"{rid}.mp4"
         name = f"{rid}_step{sid}_{occ}"
         clip = clip_dir / f"{name}.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(video),
-                        "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "20", str(clip)], check=True)
+        if not clip.exists():
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(video),
+                            "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "20", str(clip)], check=True)
         tags = sorted({e["tag"] for e in s.get("errors", [])})
         rows.append({"clip": clip.name, "recording_id": rid, "step_id": sid, "occurrence": occ,
                      "start_time": start, "end_time": end, "description": s["description"],
@@ -90,7 +92,9 @@ def main():
                      f"step: {s['description'][:110]}\n"
                      f"error: {rows[-1]['error_descriptions'][:110]}")
             frame_sheet(video, start, end, args.frames, figs / f"{name}.png", title)
-    with open(clip_dir / "manifest.csv", "w", newline="") as f:
+    manifest = Path(args.manifest_out) if args.manifest_out else clip_dir / "manifest.csv"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    with open(manifest, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

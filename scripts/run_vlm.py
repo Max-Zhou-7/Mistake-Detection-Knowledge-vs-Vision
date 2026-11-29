@@ -21,8 +21,14 @@ from answers import parse  # scripts/answers.py
 
 ROOT = Path(__file__).resolve().parents[1]
 
-QUESTION = (
-    "Did the person make a mistake in this clip?\n"
+# Three wordings of the question; only the first sentence changes, the answer format is the same.
+# w1 is the wording used in all smoke runs. None of them hints at what kind of mistake to look for.
+QUESTION_WORDINGS = {
+    "w1": "Did the person make a mistake in this clip?",
+    "w2": "Is there an error in what the person does in this clip?",
+    "w3": "Watch the person carefully. Did they do anything wrong in this clip?",
+}
+ANSWER_FORMAT = (
     "Answer in exactly this format, with no other text:\n"
     "MISTAKE: YES or NO\n"
     "WHAT: <if YES, the mistake in one sentence; if NO, write none>"
@@ -54,11 +60,12 @@ STEP_LINES = {
 }
 
 
-def build_prompt(kn, level, condition, step=None, step_style="expectation"):
+def build_prompt(kn, level, condition, step=None, step_style="expectation", wording="w1"):
     intro = INTRO_VIDEO if condition == "video" else INTRO_TEXT_ONLY
     ctx = knowledge_text(kn, level)
     step_line = STEP_LINES[step_style].format(step=step) if step else ""
-    return "\n\n".join(p for p in [intro, ctx, step_line, QUESTION] if p)
+    question = QUESTION_WORDINGS[wording] + "\n" + ANSWER_FORMAT
+    return "\n\n".join(p for p in [intro, ctx, step_line, question] if p)
 
 
 def main():
@@ -70,6 +77,7 @@ def main():
     ap.add_argument("--text-only", action="store_true", help="also run the no-video baseline")
     ap.add_argument("--step-named", choices=["no", "yes", "both"], default="no",
                     help=f"from level {STEP_NAMED_FROM_LEVEL} on, tell the model which step the clip shows")
+    ap.add_argument("--wording", choices=sorted(QUESTION_WORDINGS), default="w1")
     ap.add_argument("--step-style", choices=sorted(STEP_LINES), default="expectation",
                     help="wording of the step line (see STEP_LINES)")
     ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
@@ -95,7 +103,7 @@ def main():
     config = {**vars(args), "task": kn.get("task"), "knowledge_status": kn.get("status"), "git_commit": git,
               "conditions": conditions, "n_clips": len(clips), "decoding": "greedy (do_sample=False)",
               "step_named_from_level": STEP_NAMED_FROM_LEVEL, "step_line_template": STEP_LINES[args.step_style],
-              "question": QUESTION, "intro_video": INTRO_VIDEO, "intro_text_only": INTRO_TEXT_ONLY,
+              "question": QUESTION_WORDINGS[args.wording] + "\n" + ANSWER_FORMAT, "intro_video": INTRO_VIDEO, "intro_text_only": INTRO_TEXT_ONLY,
               "torch": torch.__version__, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(config, open(out_dir / "config.json", "w"), indent=2)
 
@@ -113,7 +121,7 @@ def main():
                     named_opts = {"yes": [True], "both": [False, True]}[args.step_named]
                 for cond, named in [(c, n) for c in conditions for n in named_opts]:
                     step = step_text(kn, level, int(clip["step_id"]), clip["description"]) if named else None
-                    prompt = build_prompt(kn, level, cond, step, args.step_style)
+                    prompt = build_prompt(kn, level, cond, step, args.step_style, args.wording)
                     content = [{"type": "text", "text": prompt}]
                     if cond == "video":
                         content.insert(0, {"type": "video", "video": f"file://{path}",
@@ -134,7 +142,7 @@ def main():
                     answer = processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
                     label, what, format_ok = parse(answer)
                     rec = {"clip": clip["clip"], "recording_id": clip["recording_id"], "step_id": int(clip["step_id"]),
-                           "level": level, "condition": cond, "step_named": named, "step_text": step,
+                           "level": level, "wording": args.wording, "condition": cond, "step_named": named, "step_text": step,
                            "step_style": args.step_style if named else None,
                            "model": args.model, "seed": args.seed,
                            "n_frames": n_frames, "n_input_tokens": int(inputs["input_ids"].shape[1]),

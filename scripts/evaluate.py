@@ -7,7 +7,10 @@ Main metrics, per (run, condition, step_named, level):
   pair_acc      share of pairs where BOTH clips are right. A pair is one correct and one mistaken clip of the
                 same step (same step_id) in the same task; every such combination counts as one pair.
                 A model that ignores the video gives the same answer to both clips, so it scores 0 here.
-Secondary: precision, recall and F1 for mistake=YES; unparsed = no YES/NO found (counted as wrong);\nbad_fmt = answers missing the MISTAKE:/WHAT: labels (still scored if the YES/NO is clear).
+95% intervals for the main metrics come from a recording-level bootstrap: whole recordings are resampled with
+replacement (--boot times, fixed --seed), because clips from one recording are not independent.
+Secondary: precision, recall and F1 for mistake=YES; unparsed = no YES/NO found (counted as wrong);
+bad_fmt = answers missing the MISTAKE:/WHAT: labels (still scored if the YES/NO is clear).
 
 Order errors and Missing Step are not single-clip questions (see CLAUDE.md). Use --exclude-tags to drop clips
 whose only tags are those, once the clip set contains them.
@@ -16,7 +19,7 @@ Example:
   python scripts/evaluate.py results/smoke_pinwheels_qwen3vl8b_12238030 results/smoke_pinwheels_qwen3vl8b_12238322
   python scripts/evaluate.py results/<run> --csv results/<run>/metrics.csv
 """
-import argparse, collections, csv, itertools, json, sys
+import argparse, collections, csv, json, random, sys
 from pathlib import Path
 
 from answers import parse  # scripts/answers.py
@@ -29,6 +32,7 @@ def load(run_dir):
     style = cfg.get("step_style", "statement")  # runs before --step-style existed used the statement wording
     for r in rows:
         r["run"] = run_dir.name
+        r["wording"] = cfg.get("wording", "w1")  # runs before --wording existed used w1
         r["step_mode"] = (r.get("step_style") or style) if r.get("step_named") else "unnamed"
         r["pred_mistake"], r["pred_what"], r["format_ok"] = parse(r["raw_answer"])  # re-parse: same rules for old runs
     return rows
@@ -48,20 +52,52 @@ def score(rows):
     tp = sum(r["pred_mistake"] == "YES" for r in mis)
     fp = sum(r["pred_mistake"] == "YES" for r in cor)
     tn = sum(r["pred_mistake"] == "NO" for r in cor)
-    by_step = collections.defaultdict(lambda: ([], []))
+    # Pairs: every (correct clip, mistaken clip) of the same step. Count them per step instead of listing them:
+    # pairs = n_correct * n_mistaken, both right = correct-and-right * mistaken-and-right.
+    per_step = collections.defaultdict(lambda: [0, 0, 0, 0])  # n_cor, n_cor_right, n_mis, n_mis_right
     for r in rows:
-        by_step[r["step_id"]][r["gt_mistake"] == "YES"].append(r)
-    pairs = [(c, m) for c_list, m_list in by_step.values() for c, m in itertools.product(c_list, m_list)]
+        c = per_step[r["step_id"]]
+        i = 2 if r["gt_mistake"] == "YES" else 0
+        c[i] += 1
+        c[i + 1] += correct(r)
+    n_pairs = sum(a * c for a, _, c, _ in per_step.values())
+    both = sum(b * d for _, b, _, d in per_step.values())
     prec, rec = safe(tp, tp + fp), safe(tp, len(mis))
     return {
-        "n_mistake": len(mis), "n_correct": len(cor), "n_pairs": len(pairs),
+        "n_recordings": len({r["recording_id"] for r in rows}),
+        "n_mistake": len(mis), "n_correct": len(cor), "n_pairs": n_pairs,
         "mistake_rate": rec, "correct_rate": safe(tn, len(cor)),
         "balanced": (rec + safe(tn, len(cor))) / 2,
-        "pair_acc": safe(sum(correct(c) and correct(m) for c, m in pairs), len(pairs)),
+        "pair_acc": safe(both, n_pairs),
         "precision": prec, "recall": rec, "f1": safe(2 * prec * rec, prec + rec),
         "unparsed": sum(r["pred_mistake"] is None for r in rows),
         "bad_format": sum(not r["format_ok"] for r in rows),
     }
+
+
+MAIN = ["mistake_rate", "correct_rate", "balanced", "pair_acc"]
+
+
+def bootstrap(rows, n_boot, seed):
+    """Percentile 95% intervals for MAIN metrics, resampling recordings with replacement."""
+    by_rec = collections.defaultdict(list)
+    for r in rows:
+        by_rec[r["recording_id"]].append(r)
+    recs = sorted(by_rec)
+    rng = random.Random(seed)
+    draws = {m: [] for m in MAIN}
+    for _ in range(n_boot):
+        sample = [r for rec in rng.choices(recs, k=len(recs)) for r in by_rec[rec]]
+        sc = score(sample)
+        for m in MAIN:
+            if sc[m] == sc[m]:  # skip nan (e.g. a resample with no mistaken clips)
+                draws[m].append(sc[m])
+    out = {}
+    for m, v in draws.items():
+        v.sort()
+        out[m + "_lo"] = v[int(0.025 * (len(v) - 1))] if v else float("nan")
+        out[m + "_hi"] = v[int(0.975 * (len(v) - 1))] if v else float("nan")
+    return out
 
 
 def main():
@@ -70,6 +106,8 @@ def main():
     ap.add_argument("--exclude-tags", nargs="*", default=["Order Error", "Missing Step"],
                     help="drop mistaken clips whose tags are ALL in this list")
     ap.add_argument("--csv", help="also write the table here")
+    ap.add_argument("--boot", type=int, default=1000, help="bootstrap resamples (0 = no intervals)")
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
     rows = [r for d in args.runs for r in load(d)]
@@ -80,18 +118,30 @@ def main():
 
     groups = collections.defaultdict(list)
     for r in keep:
-        groups[(r["run"], r["condition"], r["step_mode"], r["level"])].append(r)
+        groups[(r["run"], r["wording"], r["condition"], r["step_mode"], r["level"])].append(r)
     order = {"video": 0, "text_only": 1}
-    keys = sorted(groups, key=lambda k: (k[0], order.get(k[1], 9), k[2] != "unnamed", k[2], k[3]))
-    table = [{"run": k[0], "condition": k[1], "step": k[2], "level": k[3], **score(groups[k])} for k in keys]
+    keys = sorted(groups, key=lambda k: (k[0], k[1], order.get(k[2], 9), k[3] != "unnamed", k[3], k[4]))
+    table = []
+    for k in keys:
+        t = {"run": k[0], "wording": k[1], "condition": k[2], "step": k[3], "level": k[4], **score(groups[k])}
+        if args.boot:
+            t.update(bootstrap(groups[k], args.boot, args.seed))
+        table.append(t)
 
-    cols = ["mistake_rate", "correct_rate", "balanced", "pair_acc", "precision", "recall", "f1"]
-    head = f"{'run':38s} {'cond':9s} {'step':11s} {'L':>1s}  {'nM':>3s} {'nC':>3s} {'pairs':>5s}  " + " ".join(f"{c[:8]:>8s}" for c in cols) + "  unparsed bad_fmt"
+    def cell(t, m):
+        if args.boot:
+            return f"{t[m]:.2f} [{t[m + '_lo']:.2f},{t[m + '_hi']:.2f}]"
+        return f"{t[m]:.2f}"
+
+    w = 17 if args.boot else 6
+    head = (f"{'run':36s} {'wd':2s} {'cond':9s} {'step':11s} {'L':1s} {'rec':>3s} {'nM':>3s} {'nC':>3s} {'pairs':>5s}  "
+            + " ".join(f"{m[:w]:>{w}s}" for m in MAIN) + f"  {'f1':>5s} unpars badfmt")
     print(head)
     print("-" * len(head))
     for t in table:
-        vals = " ".join(f"{t[c]:8.2f}" for c in cols)
-        print(f"{t['run'][-38:]:38s} {t['condition']:9s} {t['step']:11s} {t['level']:>1d}  {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  {vals}  {t['unparsed']:8d} {t['bad_format']:7d}")
+        print(f"{t['run'][-36:]:36s} {t['wording']:2s} {t['condition']:9s} {t['step']:11s} {t['level']:1d} "
+              f"{t['n_recordings']:3d} {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  "
+              + " ".join(f"{cell(t, m):>{w}s}" for m in MAIN) + f"  {t['f1']:5.2f} {t['unparsed']:6d} {t['bad_format']:6d}")
 
     if args.csv:
         with open(args.csv, "w", newline="") as f:

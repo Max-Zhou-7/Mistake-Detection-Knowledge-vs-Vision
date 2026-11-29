@@ -1,0 +1,199 @@
+recording_id,step_id,occurrence,why
+10_6,115,1,correct
+10_6,113,1,correct
+10_6,112,1,correct
+10_6,118,1,correct
+10_6,111,1,correct
+10_6,107,1,correct
+10_6,104,1,correct
+10_6,116,1,correct
+10_6,110,1,correct
+10_6,114,1,correct
+10_6,103,1,correct
+10_6,106,1,correct
+10_6,117,1,correct
+10_6,105,1,correct
+10_6,108,1,correct
+10_6,102,1,correct
+10_6,102,2,correct
+10_6,102,3,correct
+10_6,109,1,correct
+10_7,115,1,correct
+10_7,113,1,correct
+10_7,112,1,correct
+10_7,118,1,correct
+10_7,111,1,correct
+10_7,107,1,correct
+10_7,104,1,correct
+10_7,116,1,Technique Error
+10_7,110,1,correct
+10_7,114,1,correct
+10_7,103,1,correct
+10_7,106,1,correct
+10_7,117,1,correct
+10_7,105,1,correct
+10_7,108,1,correct
+10_7,102,1,correct
+10_7,102,2,correct
+10_7,102,3,correct
+10_7,109,1,correct
+10_16,115,1,correct
+10_16,113,1,correct
+10_16,112,1,correct
+10_16,118,1,correct
+10_16,111,1,correct
+10_16,107,1,correct
+10_16,104,1,correct
+10_16,116,1,correct
+10_16,110,1,correct
+10_16,114,1,correct
+10_16,103,1,correct
+10_16,106,1,correct
+10_16,117,1,correct
+10_16,105,1,correct
+10_16,108,1,correct
+10_16,102,1,correct
+10_16,102,2,correct
+10_16,102,3,correct
+10_16,109,1,correct
+10_18,115,1,correct
+10_18,113,1,correct
+10_18,112,1,correct
+10_18,118,1,correct
+10_18,111,1,correct
+10_18,107,1,correct
+10_18,104,1,correct
+10_18,116,1,correct
+10_18,110,1,correct
+10_18,114,1,correct
+10_18,103,1,correct
+10_18,106,1,correct
+10_18,117,1,correct
+10_18,105,1,correct
+10_18,108,1,correct
+10_18,102,1,correct
+10_18,102,2,correct
+10_18,102,3,correct
+10_18,109,1,correct
+10_24,115,1,correct
+10_24,113,1,correct
+10_24,112,1,correct
+10_24,118,1,correct
+10_24,111,1,correct
+10_24,107,1,correct
+10_24,104,1,correct
+10_24,116,1,correct
+10_24,110,1,correct
+10_24,114,1,correct
+10_24,103,1,correct
+10_24,106,1,correct
+10_24,117,1,correct
+10_24,105,1,correct
+10_24,108,1,correct
+10_24,102,1,correct
+10_24,102,2,correct
+10_24,102,3,correct
+10_24,109,1,correct
+10_26,115,1,Preparation Error
+10_26,118,1,Preparation Error
+10_26,111,1,Preparation Error
+10_26,107,1,correct
+10_26,104,1,correct
+10_26,116,1,Technique Error
+10_26,110,1,Measurement Error
+10_26,114,1,Preparation Error
+10_26,108,1,Preparation Error
+10_26,102,1,Preparation Error
+10_26,102,2,Preparation Error
+10_26,102,3,Preparation Error
+10_26,109,1,correct
+10_31,115,1,Preparation Error
+10_31,113,1,Preparation Error
+10_31,112,1,Preparation Error
+10_31,118,1,Preparation Error
+10_31,111,1,Preparation Error
+10_31,107,1,Preparation Error
+10_31,104,1,Preparation Error
+10_31,116,1,Technique Error
+10_31,110,1,correct
+10_31,114,1,Measurement Error;Preparation Error
+10_31,103,1,correct
+10_31,108,1,Preparation Error
+10_31,102,1,Preparation Error
+10_31,102,2,Preparation Error
+10_31,102,3,Preparation Error
+10_31,109,1,correct
+10_42,115,1,Preparation Error
+10_42,113,1,Preparation Error
+10_42,112,1,Technique Error
+10_42,118,1,correct
+10_42,111,1,correct
+10_42,107,1,correct
+10_42,104,1,correct
+10_42,116,1,Measurement Error;Technique Error
+10_42,114,1,Preparation Error
+10_42,103,1,correct
+10_42,106,1,correct
+10_42,117,1,correct
+10_42,105,1,correct
+10_42,108,1,Technique Error
+10_42,102,1,Preparation Error
+10_42,102,2,Preparation Error
+10_42,102,3,Preparation Error
+10_42,102,4,Preparation Error
+10_42,109,1,correct
+10_46,115,1,Order Error;Preparation Error
+10_46,112,1,Technique Error
+10_46,111,1,Order Error;Preparation Error;Technique Error
+10_46,107,1,Technique Error
+10_46,104,1,Preparation Error
+10_46,116,1,correct
+10_46,114,1,Order Error;Technique Error
+10_46,110,1,Measurement Error
+10_46,106,1,correct
+10_46,117,1,correct
+10_46,105,1,Preparation Error
+10_46,102,1,correct
+10_46,102,2,correct
+10_46,102,3,correct
+10_46,109,1,correct
+10_46,103,1,correct
+10_47,115,1,correct
+10_47,111,1,Order Error;Preparation Error
+10_47,107,1,Order Error;Technique Error
+10_47,113,1,Order Error;Preparation Error
+10_47,112,1,Order Error;Technique Error
+10_47,116,1,Technique Error
+10_47,114,1,Order Error;Preparation Error
+10_47,103,1,correct
+10_47,108,1,correct
+10_47,102,1,correct
+10_47,102,2,correct
+10_47,102,3,correct
+10_47,109,1,Preparation Error
+10_48,115,1,Preparation Error
+10_48,111,1,Order Error;Technique Error
+10_48,107,1,Order Error;Technique Error
+10_48,113,1,Order Error;Preparation Error
+10_48,112,1,Measurement Error;Order Error
+10_48,118,1,Technique Error
+10_48,116,1,Measurement Error
+10_48,110,1,Measurement Error
+10_48,104,1,correct
+10_48,106,1,Technique Error
+10_48,114,1,Order Error;Preparation Error
+10_48,103,1,correct
+10_48,109,1,correct
+10_50,115,1,Preparation Error
+10_50,118,1,correct
+10_50,111,1,Technique Error
+10_50,107,1,correct
+10_50,104,1,Preparation Error
+10_50,116,1,Measurement Error
+10_50,110,1,Measurement Error
+10_50,114,1,Measurement Error
+10_50,103,1,correct
+10_50,106,1,correct
+10_50,102,1,Preparation Error;Technique Error
+10_50,102,2,Preparation Error
+10_50,109,1,correct
