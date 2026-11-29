@@ -11,11 +11,13 @@ Example:
   python scripts/run_vlm.py --manifest data/captaincook4d/clips/manifest.csv \
       --knowledge knowledge/pinwheels.yaml --levels 1 2 3 4 5 --text-only --run-name smoke_pinwheels
 """
-import argparse, csv, json, re, subprocess, time
+import argparse, csv, json, subprocess, time
 from pathlib import Path
 
 import torch
 import yaml
+
+from answers import parse  # scripts/answers.py
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,12 +59,6 @@ def build_prompt(kn, level, condition, step=None, step_style="expectation"):
     ctx = knowledge_text(kn, level)
     step_line = STEP_LINES[step_style].format(step=step) if step else ""
     return "\n\n".join(p for p in [intro, ctx, step_line, QUESTION] if p)
-
-
-def parse(answer):
-    m = re.search(r"MISTAKE:\s*(YES|NO)", answer, re.I)
-    w = re.search(r"WHAT:\s*(.*)", answer, re.I)
-    return (m.group(1).upper() if m else None), (w.group(1).strip() if w else None)
 
 
 def main():
@@ -136,14 +132,14 @@ def main():
                     with torch.no_grad():
                         out = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
                     answer = processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
-                    label, what = parse(answer)
+                    label, what, format_ok = parse(answer)
                     rec = {"clip": clip["clip"], "recording_id": clip["recording_id"], "step_id": int(clip["step_id"]),
                            "level": level, "condition": cond, "step_named": named, "step_text": step,
                            "step_style": args.step_style if named else None,
                            "model": args.model, "seed": args.seed,
                            "n_frames": n_frames, "n_input_tokens": int(inputs["input_ids"].shape[1]),
                            "seconds": round(time.time() - t0, 2), "prompt": prompt, "raw_answer": answer,
-                           "pred_mistake": label, "pred_what": what,
+                           "pred_mistake": label, "pred_what": what, "format_ok": format_ok,
                            "gt_mistake": "YES" if clip["has_error"] == "1" else "NO",
                            "gt_tags": clip["error_tags"], "gt_description": clip["error_descriptions"]}
                     f.write(json.dumps(rec) + "\n")

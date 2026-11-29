@@ -7,7 +7,7 @@ Main metrics, per (run, condition, step_named, level):
   pair_acc      share of pairs where BOTH clips are right. A pair is one correct and one mistaken clip of the
                 same step (same step_id) in the same task; every such combination counts as one pair.
                 A model that ignores the video gives the same answer to both clips, so it scores 0 here.
-Secondary: precision, recall and F1 for mistake=YES, and the number of unparsable answers (counted as wrong).
+Secondary: precision, recall and F1 for mistake=YES; unparsed = no YES/NO found (counted as wrong);\nbad_fmt = answers missing the MISTAKE:/WHAT: labels (still scored if the YES/NO is clear).
 
 Order errors and Missing Step are not single-clip questions (see CLAUDE.md). Use --exclude-tags to drop clips
 whose only tags are those, once the clip set contains them.
@@ -19,6 +19,8 @@ Example:
 import argparse, collections, csv, itertools, json, sys
 from pathlib import Path
 
+from answers import parse  # scripts/answers.py
+
 
 def load(run_dir):
     run_dir = Path(run_dir)
@@ -28,6 +30,7 @@ def load(run_dir):
     for r in rows:
         r["run"] = run_dir.name
         r["step_mode"] = (r.get("step_style") or style) if r.get("step_named") else "unnamed"
+        r["pred_mistake"], r["pred_what"], r["format_ok"] = parse(r["raw_answer"])  # re-parse: same rules for old runs
     return rows
 
 
@@ -57,6 +60,7 @@ def score(rows):
         "pair_acc": safe(sum(correct(c) and correct(m) for c, m in pairs), len(pairs)),
         "precision": prec, "recall": rec, "f1": safe(2 * prec * rec, prec + rec),
         "unparsed": sum(r["pred_mistake"] is None for r in rows),
+        "bad_format": sum(not r["format_ok"] for r in rows),
     }
 
 
@@ -82,12 +86,12 @@ def main():
     table = [{"run": k[0], "condition": k[1], "step": k[2], "level": k[3], **score(groups[k])} for k in keys]
 
     cols = ["mistake_rate", "correct_rate", "balanced", "pair_acc", "precision", "recall", "f1"]
-    head = f"{'run':38s} {'cond':9s} {'step':11s} {'L':>1s}  {'nM':>3s} {'nC':>3s} {'pairs':>5s}  " + " ".join(f"{c[:8]:>8s}" for c in cols) + "  unparsed"
+    head = f"{'run':38s} {'cond':9s} {'step':11s} {'L':>1s}  {'nM':>3s} {'nC':>3s} {'pairs':>5s}  " + " ".join(f"{c[:8]:>8s}" for c in cols) + "  unparsed bad_fmt"
     print(head)
     print("-" * len(head))
     for t in table:
         vals = " ".join(f"{t[c]:8.2f}" for c in cols)
-        print(f"{t['run'][-38:]:38s} {t['condition']:9s} {t['step']:11s} {t['level']:>1d}  {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  {vals}  {t['unparsed']:8d}")
+        print(f"{t['run'][-38:]:38s} {t['condition']:9s} {t['step']:11s} {t['level']:>1d}  {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  {vals}  {t['unparsed']:8d} {t['bad_format']:7d}")
 
     if args.csv:
         with open(args.csv, "w", newline="") as f:
