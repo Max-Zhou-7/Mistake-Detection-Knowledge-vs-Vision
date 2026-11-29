@@ -59,3 +59,25 @@ level5: |
   - When trimming, leave a 1/2 inch margin between the last toothpick and the end of the roll.
   - The floss goes perpendicular to the length of the roll, halfway between toothpicks.
   - After the first floss cut, continue slicing with floss 3 more times, one pinwheel each time.
+
+# Step names for the step-named switch (run_vlm.py --step-named both|yes).
+# Levels 3-4 use these short names (no numbers; same wording as the level3 list).
+# Level 5 uses the full CaptainCook4D step description instead (with its numbers).
+step_names:
+  115: Place a flour tortilla on a cutting board.
+  113: Use a butter knife to scoop nut butter from the jar.
+  112: Spread nut butter onto the tortilla, leaving the edges uncovered.
+  118: Clean the knife by wiping it with a paper towel.
+  111: Use the knife to scoop jelly from the jar.
+  107: Spread jelly over the nut butter.
+  104: Clean the knife by wiping it with a paper towel.
+  116: Roll the tortilla from one end to the other into a log shape.
+  110: Secure the rolled tortilla by inserting toothpicks.
+  114: Trim the ends of the tortilla roll with the butter knife.
+  103: Discard the ends of the tortilla.
+  106: Slide floss under the tortilla roll.
+  117: Place the floss between toothpicks.
+  105: Cross the floss's two ends over the top of the roll.
+  108: Pull the floss ends in opposite directions to slice.
+  102: Continue slicing with floss to create more pinwheels.
+  109: Place the pinwheels on a plate.

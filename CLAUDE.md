@@ -47,6 +47,10 @@ WHAT: <if YES, the mistake in one sentence; if NO, none>
 ```
 WHAT lets us check whether a YES names the real mistake, not just the right label. The exact prompt lives in `scripts/run_vlm.py`; every run saves the full prompt with each answer.
 
+Step-named switch (separate from the knowledge level): from level 3 on, each clip runs both with and without a line telling the model which step the clip shows (`run_vlm.py --step-named both`). Levels 3 and 4 use a short step name without numbers (`step_names` in `knowledge/{task}.yaml`); level 5 uses the full recipe step text. Reason: in the first smoke test, without the step named, the model judged clips against the whole recipe and called every clip a mistake from level 3 on.
+
+Order errors and omissions (Missing Step) cannot be judged from a single step clip: whether a step is out of order depends on what came before, and an omitted step usually has no clip at all (start/end = -1). They need per-video questions (the whole recording, or the stretch around where the step should be), not single clips. Keep them out of the single-clip metrics and report them separately.
+
 Knowledge levels (prompt context):
 1. Video only
 2. + task goal

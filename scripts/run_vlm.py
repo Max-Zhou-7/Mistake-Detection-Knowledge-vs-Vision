@@ -35,10 +35,21 @@ def knowledge_text(kn, level):
     return "\n\n".join(parts)
 
 
-def build_prompt(kn, level, condition):
+STEP_NAMED_FROM_LEVEL = 3  # step names only make sense once the step list is in the prompt
+
+
+def step_text(kn, level, step_id, description):
+    """Which step the clip shows: a short name without numbers at levels 3-4, the full recipe text at level 5."""
+    if level >= 5:
+        return description.split("-", 1)[-1].strip()  # drop the "Verb-" prefix of CaptainCook4D descriptions
+    return kn["step_names"][step_id]
+
+
+def build_prompt(kn, level, condition, step=None):
     intro = INTRO_VIDEO if condition == "video" else INTRO_TEXT_ONLY
     ctx = knowledge_text(kn, level)
-    return "\n\n".join(p for p in [intro, ctx, QUESTION] if p)
+    step_line = f"The step in this clip is: {step}" if step else ""
+    return "\n\n".join(p for p in [intro, ctx, step_line, QUESTION] if p)
 
 
 def parse(answer):
@@ -54,6 +65,8 @@ def main():
     ap.add_argument("--knowledge", required=True)
     ap.add_argument("--levels", type=int, nargs="+", default=[1, 2, 3, 4, 5])
     ap.add_argument("--text-only", action="store_true", help="also run the no-video baseline")
+    ap.add_argument("--step-named", choices=["no", "yes", "both"], default="no",
+                    help=f"from level {STEP_NAMED_FROM_LEVEL} on, tell the model which step the clip shows")
     ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
     ap.add_argument("--fps", type=float, default=2.0)
     ap.add_argument("--max-pixels", type=int, default=640 * 360)
@@ -76,6 +89,7 @@ def main():
     git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     config = {**vars(args), "task": kn.get("task"), "knowledge_status": kn.get("status"), "git_commit": git,
               "conditions": conditions, "n_clips": len(clips), "decoding": "greedy (do_sample=False)",
+              "step_named_from_level": STEP_NAMED_FROM_LEVEL,
               "question": QUESTION, "intro_video": INTRO_VIDEO, "intro_text_only": INTRO_TEXT_ONLY,
               "torch": torch.__version__, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(config, open(out_dir / "config.json", "w"), indent=2)
@@ -88,8 +102,13 @@ def main():
         for clip in clips:
             path = (clip_dir / clip["clip"]).resolve()
             for level in args.levels:
-                for cond in conditions:
-                    prompt = build_prompt(kn, level, cond)
+                if level < STEP_NAMED_FROM_LEVEL or args.step_named == "no":
+                    named_opts = [False]
+                else:
+                    named_opts = {"yes": [True], "both": [False, True]}[args.step_named]
+                for cond, named in [(c, n) for c in conditions for n in named_opts]:
+                    step = step_text(kn, level, int(clip["step_id"]), clip["description"]) if named else None
+                    prompt = build_prompt(kn, level, cond, step)
                     content = [{"type": "text", "text": prompt}]
                     if cond == "video":
                         content.insert(0, {"type": "video", "video": f"file://{path}",
@@ -110,7 +129,8 @@ def main():
                     answer = processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
                     label, what = parse(answer)
                     rec = {"clip": clip["clip"], "recording_id": clip["recording_id"], "step_id": int(clip["step_id"]),
-                           "level": level, "condition": cond, "model": args.model, "seed": args.seed,
+                           "level": level, "condition": cond, "step_named": named, "step_text": step,
+                           "model": args.model, "seed": args.seed,
                            "n_frames": n_frames, "n_input_tokens": int(inputs["input_ids"].shape[1]),
                            "seconds": round(time.time() - t0, 2), "prompt": prompt, "raw_answer": answer,
                            "pred_mistake": label, "pred_what": what,
@@ -118,7 +138,7 @@ def main():
                            "gt_tags": clip["error_tags"], "gt_description": clip["error_descriptions"]}
                     f.write(json.dumps(rec) + "\n")
                     f.flush()
-                    print(f"{clip['clip']:22s} L{level} {cond:9s} gt={rec['gt_mistake']:3s} pred={label} | {answer!r}", flush=True)
+                    print(f"{clip['clip']:22s} L{level} {cond:9s} {'named' if named else '-----'} gt={rec['gt_mistake']:3s} pred={label} | {answer!r}", flush=True)
 
 
 if __name__ == "__main__":
