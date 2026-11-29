@@ -40,7 +40,12 @@ Study how much, and what kind of, prior knowledge a video-language model (VLM) n
 - Start with ONE task (tea or coffee) before downloading everything.
 
 ## Experiment design
-Question per step clip: "Was this step done correctly? Answer YES or NO."
+Question per step clip (YES = mistake, matching the metrics): "Did the person make a mistake in this clip?" The model answers in two lines:
+```
+MISTAKE: YES or NO
+WHAT: <if YES, the mistake in one sentence; if NO, none>
+```
+WHAT lets us check whether a YES names the real mistake, not just the right label. The exact prompt lives in `scripts/run_vlm.py`; every run saves the full prompt with each answer.
 
 Knowledge levels (prompt context):
 1. Video only
