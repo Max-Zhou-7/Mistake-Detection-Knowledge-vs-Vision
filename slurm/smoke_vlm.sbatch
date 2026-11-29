@@ -14,6 +14,6 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 python scripts/run_vlm.py \
   --manifest data/captaincook4d/clips/manifest.csv \
   --knowledge knowledge/pinwheels.yaml \
-  --levels 1 2 3 4 5 --text-only --step-named both \
+  --levels 1 2 3 4 5 --text-only --step-named both --step-style expectation \
   --model Qwen/Qwen3-VL-8B-Instruct \
   --run-name smoke_pinwheels_qwen3vl8b_${SLURM_JOB_ID}

@@ -45,10 +45,17 @@ def step_text(kn, level, step_id, description):
     return kn["step_names"][step_id]
 
 
-def build_prompt(kn, level, condition, step=None):
+# How the step is named. "statement" was used in run 12238030; "expectation" asks the model to check.
+STEP_LINES = {
+    "statement": "The step in this clip is: {step}",
+    "expectation": "In this clip, the person is supposed to do this step: {step}\nCheck whether they did it correctly.",
+}
+
+
+def build_prompt(kn, level, condition, step=None, step_style="expectation"):
     intro = INTRO_VIDEO if condition == "video" else INTRO_TEXT_ONLY
     ctx = knowledge_text(kn, level)
-    step_line = f"The step in this clip is: {step}" if step else ""
+    step_line = STEP_LINES[step_style].format(step=step) if step else ""
     return "\n\n".join(p for p in [intro, ctx, step_line, QUESTION] if p)
 
 
@@ -67,6 +74,8 @@ def main():
     ap.add_argument("--text-only", action="store_true", help="also run the no-video baseline")
     ap.add_argument("--step-named", choices=["no", "yes", "both"], default="no",
                     help=f"from level {STEP_NAMED_FROM_LEVEL} on, tell the model which step the clip shows")
+    ap.add_argument("--step-style", choices=sorted(STEP_LINES), default="expectation",
+                    help="wording of the step line (see STEP_LINES)")
     ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct")
     ap.add_argument("--fps", type=float, default=2.0)
     ap.add_argument("--max-pixels", type=int, default=640 * 360)
@@ -89,7 +98,7 @@ def main():
     git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     config = {**vars(args), "task": kn.get("task"), "knowledge_status": kn.get("status"), "git_commit": git,
               "conditions": conditions, "n_clips": len(clips), "decoding": "greedy (do_sample=False)",
-              "step_named_from_level": STEP_NAMED_FROM_LEVEL,
+              "step_named_from_level": STEP_NAMED_FROM_LEVEL, "step_line_template": STEP_LINES[args.step_style],
               "question": QUESTION, "intro_video": INTRO_VIDEO, "intro_text_only": INTRO_TEXT_ONLY,
               "torch": torch.__version__, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(config, open(out_dir / "config.json", "w"), indent=2)
@@ -108,7 +117,7 @@ def main():
                     named_opts = {"yes": [True], "both": [False, True]}[args.step_named]
                 for cond, named in [(c, n) for c in conditions for n in named_opts]:
                     step = step_text(kn, level, int(clip["step_id"]), clip["description"]) if named else None
-                    prompt = build_prompt(kn, level, cond, step)
+                    prompt = build_prompt(kn, level, cond, step, args.step_style)
                     content = [{"type": "text", "text": prompt}]
                     if cond == "video":
                         content.insert(0, {"type": "video", "video": f"file://{path}",
@@ -130,6 +139,7 @@ def main():
                     label, what = parse(answer)
                     rec = {"clip": clip["clip"], "recording_id": clip["recording_id"], "step_id": int(clip["step_id"]),
                            "level": level, "condition": cond, "step_named": named, "step_text": step,
+                           "step_style": args.step_style if named else None,
                            "model": args.model, "seed": args.seed,
                            "n_frames": n_frames, "n_input_tokens": int(inputs["input_ids"].shape[1]),
                            "seconds": round(time.time() - t0, 2), "prompt": prompt, "raw_answer": answer,
