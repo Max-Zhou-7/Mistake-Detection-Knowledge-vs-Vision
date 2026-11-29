@@ -69,7 +69,10 @@ Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: dataset, vide
 Control: use paired correct vs mistaken clips of the same step, to check the model uses the video and not just the text.
 
 ## Metrics
-Precision, recall, F1 for mistake=YES; report per knowledge level x tag. Also report a text-only baseline (no video) to measure guessing from the prompt.
+Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x tag:
+- Main: **per-class rates** (mistake rate = share of mistaken clips answered YES; correct rate = share of correct clips answered NO) and **pair accuracy** (share of correct/mistaken pairs of the same step where both clips are answered right). A model that ignores the video answers both clips of a pair the same way and scores 0.
+- Secondary: precision, recall, F1 for mistake=YES. Answering YES to everything still gets a high F1, so never report F1 alone.
+- Always report the text-only baseline (no video) next to the video results, to measure guessing from the prompt.
 
 ## Planned code structure
 - `scripts/download_{dataset}.sh`
