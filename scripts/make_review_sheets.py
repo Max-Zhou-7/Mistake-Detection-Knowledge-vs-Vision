@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--annotations", default="external/captaincook4d_annotations/annotation_json/error_annotations.json",
                     help="for (tag, description) pairs; the manifest stores tags sorted, so it cannot pair them")
     ap.add_argument("--durations", default="labels/later_step_durations.csv",
-                    help="from later_step_durations.py: downstream steps vs their normal median (later_trouble (4))")
+                    help="from later_step_durations.py: downstream steps vs their normal median (printed as evidence only, not a later_trouble rule)")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--after-frames", type=int, default=8)
     ap.add_argument("--frame-width", type=int, default=480)
@@ -114,7 +114,7 @@ def main():
         lines.append((f_text, "LABELS: " + lab))
         lines.append((f_text, "NOTE: " + t.get("note", "")))
         ls = later.get(t["clip"], [])
-        lines.append((f_text, "LATER STEPS, duration / normal median (* = at least 1.5x): " + (", ".join(
+        lines.append((f_text, "LATER STEPS (evidence only), duration / normal median (* = at least 1.5x): " + (", ".join(
             f"{r['later_clip'].split('_step')[1][:-4]} {float(r['ratio']):.2f}x{'*' if r['flag'] == '1' else ''}"
             for r in ls) or "none downstream")))
         if t["clip"] in pq:
