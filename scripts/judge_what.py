@@ -35,12 +35,12 @@ VERDICT: MATCH or PARTIAL or WRONG
 REASON: <one sentence>"""
 
 
-def items_to_judge(run_dir):
+def items_to_judge(run_dir, conditions=("video",)):
     rows = [json.loads(l) for l in open(Path(run_dir) / "raw.jsonl")]
     seen, out = set(), []
     for r in rows:
         label, what, _ = parse(r["raw_answer"])
-        if r["condition"] != "video" or r["gt_mistake"] != "YES" or label != "YES":
+        if r["condition"] not in conditions or r["gt_mistake"] != "YES" or label != "YES":
             continue
         key = (r["clip"], what or "")
         if key not in seen:
@@ -57,13 +57,15 @@ def main():
     ap.add_argument("--manifest", default="data/captaincook4d/manifests/pinwheels.csv", help="for the step text")
     ap.add_argument("--model", default="Qwen/Qwen3-14B")
     ap.add_argument("--max-new-tokens", type=int, default=80)
+    ap.add_argument("--conditions", nargs="+", default=["video"],
+                    help="which conditions to judge (ladder_v3.py runs use perc_model and perc_true)")
     args = ap.parse_args()
 
     import csv
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     steps = {r["clip"]: r["description"].split("-", 1)[-1].strip() for r in csv.DictReader(open(args.manifest))}
-    items = items_to_judge(args.run)
+    items = items_to_judge(args.run, args.conditions)
     print(f"{len(items)} unique (clip, WHAT) pairs to judge", flush=True)
 
     tok = AutoTokenizer.from_pretrained(args.model)

@@ -133,16 +133,22 @@ def main():
                     help="drop mistaken clips whose tags are ALL in this list")
     ap.add_argument("--csv", help="also write the table here")
     ap.add_argument("--tags", help="labels/mistake_tags.csv; adds a per-tag split (column 'tag')")
+    ap.add_argument("--clips-from", help="results/<run>: keep only clips that appear in that run (same clip set)")
     ap.add_argument("--judgments", help="judgments.jsonl from judge_what.py (same run); adds right-reason rates")
     ap.add_argument("--boot", type=int, default=1000, help="bootstrap resamples (0 = no intervals)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
     rows = [r for d in args.runs for r in load(d)]
+    if args.clips_from:
+        keep_clips = {json.loads(l)["clip"] for l in open(Path(args.clips_from) / "raw.jsonl")}
+        n0 = len({r["clip"] for r in rows})
+        rows = [r for r in rows if r["clip"] in keep_clips]
+        print(f"--clips-from: kept {len({r['clip'] for r in rows})} of {n0} clips", file=sys.stderr)
     if args.judgments:
         verdict = {(j["clip"], j["pred_what"]): j["verdict"] for j in map(json.loads, open(args.judgments))}
         for r in rows:
-            if r["condition"] == "video" and r["gt_mistake"] == "YES" and r["pred_mistake"] == "YES":
+            if r["condition"] != "text_only" and r["gt_mistake"] == "YES" and r["pred_mistake"] == "YES":
                 r["verdict"] = verdict.get((r["clip"], r["pred_what"] or ""))
         missing = sum(1 for r in rows if "verdict" in r and r["verdict"] is None)
         if missing:
@@ -196,12 +202,12 @@ def main():
 
     w = 17 if args.boot else 6
     cols = MAIN + EXTRA
-    head = (f"{'run':36s} {'wd':2s} {'cond':9s} {'step':11s} {'L':1s} {'label':29s} {'rec':>3s} {'nM':>3s} {'nC':>3s} {'pairs':>5s}  "
+    head = (f"{'run':36s} {'wd':2s} {'cond':10s} {'step':11s} {'L':1s} {'label':29s} {'rec':>3s} {'nM':>3s} {'nC':>3s} {'pairs':>5s}  "
             + " ".join(f"{m[:w]:>{w}s}" for m in cols) + f"  {'f1':>5s} unpars badfmt")
     print(head)
     print("-" * len(head))
     for t in table:
-        print(f"{t['run'][-36:]:36s} {t['wording']:2s} {t['condition']:9s} {t['step']:11s} {t['level']:1d} {t['tag']:29s} "
+        print(f"{t['run'][-36:]:36s} {t['wording']:2s} {t['condition']:10s} {t['step']:11s} {t['level']:1d} {t['tag']:29s} "
               f"{t['n_recordings']:3d} {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  "
               + " ".join(f"{cell(t, m):>{w}s}" for m in cols) + f"  {t['f1']:5.2f} {t['unparsed']:6d} {t['bad_format']:6d}")
 
