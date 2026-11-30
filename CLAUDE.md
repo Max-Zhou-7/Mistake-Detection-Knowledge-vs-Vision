@@ -166,6 +166,8 @@ Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mista
 - Keep changes small and explain them in plain words.
 - Log every run's config (model, level, task, seed) next to its results.
 - Ask before deleting or overwriting data.
+- Keep `docs/limitations.md` updated: whenever a choice adds an assumption or limits what results can claim,
+  add one entry (what, why, where documented) in the same change.
 
 ## First tasks
 CaptainCook4D (now):

@@ -1,0 +1,82 @@
+# Assumptions and limitations
+
+A running list. Each entry says what is assumed or limited, why, and where it is documented. Add to it whenever a
+new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules for Claude"). Last updated
+2026-11-30.
+
+## Setting
+
+- **Isolated step clips only.** We assume clips are perfectly cut, nothing outside the clip changes whether it
+  is a mistake, and step boundaries are given. Why: the study varies only the prompt's knowledge, so each clip
+  must be judged on its own. Real-time and whole-video settings come later. Where: CLAUDE.md, "Mistake labels",
+  "Clip setting".
+- **Context from earlier frames is labeled but not shown to the model.** `seen_with_context`, context=earlier_frame
+  marks mistakes that need information from outside the clip. Why: the human test person may remember earlier
+  frames, but the model sees only the clip. Where: CLAUDE.md, "Mistake labels" (test person).
+- **A deviation counts as a mistake even if fixed later** (`fixed_in_clip`, `fixed_later` in note). Why: the
+  label describes what happened in the clip, not the outcome. Where: CLAUDE.md, "Clip setting".
+- **Order errors and missing steps are left out of the single-clip metrics.** Why: they depend on what came
+  before, and an omitted step usually has no clip. They need per-video questions. Where: CLAUDE.md,
+  "Experiment design" and "Mistake labels", "Rules".
+- **360p input.** Videos are the GoPro 360p files; the VLM gets at most 640x360 pixels at 2 fps. Why: storage
+  and GPU cost. Small objects (knife tips, floss, toothpicks, leaks) may be invisible; Q1 is judged at this
+  resolution and marked unsure=1, note "resolution", where higher resolution might show it. Where: CLAUDE.md,
+  "Mistake labels", "Rules"; `scripts/run_vlm.py` (`--max-pixels`, `--fps`); docs/captaincook4d_format.md,
+  "GoPro 360p videos".
+
+## Data
+
+- **One recipe.** All results so far are CaptainCook4D Pinwheels: 12 recordings, 198 clips (67 mistaken,
+  131 correct). Why: pilot scope. Effects may not carry over to other recipes or datasets (EgoPER is pending).
+  Where: CLAUDE.md, "Data"; docs/captaincook4d_format.md.
+- **Small sample, wide intervals.** Intervals are a recording-level bootstrap over 12 recordings; some label
+  groups are tiny, for example 5 critical mistakes. Why: one recipe. Where: `scripts/evaluate.py`.
+- **Mistakes are partly planned, partly natural, and we can't tell which.** The paper used error scripts and
+  impromptu errors, some unintentional, but the files don't say which strategy each recording used. Why it
+  matters: planned errors may look staged, and a later error may be planned on its own rather than caused by an
+  earlier one. Where: docs/captaincook4d_format.md, "Were the mistakes planned?".
+- **Several mistakes per recording.** Mistaken recordings have many errors, so a consequence (an irregular dish,
+  a slow step) usually can't be pinned on one of them. Why: that is how the dataset was recorded. Effect:
+  result_affected stays cant_tell when several mistakes could explain the outcome. Where: CLAUDE.md,
+  "Severity".
+
+## Labels
+
+- **All labels are still proposed.** Claude proposed what_happened, what_should_happen, the rule columns and the
+  severity evidence; one person reviews them. Why: no second annotator yet. Where: labels/mistake_tags.csv
+  (status=proposed).
+- **Severity is judged only from what the recording shows, and much of it is cant_tell.** 31 of the 62 harmless
+  rows are harmless only because a cant_tell counted as no. Why: the outcome is often not visible at 360p, or
+  several mistakes could explain it. Results are reported both ways (`sev=... sure` / `sev=... from cant_tell`).
+  Where: CLAUDE.md, "Severity"; `scripts/derive_severity.py`; `scripts/evaluate.py`.
+- **A later labeled mistake doesn't count as later_trouble for an earlier one** (rows 27, 30). Why: it may have
+  been planned on its own, and the paper never says one error was a reaction to another. Where: CLAUDE.md,
+  "Severity"; docs/captaincook4d_format.md, "Were the mistakes planned?"; the note column of those rows.
+- **Step duration is not evidence of later_trouble.** A slow step can't be pinned on one mistake, and 4 normal
+  recordings are not a fair baseline. Durations are still printed on the review sheets as hints of where to
+  look. Where: CLAUDE.md, "Severity"; `scripts/later_step_durations.py`.
+- **later_trouble was checked coarsely.** I checked frames, not full video: two frames per step, and eight per
+  slow step. Why: cost. A redo or extra action between frames could be missed (row 58 is cant_tell for this
+  reason). Where: the note column of labels/mistake_tags.csv.
+- **Knowledge text is hand-written or LLM-drafted, then checked.** Why: CaptainCook4D gives step text, not key
+  states or details. Wording choices may help or hurt. Where: knowledge/pinwheels.yaml; CLAUDE.md, "Experiment
+  design".
+
+## Models and scoring
+
+- **One model.** All detection results use Qwen3-VL-8B-Instruct, greedy decoding, one seed. Why: pilot scope.
+  Where: `scripts/run_vlm.py`; each run's config file.
+- **The judge is from the same model family.** The judge of the WHAT line is Qwen3-14B, text-only, thinking off.
+  The VLM is Qwen3-VL-8B. Why: open weights and runs on our GPUs. Shared biases are possible, so the judge is not
+  fully independent. 20 verdicts are waiting for a hand check. Where: `scripts/judge_what.py` (docstring);
+  labels/judge_check_w1.csv.
+- **Expected answers for correct clips come from the recipe.** For a correct clip, a perception question's right
+  answer is `recipe_answer`, which assumes the person followed the recipe. Why: correct clips have no error
+  description to draw from. This may be wrong for parts of a step the annotators didn't check. Where:
+  labels/perception_questions.csv (`recipe_answer`); `scripts/run_perception.py`.
+- **Correct clips get more perception questions than mistaken clips.** A mistaken clip gets its own question; a
+  correct clip gets every question of its step. In ladder version 3, one wrong perception answer can cause a false
+  alarm, so correct clips are more exposed. 18 correct clips in steps without a question are left out of version
+  3. Where: `scripts/run_perception.py`; `scripts/ladder_v3.py`.
+- **F1 is never reported alone.** Answering YES to everything still scores a high F1. Pair accuracy and the
+  text-only baseline are reported next to it. Where: CLAUDE.md, "Metrics".
