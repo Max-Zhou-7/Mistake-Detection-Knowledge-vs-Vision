@@ -121,12 +121,19 @@ Four more columns, filled for the clip's labeled (more visible) error; the other
 
 Severity (separate from the mistake label; filled for the labeled error, the other error's values go in `note`).
 Three evidence columns, each `yes` / `no` / `cant_tell`, judged from the clip plus the rest of the recording
-(the review sheets show frames from the clip's end to the finished dish):
-- `result_affected`: the mistake changes the finished dish (its shape, size, filling, look or taste), or the
-  dish ends up different from what the recipe makes.
-- `later_trouble`: the mistake makes a later step harder or causes a problem there (e.g. filling on the edges
-  leaks during rolling), without by itself changing the finished dish.
-- `safety_issue`: the mistake risks injury (cuts, burns) or food safety (dirty surface, unclean tool, hygiene).
+(the review sheets show frames from the clip's end to the finished dish, and a reference frame of the finished
+dish from a normal recording). Principle: judge what is observed in the recording, not what might happen.
+- `result_affected`: only the task's end product (the finished dish), compared with the reference frame. Side
+  effects on other objects (mess, dirty tools, waste) don't count. `yes` only if the finished dish visibly
+  differs; `cant_tell` if it's not visible enough to judge.
+- `later_trouble`: `yes` only if the recording shows (1) a redo of a later step, (2) an extra action not in the
+  recipe to deal with the mistake, (3) a later step visibly failing, or (4) a later step taking at least 1.5x
+  its median duration in the normal recordings. The event must be in a step downstream of the mistake in the
+  task graph and involve the same object. Fixing the mistake itself doesn't count (that's `fixed_later`).
+  Otherwise `no`; `cant_tell` only if the relevant part is unclear. (4) is computed from the annotation times
+  and printed on each review sheet. Name the event in `note`.
+- `safety_issue`: `yes` if the action itself is visibly risky (injury or contamination), even if nothing bad
+  follows.
 `severity` is derived from them by `scripts/derive_severity.py`, never typed by hand:
 - `critical`: result_affected=yes or safety_issue=yes
 - `minor`: only later_trouble=yes
