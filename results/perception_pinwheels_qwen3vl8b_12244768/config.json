@@ -1,0 +1,65 @@
+{
+  "manifest": "data/captaincook4d/manifests/pinwheels.csv",
+  "clip_dir": "data/captaincook4d/clips",
+  "questions": "labels/perception_questions.csv",
+  "text_only": true,
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "fps": 2.0,
+  "max_pixels": 230400,
+  "seed": 0,
+  "run_name": "perception_pinwheels_qwen3vl8b_12244768",
+  "git_commit": "c6b1240",
+  "n_items": 291,
+  "conditions": [
+    "video",
+    "text_only"
+  ],
+  "question_template": "Answer this question about what the person does in the clip.\n{question}\n{options}\nAnswer with the letter of one option, in this format:\nANSWER: <letter>",
+  "intro_video": "The video shows one step of a person doing a cooking task.",
+  "intro_text_only": "A video shows one step of a person doing a cooking task, but you cannot see it. Answer from the text alone.",
+  "scoring": "forced 'ANSWER:' prefix, argmax over option-letter tokens",
+  "letter_token_ids": {
+    "A": [
+      [
+        32,
+        "A"
+      ],
+      [
+        362,
+        " A"
+      ]
+    ],
+    "B": [
+      [
+        33,
+        "B"
+      ],
+      [
+        425,
+        " B"
+      ]
+    ],
+    "C": [
+      [
+        34,
+        "C"
+      ],
+      [
+        356,
+        " C"
+      ]
+    ],
+    "D": [
+      [
+        35,
+        "D"
+      ],
+      [
+        422,
+        " D"
+      ]
+    ]
+  },
+  "torch": "2.8.0+cu126",
+  "started": "2026-11-30 00:40:59"
+}
