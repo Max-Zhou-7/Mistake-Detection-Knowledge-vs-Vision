@@ -4,6 +4,9 @@ Saves, in results/<run_name>/:
   config.json   model, levels, task, seed, generation settings, git commit, prompt template
   raw.jsonl     one line per (clip, level, condition): full prompt, raw answer, parsed label, ground truth
 
+With --score-logits, nothing is generated: the answer is forced to start with "MISTAKE:" and the next-token
+probabilities of YES and NO are saved (p_yes = P(YES) / (P(YES) + P(NO))), for ROC AUC in evaluate.py.
+
 Conditions: "video" (clip + text) and, with --text-only, "text_only" (same text, no video) as the
 guessing-from-the-prompt baseline.
 
@@ -85,6 +88,8 @@ def main():
     ap.add_argument("--max-pixels", type=int, default=640 * 360)
     ap.add_argument("--max-new-tokens", type=int, default=96)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--score-logits", action="store_true",
+                    help="force the 'MISTAKE:' prefix and save P(YES) vs P(NO) at the next token instead of generating")
     ap.add_argument("--run-name", required=True)
     args = ap.parse_args()
 
@@ -110,6 +115,17 @@ def main():
     model = AutoModelForImageTextToText.from_pretrained(args.model, dtype=torch.bfloat16, device_map="cuda")
     processor = AutoProcessor.from_pretrained(args.model)
     patch = getattr(processor.image_processor, "patch_size", 16)
+    # Token ids for the answer word right after "MISTAKE:". Both spellings (with and without a leading space) are
+    # summed; the token strings are logged so the choice can be checked, and "mass" records how much probability
+    # they cover (should be close to 1).
+    answer_ids = {}
+    if args.score_logits:
+        tok = processor.tokenizer
+        for word in ["YES", "NO"]:
+            answer_ids[word] = sorted({tok.encode(v, add_special_tokens=False)[0] for v in (" " + word, word)})
+        config["answer_token_ids"] = {w: [[i, tok.decode([i])] for i in ids] for w, ids in answer_ids.items()}
+        json.dump(config, open(out_dir / "config.json", "w"), indent=2)
+        print("answer tokens:", config["answer_token_ids"], flush=True)
 
     with open(out_dir / "raw.jsonl", "w") as f:
         for clip in clips:
@@ -128,6 +144,8 @@ def main():
                                            "fps": args.fps, "max_pixels": args.max_pixels})
                     messages = [{"role": "user", "content": content}]
                     text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+                    if args.score_logits:
+                        text += "MISTAKE:"
                     kw, n_frames = {}, 0
                     if cond == "video":
                         _, videos, video_kwargs = process_vision_info(
@@ -137,9 +155,21 @@ def main():
                         kw = dict(videos=list(videos), video_metadata=list(metas), do_resize=False, **video_kwargs)
                     inputs = processor(text=[text], return_tensors="pt", **kw).to(model.device)
                     t0 = time.time()
-                    with torch.no_grad():
-                        out = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
-                    answer = processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
+                    extra = {}
+                    if args.score_logits:
+                        with torch.no_grad():
+                            logp = model(**inputs).logits[0, -1].float().log_softmax(-1)
+                        p = {w: float(logp[ids].exp().sum()) for w, ids in answer_ids.items()}
+                        top = logp.topk(5)
+                        extra = {"p_yes": p["YES"] / (p["YES"] + p["NO"]), "prob_yes": p["YES"], "prob_no": p["NO"],
+                                 "mass": p["YES"] + p["NO"],
+                                 "top5": [[processor.tokenizer.decode([int(i)]), round(float(v.exp()), 4)]
+                                          for v, i in zip(top.values, top.indices)]}
+                        answer = f"MISTAKE: {'YES' if extra['p_yes'] >= 0.5 else 'NO'}\nWHAT: (not generated; scored)"
+                    else:
+                        with torch.no_grad():
+                            out = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
+                        answer = processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0].strip()
                     label, what, format_ok = parse(answer)
                     rec = {"clip": clip["clip"], "recording_id": clip["recording_id"], "step_id": int(clip["step_id"]),
                            "level": level, "wording": args.wording, "condition": cond, "step_named": named, "step_text": step,
@@ -149,10 +179,11 @@ def main():
                            "seconds": round(time.time() - t0, 2), "prompt": prompt, "raw_answer": answer,
                            "pred_mistake": label, "pred_what": what, "format_ok": format_ok,
                            "gt_mistake": "YES" if clip["has_error"] == "1" else "NO",
-                           "gt_tags": clip["error_tags"], "gt_description": clip["error_descriptions"]}
+                           "gt_tags": clip["error_tags"], "gt_description": clip["error_descriptions"], **extra}
                     f.write(json.dumps(rec) + "\n")
                     f.flush()
-                    print(f"{clip['clip']:22s} L{level} {cond:9s} {'named' if named else '-----'} gt={rec['gt_mistake']:3s} pred={label} | {answer!r}", flush=True)
+                    print(f"{clip['clip']:22s} L{level} {cond:9s} {'named' if named else '-----'} gt={rec['gt_mistake']:3s} pred={label} | {answer!r}"
+                          + (f" p_yes={extra['p_yes']:.3f} mass={extra['mass']:.3f}" if extra else ""), flush=True)
 
 
 if __name__ == "__main__":
