@@ -1,0 +1,38 @@
+{
+  "manifest": "data/captaincook4d/manifests/pinwheels.csv",
+  "clip_dir": "data/captaincook4d/clips",
+  "knowledge": "knowledge/pinwheels.yaml",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "text_only": true,
+  "step_named": "both",
+  "wording": "w1",
+  "step_style": "expectation",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "fps": 2.0,
+  "max_pixels": 230400,
+  "max_new_tokens": 96,
+  "seed": 0,
+  "run_name": "pinwheels_qwen3vl8b_w1_12239243",
+  "task": "pinwheels",
+  "knowledge_status": "checked",
+  "git_commit": "8decce1",
+  "conditions": [
+    "video",
+    "text_only"
+  ],
+  "n_clips": 198,
+  "decoding": "greedy (do_sample=False)",
+  "step_named_from_level": 3,
+  "step_line_template": "In this clip, the person is supposed to do this step: {step}\nCheck whether they did it correctly.",
+  "question": "Did the person make a mistake in this clip?\nAnswer in exactly this format, with no other text:\nMISTAKE: YES or NO\nWHAT: <if YES, the mistake in one sentence; if NO, write none>",
+  "intro_video": "The video shows one step of a person doing a cooking task.",
+  "intro_text_only": "A video shows one step of a person doing a cooking task, but you cannot see it. Answer from the text alone.",
+  "torch": "2.8.0+cu126",
+  "started": "2026-11-29 18:35:08"
+}
