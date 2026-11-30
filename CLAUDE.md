@@ -127,11 +127,13 @@ dish from a normal recording). Principle: judge what is observed in the recordin
   effects on other objects (mess, dirty tools, waste) don't count. `yes` only if the finished dish visibly
   differs; `cant_tell` if it's not visible enough to judge.
 - `later_trouble`: `yes` only if the recording shows (1) a redo of a later step, (2) an extra action not in the
-  recipe to deal with the mistake, (3) a later step visibly failing, or (4) a later step taking at least 1.5x
-  its median duration in the normal recordings. The event must be in a step downstream of the mistake in the
-  task graph and involve the same object. Fixing the mistake itself doesn't count (that's `fixed_later`).
-  Otherwise `no`; `cant_tell` only if the relevant part is unclear. (4) is computed from the annotation times
-  and printed on each review sheet. Name the event in `note`.
+  recipe to deal with the mistake, or (3) a later step visibly failing. The event must be in a step downstream
+  of the mistake in the task graph and involve the same object. Fixing the mistake itself doesn't count (that's
+  `fixed_later`). Otherwise `no`; `cant_tell` only if the relevant part is unclear. Name the event in `note`.
+  Step duration is not a criterion: a slow step can't be attributed to one mistake, and 4 normal recordings
+  aren't a fair baseline. The review sheets still print each downstream step's duration / normal median
+  (LATER STEPS line, from `scripts/later_step_durations.py`) as evidence of where to look, only.
+- `result_affected` stays `cant_tell` when several mistakes in the recording could explain the outcome.
 - `safety_issue`: `yes` if the action itself is visibly risky (injury or contamination), even if nothing bad
   follows.
 `severity` is derived from them by `scripts/derive_severity.py`, never typed by hand:
