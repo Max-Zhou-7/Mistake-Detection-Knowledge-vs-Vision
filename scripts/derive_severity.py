@@ -27,6 +27,19 @@ def severity(row):
     return "harmless"
 
 
+def summary(rows):
+    """Severity counts, each split into sure (no cant_tell evidence) and from cant_tell (a cant_tell was counted as no)."""
+    out = []
+    for sev in ("critical", "minor", "harmless", ""):
+        rs = [r for r in rows if r["severity"] == sev]
+        if not rs:
+            continue
+        unsure = sum(any(r[k].strip() == "cant_tell" for k in EVIDENCE) for r in rs)
+        out.append(f"{sev or '(no evidence)'}: {len(rs)}  ({sev or '-'} (sure) {len(rs) - unsure}, "
+                   f"{sev or '-'} (from cant_tell) {unsure})")
+    return "severity counts:\n  " + "\n  ".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tags", default="labels/mistake_tags.csv")
@@ -50,10 +63,8 @@ def main():
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-    counts = {}
-    for r in rows:
-        counts[r["severity"] or "-"] = counts.get(r["severity"] or "-", 0) + 1
-    print(f"{stale} rows updated; severity counts: {counts}")
+    print(f"{stale} rows updated")
+    print(summary(rows))
 
 
 if __name__ == "__main__":

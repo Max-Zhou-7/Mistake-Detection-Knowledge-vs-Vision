@@ -100,6 +100,31 @@ These are first impressions for `prelabel_tags.py`, not decisions [inferred]:
 - `modified_description` and `errors[].description` describe what went wrong in words; they are useful for
   pre-labelling tags but must **never** go into the VLM prompt.
 
+### Were the mistakes planned? (paper, checked 2026-11-30)
+
+Both, from the paper (Peddi et al., arXiv 2312.14556v4, HTML version, Section 3.1 "Protocol", "Error
+Induction") [confirmed]. There are three strategies:
+- **Disordered Steps (planned):** "Participants were given pre-prepared error scripts with missing steps and
+  ordering errors."
+- **Induct Error (planned):** "Participants used a web-based interface to create an error script for each
+  selected recipe recording."
+- **Impromptu (not scripted):** "Participants were asked to induce errors while performing the recipe." The
+  paper adds that "many errors induced in this strategy were unintentional".
+
+The Figure 1 caption says participants "induced errors that were both intentional and unintentional in nature".
+The Figure 2 caption gives an example: three of four errors were intentional, and a missed Peeling step was not.
+
+What this means for us:
+- [unknown] Neither the annotation files nor the README say which strategy each recording used, or which errors
+  were intentional. So we can't tell from the files whether an error was planned.
+- [inferred] A later labeled mistake in the same recording may have been planned on its own rather than caused by
+  an earlier one. That is why `later_trouble` does not count a later step's own labeled mistake as a failure
+  caused by an earlier mistake (rows 27 and 30 in `labels/mistake_tags.csv`). The paper says only that errors
+  "can have a compounding effect" (Section 5, Limitations). It never says that one error was a reaction to
+  another.
+- [unknown] Appendix C.1.2 (the recording app) and Appendices B.3 and B.4 were not read word for word; they may
+  say more.
+
 ## Other files
 
 | File | Content | Status |
