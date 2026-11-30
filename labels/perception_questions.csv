@@ -1,0 +1,68 @@
+clip,video_id,segment_id,what_happened,question,options,answer,recipe_answer,status
+10_7_step116_1.mp4,10_7,step116_1,seen,"While the tortilla is rolled, does filling squeeze out of it?",yes | no,yes,no,proposed
+10_26_step115_1.mp4,10_26,step115_1,seen,What is the tortilla placed on?,pan on the stove | plate | cutting board | bare counter,plate,cutting board,proposed
+10_26_step118_1.mp4,10_26,step118_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,butter knife (rounded tip) | spoon | sharp kitchen knife (pointed tip) | bare hand or fingers,sharp kitchen knife (pointed tip),butter knife (rounded tip),proposed
+10_26_step111_1.mp4,10_26,step111_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,spoon | butter knife (rounded tip) | sharp kitchen knife (pointed tip) | bare hand or fingers,sharp kitchen knife (pointed tip),butter knife (rounded tip),proposed
+10_26_step116_1.mp4,10_26,step116_1,seen,"While the tortilla is rolled, does filling squeeze out of it?",no | yes,yes,no,proposed
+10_26_step110_1.mp4,10_26,step110_1,seen,How are the toothpicks spaced along the roll?,"evenly spaced | irregular, random spacing","irregular, random spacing",evenly spaced,proposed
+10_26_step114_1.mp4,10_26,step114_1,seen,Do the ends of the roll get cut off?,"no, the ends are not cut off | yes, both ends come off","no, the ends are not cut off","yes, both ends come off",proposed
+10_26_step108_1.mp4,10_26,step108_1,seen,What does the person use to cut slices off the roll?,hands | a knife | scissors | dental floss,scissors,dental floss,proposed
+10_26_step102_1.mp4,10_26,step102_1,seen,What does the person use to cut slices off the roll?,scissors | dental floss | hands | a knife,scissors,dental floss,proposed
+10_26_step102_2.mp4,10_26,step102_2,seen,What does the person use to cut slices off the roll?,hands | a knife | scissors | dental floss,scissors,dental floss,proposed
+10_26_step102_3.mp4,10_26,step102_3,seen,What does the person use to cut slices off the roll?,a knife | dental floss | scissors | hands,scissors,dental floss,proposed
+10_31_step115_1.mp4,10_31,step115_1,seen,What is the tortilla placed on?,cutting board | bare counter | plate | pan on the stove,pan on the stove,cutting board,proposed
+10_31_step113_1.mp4,10_31,step113_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,butter knife (rounded tip) | bare hand or fingers | spoon | sharp kitchen knife (pointed tip),spoon,butter knife (rounded tip),proposed
+10_31_step112_1.mp4,10_31,step112_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,butter knife (rounded tip) | sharp kitchen knife (pointed tip) | spoon | bare hand or fingers,spoon,butter knife (rounded tip),proposed
+10_31_step118_1.mp4,10_31,step118_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,sharp kitchen knife (pointed tip) | bare hand or fingers | spoon | butter knife (rounded tip),spoon,butter knife (rounded tip),proposed
+10_31_step111_1.mp4,10_31,step111_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,bare hand or fingers | sharp kitchen knife (pointed tip) | spoon | butter knife (rounded tip),spoon,butter knife (rounded tip),proposed
+10_31_step107_1.mp4,10_31,step107_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,bare hand or fingers | sharp kitchen knife (pointed tip) | spoon | butter knife (rounded tip),spoon,butter knife (rounded tip),proposed
+10_31_step104_1.mp4,10_31,step104_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,bare hand or fingers | sharp kitchen knife (pointed tip) | butter knife (rounded tip) | spoon,spoon,butter knife (rounded tip),proposed
+10_31_step116_1.mp4,10_31,step116_1,seen,"While the tortilla is rolled, does filling squeeze out of it?",no | yes,yes,no,proposed
+10_31_step114_1.mp4,10_31,step114_1,seen,What does the person use to trim the ends of the roll?,sharp kitchen knife (pointed tip) | spoon or fingers | butter knife (rounded tip),sharp kitchen knife (pointed tip),butter knife (rounded tip),proposed
+10_31_step108_1.mp4,10_31,step108_1,seen,What does the person use to cut slices off the roll?,scissors | hands | dental floss | a knife,a knife,dental floss,proposed
+10_31_step102_1.mp4,10_31,step102_1,seen,What does the person use to cut slices off the roll?,scissors | a knife | hands | dental floss,a knife,dental floss,proposed
+10_31_step102_2.mp4,10_31,step102_2,seen,What does the person use to cut slices off the roll?,scissors | a knife | dental floss | hands,a knife,dental floss,proposed
+10_31_step102_3.mp4,10_31,step102_3,seen,What does the person use to cut slices off the roll?,a knife | dental floss | hands | scissors,a knife,dental floss,proposed
+10_42_step115_1.mp4,10_42,step115_1,seen,What is the tortilla placed on?,plate | cutting board | bare counter | pan on the stove,pan on the stove,cutting board,proposed
+10_42_step113_1.mp4,10_42,step113_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,bare hand or fingers | butter knife (rounded tip) | sharp kitchen knife (pointed tip) | spoon,sharp kitchen knife (pointed tip),butter knife (rounded tip),proposed
+10_42_step112_1.mp4,10_42,step112_1,seen,Is the nut butter spread all the way to the edge of the tortilla?,yes | no,yes,no,proposed
+10_42_step116_1.mp4,10_42,step116_1,seen,"While the tortilla is rolled, does filling squeeze out of it?",yes | no,yes,no,proposed
+10_42_step114_1.mp4,10_42,step114_1,seen,What does the person use to trim the ends of the roll?,sharp kitchen knife (pointed tip) | butter knife (rounded tip) | spoon or fingers,sharp kitchen knife (pointed tip),butter knife (rounded tip),proposed
+10_42_step108_1.mp4,10_42,step108_1,seen,"When the person pulls the floss ends, what happens?",the floss pulls tight and cuts through | the floss stays slack and does not cut through,the floss stays slack and does not cut through,the floss pulls tight and cuts through,proposed
+10_42_step102_1.mp4,10_42,step102_1,seen,What does the person use to cut slices off the roll?,hands | scissors | dental floss | a knife,a knife,dental floss,proposed
+10_42_step102_2.mp4,10_42,step102_2,seen,What does the person use to cut slices off the roll?,hands | a knife | scissors | dental floss,a knife,dental floss,proposed
+10_42_step102_3.mp4,10_42,step102_3,seen,What does the person use to cut slices off the roll?,a knife | scissors | dental floss | hands,a knife,dental floss,proposed
+10_42_step102_4.mp4,10_42,step102_4,seen,What does the person use to cut slices off the roll?,hands | scissors | dental floss | a knife,a knife,dental floss,proposed
+10_46_step115_1.mp4,10_46,step115_1,seen,What is the tortilla placed on?,bare counter | plate | pan on the stove | cutting board,bare counter,cutting board,proposed
+10_46_step112_1.mp4,10_46,step112_1,seen,Is the nut butter spread all the way to the edge of the tortilla?,yes | no,yes,no,proposed
+10_46_step111_1.mp4,10_46,step111_1,seen,Does any jelly fall or spill while it is scooped?,no | yes,yes,no,proposed
+10_46_step107_1.mp4,10_46,step107_1,seen_with_context,Which side of the tortilla does the jelly go on?,"the other, bare side | the side with the nut butter","the other, bare side",the side with the nut butter,proposed
+10_46_step104_1.mp4,10_46,step104_1,seen,What does the person wipe the knife with?,paper towel | bare hand | cloth,bare hand,paper towel,proposed
+10_46_step114_1.mp4,10_46,step114_1,seen,What does the person use to trim the ends of the roll?,butter knife (rounded tip) | sharp kitchen knife (pointed tip) | spoon or fingers,spoon or fingers,butter knife (rounded tip),proposed
+10_46_step110_1.mp4,10_46,step110_1,seen,How many toothpicks are in the roll?,3 | 10 | 5,10,5,proposed
+10_46_step105_1.mp4,10_46,step105_1,seen,Where is the floss placed for this cut?,"between two toothpicks, so each slice keeps a toothpick | where one slice ends up with no toothpick",where one slice ends up with no toothpick,"between two toothpicks, so each slice keeps a toothpick",proposed
+10_47_step111_1.mp4,10_47,step111_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,spoon | bare hand or fingers | sharp kitchen knife (pointed tip) | butter knife (rounded tip),spoon,butter knife (rounded tip),proposed
+10_47_step107_1.mp4,10_47,step107_1,seen,Does the jelly cover the whole spread area?,"yes, all of it | no, only part of it","no, only part of it","yes, all of it",proposed
+10_47_step113_1.mp4,10_47,step113_1,seen,Which utensil is the person holding to handle the spread or to wipe in this clip?,sharp kitchen knife (pointed tip) | bare hand or fingers | butter knife (rounded tip) | spoon,spoon,butter knife (rounded tip),proposed
+10_47_step112_1.mp4,10_47,step112_1,seen,Where does the nut butter go relative to the jelly?,"around the jelly, not under it | under the jelly (jelly not there yet)","around the jelly, not under it",under the jelly (jelly not there yet),proposed
+10_47_step116_1.mp4,10_47,step116_1,seen,"While the tortilla is rolled, does filling squeeze out of it?",yes | no,yes,no,proposed
+10_47_step114_1.mp4,10_47,step114_1,seen,What does the person use to trim the ends of the roll?,sharp kitchen knife (pointed tip) | spoon or fingers | butter knife (rounded tip),spoon or fingers,butter knife (rounded tip),proposed
+10_47_step109_1.mp4,10_47,step109_1,seen,What are the pinwheels placed in or on?,bowl | cup | plate | cutting board,cup,plate,proposed
+10_48_step115_1.mp4,10_48,step115_1,seen,What is the tortilla placed on?,plate | pan on the stove | cutting board | bare counter,plate,cutting board,proposed
+10_48_step111_1.mp4,10_48,step111_1,seen,How much jelly is on the knife when it leaves the jar?,little or none | a full scoop,little or none,a full scoop,proposed
+10_48_step107_1.mp4,10_48,step107_1,seen,Where is the jelly spread?,"all the way onto the edges | over the middle, edges left clear",all the way onto the edges,"over the middle, edges left clear",proposed
+10_48_step113_1.mp4,10_48,step113_1,seen_with_context,What spread does the person scoop?,dairy butter (pale yellow) | jelly | nut butter (brown),dairy butter (pale yellow),nut butter (brown),proposed
+10_48_step112_1.mp4,10_48,step112_1,seen,How is the spread left on the tortilla?,separate drops or dollops | an even layer,separate drops or dollops,an even layer,proposed
+10_48_step118_1.mp4,10_48,step118_1,seen,Does the paper towel wipe both sides of the knife?,only one side | both sides,only one side,both sides,proposed
+10_48_step116_1.mp4,10_48,step116_1,seen,How thick is the rolled log?,much thicker than two fingers | about as thick as two fingers,much thicker than two fingers,about as thick as two fingers,proposed
+10_48_step110_1.mp4,10_48,step110_1,seen,How many toothpicks are in the roll?,5 | 3 | 10,3,5,proposed
+10_48_step106_1.mp4,10_48,step106_1,seen,Which way does the floss go under the roll?,across the roll | along the length of the roll,along the length of the roll,across the roll,proposed
+10_48_step114_1.mp4,10_48,step114_1,seen_with_context,Which end of the roll is trimmed in this clip?,the end that was already trimmed | an end not trimmed before,the end that was already trimmed,an end not trimmed before,proposed
+10_50_step115_1.mp4,10_50,step115_1,seen,What is the tortilla placed on?,plate | bare counter | cutting board | pan on the stove,plate,cutting board,proposed
+10_50_step111_1.mp4,10_50,step111_1,seen,Does any jelly fall or spill while it is scooped?,no | yes,yes,no,proposed
+10_50_step104_1.mp4,10_50,step104_1,seen,"After wiping, is there still jelly on the knife?",no | yes,yes,no,proposed
+10_50_step116_1.mp4,10_50,step116_1,seen,How thick is the rolled log?,much thicker than two fingers | about as thick as two fingers,much thicker than two fingers,about as thick as two fingers,proposed
+10_50_step110_1.mp4,10_50,step110_1,seen,How many toothpicks are in the roll?,5 | 3 | 10,3,5,proposed
+10_50_step114_1.mp4,10_50,step114_1,seen,How much is cut off each end of the roll?,a thin strip | a large piece,a large piece,a thin strip,proposed
+10_50_step102_1.mp4,10_50,step102_1,seen,What does the person use to cut slices off the roll?,hands | dental floss | scissors | a knife,a knife,dental floss,proposed
+10_50_step102_2.mp4,10_50,step102_2,seen,What does the person use to cut slices off the roll?,hands | a knife | scissors | dental floss,a knife,dental floss,proposed

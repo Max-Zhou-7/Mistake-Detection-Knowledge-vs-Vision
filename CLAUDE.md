@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Project
-Study how much, and what kind of, prior knowledge a video-language model (VLM) needs to detect procedural mistakes. Keep the model and videos fixed, vary only the text knowledge in the prompt, and split results by mistake tag.
+Study how much, and what kind of, prior knowledge a video-language model (VLM) needs to detect procedural mistakes. Keep the model and videos fixed, vary only the text knowledge in the prompt, and split results by mistake label (what_happened x what_should_happen).
 
 ## How to run things
 - Repo: git@github.com:Max-Zhou-7/Mistake-Detection-Knowledge-vs-Vision.git (branch `main`).
@@ -60,16 +60,48 @@ Knowledge levels (prompt context):
 
 Knowledge text per task lives in `knowledge/{task}.yaml`, one field per level. Written by hand or LLM-drafted then checked by me. Do not invent details not supported by the recipe.
 
-Mistake tags (new annotation, stored in `labels/mistake_tags.csv`: dataset, video_id, segment_id, clip, dataset_error_type, tag, unsure, note, status; status is `proposed` until I check a row, then `checked`):
-- `visible`: a person with perfect eyesight who has never seen the task could spot it.
-- `needs_knowledge`: evidence is on screen, but only wrong if you know the rule; once told the rule, judge from video alone.
-- `needs_signals`: even with the rule, cannot judge from frames; needs time, amount, temperature or a hidden state.
-- Rules: ask in order; if torn, pick the earlier tag and set unsure=1; omissions default to needs_knowledge.
-
 Control: use paired correct vs mistaken clips of the same step, to check the model uses the video and not just the text.
 
+## Mistake labels: two questions per mistake
+Test person: perfect eyesight, has never seen this task, and watches this clip
+(plus earlier frames of the same recording).
+
+Q1. what_happened: can you tell what the person actually did?
+- `seen`: directly visible in the clip. E.g. slicing with a knife instead of floss; spilled milk.
+- `seen_with_context`: visible only with object or scene knowledge: reading a label,
+  recognizing a container, or remembering an earlier frame. E.g. white powder that is salt,
+  known only because it came from the salt shaker. Record the kind in `context`
+  (label / container / earlier_frame / other).
+- `not_seen`: cannot be told from the frames at all; needs a measurement or another sense
+  (time, amount, temperature, taste, a hidden state). E.g. tea steeped 1 minute instead of 3.
+
+Q2. what_should_happen: do you need the task's rule to know it is wrong?
+- `obvious`: wrong in any task (spilling, dropping, breaking).
+- `needs_rule`: wrong only given this recipe (wrong tool, ingredient, count, order of a sub-step).
+
+Rules:
+- Answer Q1 and Q2 separately; they do not depend on each other.
+- Judge Q1 at the resolution we use (360p). If it would be seen at higher resolution,
+  set unsure=1 and note "resolution".
+- If torn on Q1, pick the more visible option and set unsure=1.
+- Order errors and missing steps are not labeled here (they need per-video questions).
+
+How it connects to the experiment:
+- The knowledge levels only supply Q2 (the rule). They cannot fix Q1.
+- Perception questions test Q1 directly ("What did the person add: salt or sugar?").
+- Expected: seen+obvious caught at low levels; seen+needs_rule improves once the rule appears;
+  seen_with_context needs the rule AND context; not_seen stays low at every level.
+- Later: a separate "scene knowledge" condition that gives Q1 context
+  (e.g. "the jar with the red lid holds salt"), kept apart from the rule levels.
+
+Old tags map roughly: visible -> seen (+ obvious or needs_rule); needs_knowledge -> seen or
+seen_with_context + needs_rule; needs_signals -> not_seen + needs_rule.
+
+labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_error_type,
+what_happened, context, what_should_happen, unsure, note, status.
+
 ## Metrics
-Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x tag:
+Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mistake label (what_happened x what_should_happen):
 - Main: **per-class rates** (mistake rate = share of mistaken clips answered YES; correct rate = share of correct clips answered NO) and **pair accuracy** (share of correct/mistaken pairs of the same step where both clips are answered right). A model that ignores the video answers both clips of a pair the same way and scores 0.
 - Secondary: precision, recall, F1 for mistake=YES. Answering YES to everything still gets a high F1, so never report F1 alone.
 - Always report the text-only baseline (no video) next to the video results, to measure guessing from the prompt.

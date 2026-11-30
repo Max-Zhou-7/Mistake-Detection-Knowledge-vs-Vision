@@ -1,68 +1,68 @@
-dataset,video_id,segment_id,clip,dataset_error_type,tag,unsure,note,status
-captaincook4d,10_7,step116_1,10_7_step116_1.mp4,Technique Error,visible,1,Filling squeezing out of the roll looks like a mishap even to someone who has never seen the recipe.,proposed
-captaincook4d,10_26,step115_1,10_26_step115_1.mp4,Preparation Error,needs_knowledge,0,"Plate is clearly on screen, but only wrong if you know the recipe asks for a cutting board.",proposed
-captaincook4d,10_26,step118_1,10_26_step118_1.mp4,Preparation Error,needs_knowledge,0,Sharp kitchen knife is visible; wrong only if you know a butter knife is required.,proposed
-captaincook4d,10_26,step111_1,10_26_step111_1.mp4,Preparation Error,needs_knowledge,0,Sharp kitchen knife is visible; wrong only if you know a butter knife is required.,proposed
-captaincook4d,10_26,step116_1,10_26_step116_1.mp4,Technique Error,visible,1,Jelly spilling out of a too-tight roll looks like a mishap without the recipe.,proposed
-captaincook4d,10_26,step110_1,10_26_step110_1.mp4,Measurement Error,needs_knowledge,1,"Toothpick placement is on screen; uneven spacing is only wrong given the 'about 1 inch apart' rule, and judging spacing may need distances.",proposed
-captaincook4d,10_26,step114_1,10_26_step114_1.mp4,Preparation Error,needs_knowledge,1,"Struggling to trim with the butter knife is visible, but a newcomer may not see it as wrong.",proposed
-captaincook4d,10_26,step108_1,10_26_step108_1.mp4,Preparation Error,needs_knowledge,0,Scissors are clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_26,step102_1,10_26_step102_1.mp4,Preparation Error,needs_knowledge,0,Scissors are clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_26,step102_2,10_26_step102_2.mp4,Preparation Error,needs_knowledge,0,Scissors are clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_26,step102_3,10_26_step102_3.mp4,Preparation Error,needs_knowledge,0,Scissors are clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_31,step115_1,10_31_step115_1.mp4,Preparation Error,needs_knowledge,0,Toasting the tortilla on a pan is on screen; wrong only if you know the recipe uses it untoasted.,proposed
-captaincook4d,10_31,step113_1,10_31_step113_1.mp4,Preparation Error,needs_knowledge,0,Spoon is visible; wrong only if you know a butter knife is required.,proposed
-captaincook4d,10_31,step112_1,10_31_step112_1.mp4,Preparation Error,needs_knowledge,0,Spoon is visible; wrong only if you know a butter knife is required.,proposed
-captaincook4d,10_31,step118_1,10_31_step118_1.mp4,Preparation Error,needs_knowledge,0,Wiping a spoon is visible; wrong only if you know the tool should be the knife.,proposed
-captaincook4d,10_31,step111_1,10_31_step111_1.mp4,Preparation Error,needs_knowledge,0,Spoon is visible; wrong only if you know the knife is required.,proposed
-captaincook4d,10_31,step107_1,10_31_step107_1.mp4,Preparation Error,needs_knowledge,0,Spoon is visible; wrong only if you know a butter knife is required.,proposed
-captaincook4d,10_31,step104_1,10_31_step104_1.mp4,Preparation Error,needs_knowledge,0,Wiping a spoon is visible; wrong only if you know the tool should be the knife.,proposed
-captaincook4d,10_31,step116_1,10_31_step116_1.mp4,Technique Error,visible,1,Filling leaking from a too-tight roll looks like a mishap without the recipe.,proposed
-captaincook4d,10_31,step114_1,10_31_step114_1.mp4,Measurement Error;Preparation Error,needs_knowledge,0,Normal knife instead of butter knife is visible given the rule; the 1 inch vs 1/2 inch margin would need distances.,proposed
-captaincook4d,10_31,step108_1,10_31_step108_1.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_31,step102_1,10_31_step102_1.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_31,step102_2,10_31_step102_2.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_31,step102_3,10_31_step102_3.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_42,step115_1,10_42_step115_1.mp4,Preparation Error,needs_knowledge,0,Heating the tortilla on a pan is on screen; wrong only if you know it is used untoasted (the 1 minute itself is not needed).,proposed
-captaincook4d,10_42,step113_1,10_42_step113_1.mp4,Preparation Error,needs_knowledge,1,Knife type is on screen; telling a normal knife from a butter knife at 360p may be hard.,proposed
-captaincook4d,10_42,step112_1,10_42_step112_1.mp4,Technique Error,needs_knowledge,0,Spreading to the very edge is visible; wrong only if you know to leave the edges uncovered.,proposed
-captaincook4d,10_42,step116_1,10_42_step116_1.mp4,Measurement Error;Technique Error,visible,1,Leaking filling looks like a mishap without the recipe; the 2.5 inch thickness would need sizes.,proposed
-captaincook4d,10_42,step114_1,10_42_step114_1.mp4,Preparation Error,needs_knowledge,1,Knife type is on screen; telling a normal knife from a butter knife at 360p may be hard.,proposed
-captaincook4d,10_42,step108_1,10_42_step108_1.mp4,Technique Error,needs_knowledge,1,"Pulling the floss ends at different times is on screen, but subtle; wrong only given the pull-in-opposite-directions rule.",proposed
-captaincook4d,10_42,step102_1,10_42_step102_1.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_42,step102_2,10_42_step102_2.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_42,step102_3,10_42_step102_3.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_42,step102_4,10_42_step102_4.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
-captaincook4d,10_46,step115_1,10_46_step115_1.mp4,Order Error;Preparation Error,needs_knowledge,0,Tortilla on the bare counter is visible; wrong only if you know it belongs on a cutting board (order part scored per video).,proposed
-captaincook4d,10_46,step112_1,10_46_step112_1.mp4,Technique Error,needs_knowledge,0,Nut butter over the edges is visible; wrong only if you know to leave the edges uncovered.,proposed
-captaincook4d,10_46,step111_1,10_46_step111_1.mp4,Order Error;Preparation Error;Technique Error,visible,0,Spilling jelly while scooping is a mishap anyone can see (soiled knife needs the rule; order part scored per video).,proposed
-captaincook4d,10_46,step107_1,10_46_step107_1.mp4,Technique Error,needs_knowledge,0,Jelly on the other side of the tortilla is visible; wrong only if you know it goes on top of the nut butter.,proposed
-captaincook4d,10_46,step104_1,10_46_step104_1.mp4,Preparation Error,needs_knowledge,1,"Wiping the knife with fingers is visible; a newcomer may find it odd, but it is wrong mainly given the paper-towel rule.",proposed
-captaincook4d,10_46,step114_1,10_46_step114_1.mp4,Order Error;Technique Error,needs_knowledge,0,Trimming by hand is visible; wrong only if you know the butter knife is used (order part scored per video).,proposed
-captaincook4d,10_46,step110_1,10_46_step110_1.mp4,Measurement Error,needs_knowledge,1,"10 toothpicks are on screen; wrong only given the 5-toothpick rule, and counting at 360p may be hard.",proposed
-captaincook4d,10_46,step105_1,10_46_step105_1.mp4,Preparation Error,needs_knowledge,1,"Floss placed at the edge so a piece has no toothpick is on screen, but only wrong given the halfway-between-toothpicks rule.",proposed
-captaincook4d,10_47,step111_1,10_47_step111_1.mp4,Order Error;Preparation Error,needs_knowledge,0,Spoon is visible; wrong only if you know the knife is required (order part scored per video).,proposed
-captaincook4d,10_47,step107_1,10_47_step107_1.mp4,Order Error;Technique Error,needs_knowledge,0,Partial jelly coverage is visible; wrong only if you know it should cover the nut butter (order part scored per video).,proposed
-captaincook4d,10_47,step113_1,10_47_step113_1.mp4,Order Error;Preparation Error,needs_knowledge,0,Spoon is visible; wrong only if you know a butter knife is required (order part scored per video).,proposed
-captaincook4d,10_47,step112_1,10_47_step112_1.mp4,Order Error;Technique Error,needs_knowledge,0,Nut butter spread around the jelly is visible; wrong only given the recipe (order part scored per video).,proposed
-captaincook4d,10_47,step116_1,10_47_step116_1.mp4,Technique Error,visible,1,Filling leaking from a too-tight roll looks like a mishap without the recipe.,proposed
-captaincook4d,10_47,step114_1,10_47_step114_1.mp4,Order Error;Preparation Error,needs_knowledge,0,Trimming with a spoon and fingers is visible; wrong only if you know the butter knife is used (order part scored per video).,proposed
-captaincook4d,10_47,step109_1,10_47_step109_1.mp4,Preparation Error,needs_knowledge,0,Cup instead of plate is visible; wrong only if you know they go on a plate.,proposed
-captaincook4d,10_48,step115_1,10_48_step115_1.mp4,Preparation Error,needs_knowledge,0,"Plate is clearly on screen, but only wrong if you know the recipe asks for a cutting board.",proposed
-captaincook4d,10_48,step111_1,10_48_step111_1.mp4,Order Error;Technique Error,needs_knowledge,1,"'Did not scoop properly' is vague; probably visible fumbling, but whether it counts as wrong needs the rule (order part scored per video).",proposed
-captaincook4d,10_48,step107_1,10_48_step107_1.mp4,Order Error;Technique Error,needs_knowledge,0,Jelly spread onto the border is visible; wrong only if you know to leave the edges (order part scored per video).,proposed
-captaincook4d,10_48,step113_1,10_48_step113_1.mp4,Order Error;Preparation Error,needs_knowledge,1,"Normal butter instead of nut butter: colour/packaging are on screen, but telling them apart at 360p may be hard (order part scored per video).",proposed
-captaincook4d,10_48,step112_1,10_48_step112_1.mp4,Measurement Error;Order Error,needs_knowledge,0,Drops of butter instead of an even layer are visible; wrong only if you know it should be spread (order part scored per video).,proposed
-captaincook4d,10_48,step118_1,10_48_step118_1.mp4,Technique Error,needs_knowledge,1,Leaving the underside of the knife unwiped may be hidden from the camera; if not visible this is needs_signals.,proposed
-captaincook4d,10_48,step116_1,10_48_step116_1.mp4,Measurement Error,needs_knowledge,0,A loose roll with big gaps is visible given the 'no gaps' rule; the 2.5 inch thickness alone would need sizes.,proposed
-captaincook4d,10_48,step110_1,10_48_step110_1.mp4,Measurement Error,needs_knowledge,1,"3 toothpicks are on screen; wrong only given the 5-toothpick rule, and counting at 360p may be hard.",proposed
-captaincook4d,10_48,step106_1,10_48_step106_1.mp4,Technique Error,needs_knowledge,0,Floss running along the roll instead of across it is visible; wrong only given the rule.,proposed
-captaincook4d,10_48,step114_1,10_48_step114_1.mp4,Order Error;Preparation Error,needs_knowledge,0,Trimming the same end twice with a spoon is visible; wrong only given the recipe (order part scored per video).,proposed
-captaincook4d,10_50,step115_1,10_50_step115_1.mp4,Preparation Error,needs_knowledge,0,"Plate is clearly on screen, but only wrong if you know the recipe asks for a cutting board.",proposed
-captaincook4d,10_50,step111_1,10_50_step111_1.mp4,Technique Error,visible,0,Spilling jelly while scooping is a mishap anyone can see.,proposed
-captaincook4d,10_50,step104_1,10_50_step104_1.mp4,Preparation Error,needs_knowledge,1,Jelly left on the knife may be too small to see at 360p; if so this is needs_signals.,proposed
-captaincook4d,10_50,step116_1,10_50_step116_1.mp4,Measurement Error,needs_signals,1,"Only error is a thicker log (size); judging 1.5 inches from frames needs a size reference, though a very fat log might be seen by eye.",proposed
-captaincook4d,10_50,step110_1,10_50_step110_1.mp4,Measurement Error,needs_knowledge,1,"3 toothpicks are on screen; wrong only given the 5-toothpick rule, and counting at 360p may be hard (pilot frames: hard).",proposed
-captaincook4d,10_50,step114_1,10_50_step114_1.mp4,Measurement Error,needs_signals,1,Trimming too much is a length judgement (1/2 inch margin); hard to judge from frames without a size reference.,proposed
-captaincook4d,10_50,step102_1,10_50_step102_1.mp4,Preparation Error;Technique Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss (irregular shapes may also be visible).,proposed
-captaincook4d,10_50,step102_2,10_50_step102_2.mp4,Preparation Error,needs_knowledge,0,Knife is clearly visible; wrong only if you know slicing is done with floss.,proposed
+clip,video_id,segment_id,dataset,dataset_error_type,what_happened,context,what_should_happen,unsure,note,status,old_tag
+10_7_step116_1.mp4,10_7,step116_1,captaincook4d,Technique Error,seen,,obvious,1,Filling squeezing out while rolling; wrong in any task. Leak is small at 360p (resolution).,proposed,visible?
+10_26_step115_1.mp4,10_26,step115_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Plate is plainly on screen; only wrong because the recipe asks for a cutting board.,proposed,needs_knowledge
+10_26_step118_1.mp4,10_26,step118_1,captaincook4d,Preparation Error,seen,,needs_rule,1,Pointed kitchen knife vs rounded butter knife: blade tip is small at 360p (resolution).,proposed,needs_knowledge
+10_26_step111_1.mp4,10_26,step111_1,captaincook4d,Preparation Error,seen,,needs_rule,1,Kitchen knife instead of butter knife; blade tip small at 360p (resolution).,proposed,needs_knowledge
+10_26_step116_1.mp4,10_26,step116_1,captaincook4d,Technique Error,seen,,obvious,1,Jelly spilling out while rolling; wrong in any task. Small at 360p (resolution).,proposed,visible?
+10_26_step110_1.mp4,10_26,step110_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Toothpick positions are on screen but thin at 360p (resolution); spacing rule comes from the recipe.,proposed,needs_knowledge?
+10_26_step114_1.mp4,10_26,step114_1,captaincook4d,Preparation Error,seen,,obvious,1,"Visible struggle: the ends do not come off. A failed cut reads as wrong without the recipe, but torn with needs_rule.",proposed,needs_knowledge?
+10_26_step108_1.mp4,10_26,step108_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Scissors plainly visible; only wrong because the recipe says floss.,proposed,needs_knowledge
+10_26_step102_1.mp4,10_26,step102_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Scissors instead of floss.,proposed,needs_knowledge
+10_26_step102_2.mp4,10_26,step102_2,captaincook4d,Preparation Error,seen,,needs_rule,0,Scissors instead of floss.,proposed,needs_knowledge
+10_26_step102_3.mp4,10_26,step102_3,captaincook4d,Preparation Error,seen,,needs_rule,0,Scissors instead of floss.,proposed,needs_knowledge
+10_31_step115_1.mp4,10_31,step115_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Tortilla on a pan on the stove is visible; toasting is only wrong given the recipe.,proposed,needs_knowledge
+10_31_step113_1.mp4,10_31,step113_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Spoon instead of butter knife.,proposed,needs_knowledge
+10_31_step112_1.mp4,10_31,step112_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Spoon instead of butter knife.,proposed,needs_knowledge
+10_31_step118_1.mp4,10_31,step118_1,captaincook4d,Preparation Error,seen,,needs_rule,0,"Wiping a spoon, not a knife.",proposed,needs_knowledge
+10_31_step111_1.mp4,10_31,step111_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Spoon instead of butter knife.,proposed,needs_knowledge
+10_31_step107_1.mp4,10_31,step107_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Spoon instead of butter knife.,proposed,needs_knowledge
+10_31_step104_1.mp4,10_31,step104_1,captaincook4d,Preparation Error,seen,,needs_rule,0,"Wiping a spoon, not a knife.",proposed,needs_knowledge
+10_31_step116_1.mp4,10_31,step116_1,captaincook4d,Technique Error,seen,,obvious,1,Filling leaking from a tight roll; small at 360p (resolution).,proposed,visible?
+10_31_step114_1.mp4,10_31,step114_1,captaincook4d,Measurement Error;Preparation Error,seen,,needs_rule,1,Labeled by the more visible error: kitchen knife (resolution). The 1-inch margin part is not_seen + needs_rule (a distance).,proposed,needs_knowledge
+10_31_step108_1.mp4,10_31,step108_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_31_step102_1.mp4,10_31,step102_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_31_step102_2.mp4,10_31,step102_2,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_31_step102_3.mp4,10_31,step102_3,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_42_step115_1.mp4,10_42,step115_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Tortilla heated on a pan is visible; the 1-minute duration is not needed to see it.,proposed,needs_knowledge
+10_42_step113_1.mp4,10_42,step113_1,captaincook4d,Preparation Error,seen,,needs_rule,1,Kitchen knife vs butter knife; blade tip small at 360p (resolution).,proposed,needs_knowledge?
+10_42_step112_1.mp4,10_42,step112_1,captaincook4d,Technique Error,seen,,needs_rule,0,Nut butter reaches the edges; leaving edges uncovered is a recipe rule.,proposed,needs_knowledge
+10_42_step116_1.mp4,10_42,step116_1,captaincook4d,Measurement Error;Technique Error,seen,,obvious,1,Labeled by the leak (resolution). The 2.5-inch log part is seen-with-unsure + needs_rule (size vs hands).,proposed,visible?
+10_42_step114_1.mp4,10_42,step114_1,captaincook4d,Preparation Error,seen,,needs_rule,1,Normal knife instead of butter knife (resolution).,proposed,needs_knowledge?
+10_42_step108_1.mp4,10_42,step108_1,captaincook4d,Technique Error,seen,,needs_rule,1,"Pull tension is partly a hidden state; torn with not_seen, picked the more visible option (floss stays slack, no cut).",proposed,needs_knowledge?
+10_42_step102_1.mp4,10_42,step102_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_42_step102_2.mp4,10_42,step102_2,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_42_step102_3.mp4,10_42,step102_3,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_42_step102_4.mp4,10_42,step102_4,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge
+10_46_step115_1.mp4,10_46,step115_1,captaincook4d,Order Error;Preparation Error,seen,,needs_rule,0,"Tortilla on the bare counter, no board. Order part is scored per video.",proposed,needs_knowledge
+10_46_step112_1.mp4,10_46,step112_1,captaincook4d,Technique Error,seen,,needs_rule,0,No edge gap; a recipe rule.,proposed,needs_knowledge
+10_46_step111_1.mp4,10_46,step111_1,captaincook4d,Order Error;Preparation Error;Technique Error,seen,,obvious,0,Labeled by the spill (obvious). Soiled-knife part is seen_with_context (earlier_frame) + needs_rule. Order part scored per video.,proposed,visible
+10_46_step107_1.mp4,10_46,step107_1,captaincook4d,Technique Error,seen_with_context,earlier_frame,needs_rule,1,Which side has nut butter is known from earlier frames; may also be visible if the tortilla is flipped in the clip.,proposed,needs_knowledge
+10_46_step104_1.mp4,10_46,step104_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Wiping the knife with a bare hand is visible; recipe says paper towel (arguably unhygienic in any task).,proposed,needs_knowledge?
+10_46_step114_1.mp4,10_46,step114_1,captaincook4d,Order Error;Technique Error,seen,,needs_rule,0,Trimming by hand. Order part scored per video.,proposed,needs_knowledge
+10_46_step110_1.mp4,10_46,step110_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Toothpicks can be counted but are thin at 360p (resolution).,proposed,needs_knowledge?
+10_46_step105_1.mp4,10_46,step105_1,captaincook4d,Preparation Error,seen,,needs_rule,1,Floss position relative to toothpicks; thin objects at 360p (resolution).,proposed,needs_knowledge?
+10_47_step111_1.mp4,10_47,step111_1,captaincook4d,Order Error;Preparation Error,seen,,needs_rule,0,Spoon instead of knife. Order part scored per video.,proposed,needs_knowledge
+10_47_step107_1.mp4,10_47,step107_1,captaincook4d,Order Error;Technique Error,seen,,needs_rule,1,Partial jelly coverage is visible but hard to judge at 360p (resolution). Order part scored per video.,proposed,needs_knowledge
+10_47_step113_1.mp4,10_47,step113_1,captaincook4d,Order Error;Preparation Error,seen,,needs_rule,0,Spoon instead of butter knife. Order part scored per video.,proposed,needs_knowledge
+10_47_step112_1.mp4,10_47,step112_1,captaincook4d,Order Error;Technique Error,seen,,needs_rule,0,Nut butter spread around the jelly (colors differ). Order part scored per video.,proposed,needs_knowledge
+10_47_step116_1.mp4,10_47,step116_1,captaincook4d,Technique Error,seen,,obvious,1,Filling leaking from a tight roll; small at 360p (resolution).,proposed,visible?
+10_47_step114_1.mp4,10_47,step114_1,captaincook4d,Order Error;Preparation Error,seen,,needs_rule,0,Spoon and fingers instead of butter knife. Order part scored per video.,proposed,needs_knowledge
+10_47_step109_1.mp4,10_47,step109_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Cup instead of plate.,proposed,needs_knowledge
+10_48_step115_1.mp4,10_48,step115_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Plate instead of cutting board.,proposed,needs_knowledge
+10_48_step111_1.mp4,10_48,step111_1,captaincook4d,Order Error;Technique Error,seen,,needs_rule,1,Description is vague ('did not scoop properly'); check the clip. Order part scored per video.,proposed,needs_knowledge?
+10_48_step107_1.mp4,10_48,step107_1,captaincook4d,Order Error;Technique Error,seen,,needs_rule,0,Jelly spread onto the edges. Order part scored per video.,proposed,needs_knowledge
+10_48_step113_1.mp4,10_48,step113_1,captaincook4d,Order Error;Preparation Error,seen_with_context,container,needs_rule,1,Dairy butter vs nut butter: known from the tub; color may also tell them apart. Order part scored per video.,proposed,needs_knowledge?
+10_48_step112_1.mp4,10_48,step112_1,captaincook4d,Measurement Error;Order Error,seen,,needs_rule,0,Drops of butter left unspread. Order part scored per video.,proposed,needs_knowledge
+10_48_step118_1.mp4,10_48,step118_1,captaincook4d,Technique Error,seen,,needs_rule,1,Which side of the blade the towel touches is small at 360p (resolution).,proposed,needs_knowledge?
+10_48_step116_1.mp4,10_48,step116_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Log size judged against hands and board; precise thickness needs a measurement (torn with not_seen).,proposed,needs_knowledge
+10_48_step110_1.mp4,10_48,step110_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Toothpicks countable but thin at 360p (resolution).,proposed,needs_knowledge?
+10_48_step106_1.mp4,10_48,step106_1,captaincook4d,Technique Error,seen,,needs_rule,1,Floss direction; thin floss at 360p (resolution).,proposed,needs_knowledge
+10_48_step114_1.mp4,10_48,step114_1,captaincook4d,Order Error;Preparation Error,seen_with_context,earlier_frame,needs_rule,1,Knowing it is the same end needs the earlier trim. Order part scored per video.,proposed,needs_knowledge
+10_50_step115_1.mp4,10_50,step115_1,captaincook4d,Preparation Error,seen,,needs_rule,0,Plate instead of cutting board.,proposed,needs_knowledge
+10_50_step111_1.mp4,10_50,step111_1,captaincook4d,Technique Error,seen,,obvious,0,Jelly spilled while scooping; wrong in any task.,proposed,visible
+10_50_step104_1.mp4,10_50,step104_1,captaincook4d,Preparation Error,seen,,needs_rule,1,Jelly left on the blade after wiping; small at 360p (resolution).,proposed,needs_knowledge?
+10_50_step116_1.mp4,10_50,step116_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Log size judged against hands and board; precise thickness needs a measurement (torn with not_seen).,proposed,needs_signals?
+10_50_step110_1.mp4,10_50,step110_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Toothpicks countable but thin at 360p (resolution).,proposed,needs_knowledge?
+10_50_step114_1.mp4,10_50,step114_1,captaincook4d,Measurement Error,seen,,needs_rule,1,Size of the cut-off ends visible; exact margin needs a measurement (torn with not_seen).,proposed,needs_signals?
+10_50_step102_1.mp4,10_50,step102_1,captaincook4d,Preparation Error;Technique Error,seen,,needs_rule,0,Knife instead of floss (irregular slices too).,proposed,needs_knowledge
+10_50_step102_2.mp4,10_50,step102_2,captaincook4d,Preparation Error,seen,,needs_rule,0,Knife instead of floss.,proposed,needs_knowledge

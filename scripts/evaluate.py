@@ -23,10 +23,12 @@ whose only tags are those, once the clip set contains them.
 Example:
   python scripts/evaluate.py results/smoke_pinwheels_qwen3vl8b_12238030 results/smoke_pinwheels_qwen3vl8b_12238322
   python scripts/evaluate.py results/<run> --csv results/<run>/metrics.csv
-  python scripts/evaluate.py results/<run> --tags labels/mistake_tags.csv   # split by mistake tag
+  python scripts/evaluate.py results/<run> --tags labels/mistake_tags.csv   # split by mistake label
 
-With --tags, each (run, ..., level) is split by tag: a tag group holds that tag's mistaken clips plus ALL correct
-clips, so mistake_rate is per tag and pair_acc only counts pairs whose mistaken clip has that tag.
+With --tags, each (run, ..., level) is split by mistake label (CLAUDE.md, "Mistake labels"): one group per
+what_happened+what_should_happen combination (e.g. seen+needs_rule), plus the two margins (Q1=seen, Q2=obvious, ...).
+A group holds that label's mistaken clips plus ALL correct clips, so mistake_rate is per label and pair_acc only
+counts pairs whose mistaken clip has that label. Files with the old single 'tag' column are still accepted.
 """
 import argparse, collections, csv, json, random, sys
 from pathlib import Path
@@ -153,9 +155,14 @@ def main():
     if len(keep) < len(rows):
         print(f"dropped {len(rows) - len(keep)} answers on clips tagged only {sorted(excl)}", file=sys.stderr)
 
-    tag_of = {}
+    tag_of = {}  # (recording, clip) -> list of group names
     if args.tags:
-        tag_of = {(t["video_id"], t["clip"]): t["tag"] for t in csv.DictReader(open(args.tags))}
+        for t in csv.DictReader(open(args.tags)):
+            if t.get("what_happened"):
+                wh, wsh = t["what_happened"], t["what_should_happen"]
+                tag_of[(t["video_id"], t["clip"])] = [f"{wh}+{wsh}", f"Q1={wh}", f"Q2={wsh}"]
+            else:
+                tag_of[(t["video_id"], t["clip"])] = [t["tag"]]
         n_untagged = len({r["clip"] for r in keep if r["gt_mistake"] == "YES" and (r["recording_id"], r["clip"]) not in tag_of})
         if n_untagged:
             print(f"warning: {n_untagged} mistaken clips have no tag; they appear only under tag 'all'", file=sys.stderr)
@@ -165,14 +172,15 @@ def main():
         groups[base + ("all",)].append(r)
         if args.tags:
             if r["gt_mistake"] == "NO":
-                for t in sorted(set(tag_of.values())):
+                for t in sorted({g for gs in tag_of.values() for g in gs}):
                     groups[base + (t,)].append(r)
-            elif (r["recording_id"], r["clip"]) in tag_of:
-                groups[base + (tag_of[(r["recording_id"], r["clip"])],)].append(r)
+            else:
+                for t in tag_of.get((r["recording_id"], r["clip"]), []):
+                    groups[base + (t,)].append(r)
     order = {"video": 0, "text_only": 1}
-    tag_order = {"all": 0, "visible": 1, "needs_knowledge": 2, "needs_signals": 3}
-    keys = sorted(groups, key=lambda k: (k[0], k[1], order.get(k[2], 9), k[3] != "unnamed", k[3], k[4],
-                                         tag_order.get(k[5], 9), k[5]))
+    def tag_key(t):  # all, then combinations, then Q1 margins, then Q2 margins (old tags sort with combinations)
+        return (t != "all", t.startswith("Q"), t.startswith("Q2="), t)
+    keys = sorted(groups, key=lambda k: (k[0], k[1], order.get(k[2], 9), k[3] != "unnamed", k[3], k[4], tag_key(k[5])))
     table = []
     for k in keys:
         t = {"run": k[0], "wording": k[1], "condition": k[2], "step": k[3], "level": k[4], "tag": k[5],
@@ -188,12 +196,12 @@ def main():
 
     w = 17 if args.boot else 6
     cols = MAIN + EXTRA
-    head = (f"{'run':36s} {'wd':2s} {'cond':9s} {'step':11s} {'L':1s} {'tag':15s} {'rec':>3s} {'nM':>3s} {'nC':>3s} {'pairs':>5s}  "
+    head = (f"{'run':36s} {'wd':2s} {'cond':9s} {'step':11s} {'L':1s} {'label':29s} {'rec':>3s} {'nM':>3s} {'nC':>3s} {'pairs':>5s}  "
             + " ".join(f"{m[:w]:>{w}s}" for m in cols) + f"  {'f1':>5s} unpars badfmt")
     print(head)
     print("-" * len(head))
     for t in table:
-        print(f"{t['run'][-36:]:36s} {t['wording']:2s} {t['condition']:9s} {t['step']:11s} {t['level']:1d} {t['tag']:15s} "
+        print(f"{t['run'][-36:]:36s} {t['wording']:2s} {t['condition']:9s} {t['step']:11s} {t['level']:1d} {t['tag']:29s} "
               f"{t['n_recordings']:3d} {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  "
               + " ".join(f"{cell(t, m):>{w}s}" for m in cols) + f"  {t['f1']:5.2f} {t['unparsed']:6d} {t['bad_format']:6d}")
 
