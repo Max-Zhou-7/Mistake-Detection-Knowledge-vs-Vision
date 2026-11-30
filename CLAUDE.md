@@ -9,7 +9,7 @@ Study how much, and what kind of, prior knowledge a video-language model (VLM) n
 - Run cluster commands through SSH: `ssh explorer "cd /projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision && <cmd>"`
 - PROJECT_ROOT=/projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision (the cluster checkout).
 - Layout under $PROJECT_ROOT (git-ignored unless noted):
-  - `data/`: datasets (e.g. `data/captaincook4d/`, `data/EgoPER/`)
+  - `data/`: datasets (e.g. `data/captaincook4d/`, `data/egoper/`)
   - `envs/mdkv`: the conda env
   - `cache/`: all caches (`cache/hf` = HF_HOME, `cache/pip`, `cache/conda_pkgs`, `cache/torch`, `cache/xdg`)
   - `logs/<jobname>_<jobid>.log`: Slurm logs
@@ -35,7 +35,7 @@ Study how much, and what kind of, prior knowledge a video-language model (VLM) n
 - Official repo: https://github.com/robert80203/EgoPER_official (no public download links; access by email request, see First tasks). Field notes: `docs/egoper_format.md`.
 - 5 cooking tasks: coffee, tea, oatmeal, pinwheels, quesadilla. Recorded with HoloLens2.
 - Files: `annotation.json` (timestamps, step names, step descriptions, action types incl. error type), `{task}_videos.zip`, `training.txt` / `validation.txt` / `test.txt`, `trim_start_end.txt`, `active_object.json`, `{task}_other_modalities.zip` (depth, audio, gaze, hands; not needed at first).
-- Expected layout: `$PROJECT_ROOT/data/EgoPER/{task}/trim_videos/` and `frames_10fps/`.
+- Expected layout: `$PROJECT_ROOT/data/egoper/{task}/trim_videos/` and `frames_10fps/`.
 - Error types in EgoPER: omission, addition, modification, slip, correction.
 - Start with ONE task (tea or coffee) before downloading everything.
 
@@ -65,6 +65,8 @@ Control: use paired correct vs mistaken clips of the same step, to check the mod
 ## Mistake labels: two questions per mistake
 Test person: perfect eyesight, has never seen this task, and watches this clip
 (plus earlier frames of the same recording).
+Context from earlier frames is labeled seen_with_context, context=earlier_frame. The model doesn't see these
+frames in the clip setting, so this label marks mistakes that need information from outside the clip.
 
 Q1. what_happened: can you tell what the person actually did?
 - `seen`: directly visible in the clip. E.g. slicing with a knife instead of floss; spilled milk.
@@ -78,6 +80,14 @@ Q1. what_happened: can you tell what the person actually did?
 Q2. what_should_happen: do you need the task's rule to know it is wrong?
 - `obvious`: wrong in any task (spilling, dropping, breaking).
 - `needs_rule`: wrong only given this recipe (wrong tool, ingredient, count, order of a sub-step).
+
+Clip setting (labeling rules for now):
+- We use isolated step clips only. Assumptions: clips are perfectly cut, nothing outside the clip changes
+  whether it is a mistake, and step boundaries are given.
+- A deviation that happens in the clip counts as a mistake, even if it is fixed later in the clip
+  (note `fixed_in_clip`) or after the clip (note `fixed_later`, if known).
+- Severity is a separate label and does not change the mistake label.
+- Real-time and whole-video settings come later.
 
 Rules:
 - Answer Q1 and Q2 separately; they do not depend on each other.
@@ -109,9 +119,23 @@ Four more columns, filled for the clip's labeled (more visible) error; the other
 - `required_measurement`: only when what_happened=not_seen: what has to be measured, e.g. "thickness of the log
   in inches". Otherwise `none`.
 
+Severity (separate from the mistake label; filled for the labeled error, the other error's values go in `note`).
+Three evidence columns, each `yes` / `no` / `cant_tell`, judged from the clip plus the rest of the recording
+(the review sheets show frames from the clip's end to the finished dish):
+- `result_affected`: the mistake changes the finished dish (its shape, size, filling, look or taste), or the
+  dish ends up different from what the recipe makes.
+- `later_trouble`: the mistake makes a later step harder or causes a problem there (e.g. filling on the edges
+  leaks during rolling), without by itself changing the finished dish.
+- `safety_issue`: the mistake risks injury (cuts, burns) or food safety (dirty surface, unclean tool, hygiene).
+`severity` is derived from them by `scripts/derive_severity.py`, never typed by hand:
+- `critical`: result_affected=yes or safety_issue=yes
+- `minor`: only later_trouble=yes
+- `harmless`: all three no
+- `cant_tell` counts as `no` when computing severity, and any cant_tell sets unsure=1.
+
 labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_error_type,
 what_happened, context, what_should_happen, required_rule, rule_first_level, required_context,
-required_measurement, unsure, note, status, old_tag.
+required_measurement, result_affected, later_trouble, safety_issue, severity, unsure, note, status, old_tag.
 
 ## Metrics
 Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mistake label (what_happened x what_should_happen):
