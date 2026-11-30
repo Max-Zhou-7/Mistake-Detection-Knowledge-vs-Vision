@@ -1,0 +1,72 @@
+{
+  "perception": "results/perception_pinwheels_qwen3vl8b_12244768",
+  "manifest": "data/captaincook4d/manifests/pinwheels.csv",
+  "knowledge": "knowledge/pinwheels.yaml",
+  "levels": [
+    3,
+    4,
+    5
+  ],
+  "model": "Qwen/Qwen3-14B",
+  "max_new_tokens": 96,
+  "seed": 0,
+  "run_name": "ladder_v3_pinwheels_qwen3_14b_12250898",
+  "task": "pinwheels",
+  "knowledge_status": "checked",
+  "git_commit": "ca76695",
+  "wording": "w1",
+  "step_style": "expectation",
+  "conditions": [
+    "perc_model",
+    "perc_true"
+  ],
+  "n_clips": 180,
+  "clips_without_perception_item": [
+    "10_16_step103_1.mp4",
+    "10_16_step117_1.mp4",
+    "10_18_step103_1.mp4",
+    "10_18_step117_1.mp4",
+    "10_24_step103_1.mp4",
+    "10_24_step117_1.mp4",
+    "10_31_step103_1.mp4",
+    "10_42_step103_1.mp4",
+    "10_42_step117_1.mp4",
+    "10_46_step103_1.mp4",
+    "10_46_step117_1.mp4",
+    "10_47_step103_1.mp4",
+    "10_48_step103_1.mp4",
+    "10_50_step103_1.mp4",
+    "10_6_step103_1.mp4",
+    "10_6_step117_1.mp4",
+    "10_7_step103_1.mp4",
+    "10_7_step117_1.mp4"
+  ],
+  "intro": "A person is doing one step of a cooking task. You cannot see the video. A vision model watched the clip and answered questions about what the person did; its answers may be wrong.",
+  "question": "Did the person make a mistake in this clip?\nAnswer in exactly this format, with no other text:\nMISTAKE: YES or NO\nWHAT: <if YES, the mistake in one sentence; if NO, write none>",
+  "decoding": "greedy (do_sample=False)",
+  "answer_token_ids": {
+    "YES": [
+      [
+        14004,
+        "YES"
+      ],
+      [
+        14080,
+        " YES"
+      ]
+    ],
+    "NO": [
+      [
+        5664,
+        " NO"
+      ],
+      [
+        8996,
+        "NO"
+      ]
+    ]
+  },
+  "enable_thinking": false,
+  "torch": "2.8.0+cu126",
+  "started": "2026-11-30 09:43:44"
+}
