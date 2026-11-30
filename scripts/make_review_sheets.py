@@ -106,7 +106,7 @@ def main():
                         for k in aidx]
         del rec
 
-        lines = [(f_title, f"Row {n}: {t['clip']}   (recording {t['video_id']}, {m['start_time']}-{m['end_time']} s)")]
+        lines = [(f_title, f"Row {n}: {t['clip']}   (recording {t['video_id']}, {float(m['start_time']):.1f}-{float(m['end_time']):.1f} s)")]
         lines.append((f_text, "STEP: " + m["description"].split("-", 1)[-1].strip()))
         for tag, desc in errors[t["clip"]]:
             lines.append((f_text, f"ERROR ({tag}): {desc.strip()}"))
@@ -138,7 +138,7 @@ def main():
             d.text((10, y), s, fill="black", font=fnt)
             y += 34 if fnt is f_title else 26
         d.rectangle([0, head + clip_h, fw * cols, head + clip_h + bar - 4], fill="#e8e8e8")
-        d.text((10, head + clip_h + 6), f"AFTER THE CLIP: {m['end_time']} s to the end of {stop_name} "
+        d.text((10, head + clip_h + 6), f"AFTER THE CLIP: {float(m['end_time']):.1f} s to the end of {stop_name} "
                                         f"({stop / rfps:.1f} s)", fill="black", font=f_text)
         ref_top = head + clip_h + bar + after_h
         d.rectangle([0, ref_top, fw * cols, ref_top + bar - 4], fill="#e8e8e8")
