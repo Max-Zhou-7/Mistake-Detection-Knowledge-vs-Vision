@@ -85,6 +85,7 @@ Rules:
   set unsure=1 and note "resolution".
 - If torn on Q1, pick the more visible option and set unsure=1.
 - Order errors and missing steps are not labeled here (they need per-video questions).
+- A clip with two errors is labeled by its more visible error; put the other error's labels in `note`.
 
 How it connects to the experiment:
 - The knowledge levels only supply Q2 (the rule). They cannot fix Q1.
@@ -105,6 +106,7 @@ Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mista
 - Main: **per-class rates** (mistake rate = share of mistaken clips answered YES; correct rate = share of correct clips answered NO) and **pair accuracy** (share of correct/mistaken pairs of the same step where both clips are answered right). A model that ignores the video answers both clips of a pair the same way and scores 0.
 - Secondary: precision, recall, F1 for mistake=YES. Answering YES to everything still gets a high F1, so never report F1 alone.
 - Always report the text-only baseline (no video) next to the video results, to measure guessing from the prompt.
+- Right-reason catch (`scripts/judge_what.py`, LLM judge of the WHAT line): a caught mistake counts as right-reason if the WHAT names either real error of the clip (any annotated error, when a clip has two).
 
 ## Planned code structure
 - `scripts/download_{dataset}.sh`
