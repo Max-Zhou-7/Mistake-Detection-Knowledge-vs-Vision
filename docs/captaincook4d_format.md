@@ -160,3 +160,25 @@ From the pilot (recordings 10_6, 10_50, 10_31; frame sheets in `figs/pilot/`):
 2. Whether every GoPro 360p file matches its `duration(sec)` (checked for 1 so far).
 3. What the 4 `Missing Step` steps with real times are.
 4. Whether `Order Error` is attached to the moved step, the step it displaced, or both.
+
+## Recipes with Timing / Temperature errors (searched 2026-11-29)
+
+Pinwheels has no Timing or Temperature errors, so it cannot test `needs_signals`. Counted from
+`error_annotations.json` (steps, each tag deduped per step). All 177 Timing and 65 Temperature steps have real
+times (none are `-1`) [confirmed]. Sizes are GoPro 360p, measured with 1-byte range requests [confirmed].
+
+| id | Recipe | Recordings | Timing steps | Temperature steps | Recordings with either | 360p size |
+|---|---|---|---|---|---|---|
+| 1 | Microwave Egg Sandwich | 18 | 18 | 5 | 11 | 1.20 GB |
+| 16 | Scrambled Eggs | 16 | 12 | 9 | 7 | 2.50 GB |
+| 20 | Sauted Mushrooms | 14 | 14 | 6 | 7 | 2.05 GB |
+| 2 | Dressed Up Meatballs | 16 | 16 | 3 | 9 | 2.13 GB |
+| 15 | Tomato Chutney | 15 | 10 | 9 | 7 | 2.33 GB |
+| 18 | Zoodles | 15 | 9 | 6 | 8 | 1.58 GB |
+
+Other recipes have 0 to 11 Timing and 0 to 4 Temperature steps; Tomato Mozzarella Salad has none of either.
+
+Kinds of description [confirmed, examples]: microwave power ("medium instead of high"), microwave or cooking time
+("5 minutes instead of 1.5 min", "1.5 minutes instead of 3"), stove heat ("high heat instead of medium"). Microwave
+power and stove heat may sometimes be readable on a display or dial (then `needs_knowledge`, not `needs_signals`)
+[inferred; check in the video]. Some Timing tags are not durations ("don't wait for pan to be hot") [confirmed].

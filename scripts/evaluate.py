@@ -12,6 +12,11 @@ replacement (--boot times, fixed --seed), because clips from one recording are n
 Secondary: precision, recall and F1 for mistake=YES; unparsed = no YES/NO found (counted as wrong);
 bad_fmt = answers missing the MISTAKE:/WHAT: labels (still scored if the YES/NO is clear).
 
+Runs made with run_vlm.py --score-logits also get auc: ROC AUC of p_yes (mistaken clips should score higher;
+ties count half). With --judgments (results/<run>/judgments.jsonl from judge_what.py), mistaken clips also get
+right_strict (answered YES and the judge says MATCH) and right_lenient (MATCH or PARTIAL), as shares of all
+mistaken clips. Both get bootstrap intervals.
+
 Order errors and Missing Step are not single-clip questions (see CLAUDE.md). Use --exclude-tags to drop clips
 whose only tags are those, once the clip set contains them.
 
@@ -27,6 +32,17 @@ import argparse, collections, csv, json, random, sys
 from pathlib import Path
 
 from answers import parse  # scripts/answers.py
+
+
+def auc(rows):
+    """ROC AUC of p_yes for mistaken vs correct clips (Mann-Whitney; ties count 0.5)."""
+    pos = [r["p_yes"] for r in rows if r["gt_mistake"] == "YES"]
+    neg = sorted(r["p_yes"] for r in rows if r["gt_mistake"] == "NO")
+    if not pos or not neg:
+        return float("nan")
+    import bisect
+    wins = sum(bisect.bisect_left(neg, p) + 0.5 * (bisect.bisect_right(neg, p) - bisect.bisect_left(neg, p)) for p in pos)
+    return wins / (len(pos) * len(neg))
 
 
 def load(run_dir):
@@ -74,12 +90,16 @@ def score(rows):
         "balanced": (rec + safe(tn, len(cor))) / 2,
         "pair_acc": safe(both, n_pairs),
         "precision": prec, "recall": rec, "f1": safe(2 * prec * rec, prec + rec),
+        "auc": auc(rows) if rows and all("p_yes" in r for r in rows) else float("nan"),
+        "right_strict": safe(sum(r.get("verdict") == "MATCH" for r in mis), len(mis)),
+        "right_lenient": safe(sum(r.get("verdict") in ("MATCH", "PARTIAL") for r in mis), len(mis)),
         "unparsed": sum(r["pred_mistake"] is None for r in rows),
         "bad_format": sum(not r["format_ok"] for r in rows),
     }
 
 
 MAIN = ["mistake_rate", "correct_rate", "balanced", "pair_acc"]
+EXTRA = []  # "auc", "right_strict", "right_lenient" when the inputs have them (set in main)
 
 
 def bootstrap(rows, n_boot, seed):
@@ -89,11 +109,11 @@ def bootstrap(rows, n_boot, seed):
         by_rec[r["recording_id"]].append(r)
     recs = sorted(by_rec)
     rng = random.Random(seed)
-    draws = {m: [] for m in MAIN}
+    draws = {m: [] for m in MAIN + EXTRA}
     for _ in range(n_boot):
         sample = [r for rec in rng.choices(recs, k=len(recs)) for r in by_rec[rec]]
         sc = score(sample)
-        for m in MAIN:
+        for m in MAIN + EXTRA:
             if sc[m] == sc[m]:  # skip nan (e.g. a resample with no mistaken clips)
                 draws[m].append(sc[m])
     out = {}
@@ -111,11 +131,23 @@ def main():
                     help="drop mistaken clips whose tags are ALL in this list")
     ap.add_argument("--csv", help="also write the table here")
     ap.add_argument("--tags", help="labels/mistake_tags.csv; adds a per-tag split (column 'tag')")
+    ap.add_argument("--judgments", help="judgments.jsonl from judge_what.py (same run); adds right-reason rates")
     ap.add_argument("--boot", type=int, default=1000, help="bootstrap resamples (0 = no intervals)")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
     rows = [r for d in args.runs for r in load(d)]
+    if args.judgments:
+        verdict = {(j["clip"], j["pred_what"]): j["verdict"] for j in map(json.loads, open(args.judgments))}
+        for r in rows:
+            if r["condition"] == "video" and r["gt_mistake"] == "YES" and r["pred_mistake"] == "YES":
+                r["verdict"] = verdict.get((r["clip"], r["pred_what"] or ""))
+        missing = sum(1 for r in rows if "verdict" in r and r["verdict"] is None)
+        if missing:
+            print(f"warning: {missing} caught mistakes have no judgment (counted as not right)", file=sys.stderr)
+        EXTRA.extend(["right_strict", "right_lenient"])
+    if all("p_yes" in r for r in rows):
+        EXTRA.insert(0, "auc")
     excl = set(args.exclude_tags)
     keep = [r for r in rows if not (r["gt_tags"] and set(r["gt_tags"].split(";")) <= excl)]
     if len(keep) < len(rows):
@@ -155,14 +187,15 @@ def main():
         return f"{t[m]:.2f}"
 
     w = 17 if args.boot else 6
+    cols = MAIN + EXTRA
     head = (f"{'run':36s} {'wd':2s} {'cond':9s} {'step':11s} {'L':1s} {'tag':15s} {'rec':>3s} {'nM':>3s} {'nC':>3s} {'pairs':>5s}  "
-            + " ".join(f"{m[:w]:>{w}s}" for m in MAIN) + f"  {'f1':>5s} unpars badfmt")
+            + " ".join(f"{m[:w]:>{w}s}" for m in cols) + f"  {'f1':>5s} unpars badfmt")
     print(head)
     print("-" * len(head))
     for t in table:
         print(f"{t['run'][-36:]:36s} {t['wording']:2s} {t['condition']:9s} {t['step']:11s} {t['level']:1d} {t['tag']:15s} "
               f"{t['n_recordings']:3d} {t['n_mistake']:3d} {t['n_correct']:3d} {t['n_pairs']:5d}  "
-              + " ".join(f"{cell(t, m):>{w}s}" for m in MAIN) + f"  {t['f1']:5.2f} {t['unparsed']:6d} {t['bad_format']:6d}")
+              + " ".join(f"{cell(t, m):>{w}s}" for m in cols) + f"  {t['f1']:5.2f} {t['unparsed']:6d} {t['bad_format']:6d}")
 
     if args.csv:
         with open(args.csv, "w", newline="") as f:
