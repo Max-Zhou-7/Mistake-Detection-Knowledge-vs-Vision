@@ -8,7 +8,7 @@ Example (needs decord + Pillow, i.e. the mdkv env; run on a compute node):
   python scripts/make_review_sheets.py --manifest data/captaincook4d/manifests/pinwheels.csv \
       --clip-dir data/captaincook4d/clips --out figs/review
 """
-import argparse, csv, textwrap
+import argparse, csv, json, textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -30,6 +30,8 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--clip-dir", required=True)
     ap.add_argument("--out", default="figs/review")
+    ap.add_argument("--annotations", default="external/captaincook4d_annotations/annotation_json/error_annotations.json",
+                    help="for (tag, description) pairs; the manifest stores tags sorted, so it cannot pair them")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--frame-width", type=int, default=480)
     args = ap.parse_args()
@@ -41,6 +43,13 @@ def main():
     man = {r["clip"]: r for r in csv.DictReader(open(args.manifest))}
     pq = {r["clip"]: r for r in csv.DictReader(open(args.questions))} if Path(args.questions).exists() else {}
     rows = list(csv.DictReader(open(args.tags)))
+    errors = {}  # clip name (as extract_clips.py names it) -> [(tag, description)] in annotation order
+    for rec in json.load(open(args.annotations)):
+        occ = {}
+        for st in rec["step_annotations"]:
+            occ[st["step_id"]] = occ.get(st["step_id"], 0) + 1
+            name = f"{rec['recording_id']}_step{st['step_id']}_{occ[st['step_id']]}.mp4"
+            errors[name] = [(e["tag"], e["description"]) for e in st.get("errors", [])]
     fw, cols = args.frame_width, 4
     fh = fw * 9 // 16
     f_title, f_text, f_small = font(26), font(19), font(15)
@@ -53,10 +62,8 @@ def main():
 
         lines = [(f_title, f"Row {n}: {t['clip']}   (recording {t['video_id']}, {m['start_time']}-{m['end_time']} s)")]
         lines.append((f_text, "STEP: " + m["description"].split("-", 1)[-1].strip()))
-        tags = m["error_tags"].split(";")
-        descs = m["error_descriptions"].split(" | ")  # extract_clips.py joins descriptions with " | ", tags with ";"
-        for i, d in enumerate(descs):
-            lines.append((f_text, f"ERROR ({tags[i] if i < len(tags) else '?'}): {d.strip()}"))
+        for tag, desc in errors[t["clip"]]:
+            lines.append((f_text, f"ERROR ({tag}): {desc.strip()}"))
         lab = "   ".join(f"{k}={v}" for k, v in t.items() if k not in SKIP and k != "note" and v != "")
         lines.append((f_text, "LABELS: " + lab))
         lines.append((f_text, "NOTE: " + t.get("note", "")))
