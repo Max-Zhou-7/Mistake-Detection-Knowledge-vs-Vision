@@ -98,8 +98,20 @@ How it connects to the experiment:
 Old tags map roughly: visible -> seen (+ obvious or needs_rule); needs_knowledge -> seen or
 seen_with_context + needs_rule; needs_signals -> not_seen + needs_rule.
 
+Four more columns, filled for the clip's labeled (more visible) error; the other error's values go in `note`:
+- `required_rule`: the exact line from `knowledge/{task}.yaml` that the mistake breaks, copied word for word
+  (without its list number or bullet). `none` if what_should_happen=obvious. `not_in_levels` if it needs a rule
+  but no yaml line covers it.
+- `rule_first_level`: `3`, `4` or `5`: the lowest level whose text contains that rule (levels are cumulative).
+  `none` for obvious mistakes and for `not_in_levels`.
+- `required_context`: only when what_happened=seen_with_context: the object or scene fact needed to tell what
+  happened, e.g. "the container holds dairy butter, not nut butter". Otherwise `none`.
+- `required_measurement`: only when what_happened=not_seen: what has to be measured, e.g. "thickness of the log
+  in inches". Otherwise `none`.
+
 labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_error_type,
-what_happened, context, what_should_happen, unsure, note, status.
+what_happened, context, what_should_happen, required_rule, rule_first_level, required_context,
+required_measurement, unsure, note, status, old_tag.
 
 ## Metrics
 Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mistake label (what_happened x what_should_happen):
