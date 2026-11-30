@@ -1,0 +1,7 @@
+{
+  "judge_model": "Qwen/Qwen3-14B",
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "prompt_template": "You are checking whether a model correctly identified a mistake in a cooking video clip.\n\nStep the person was doing: {step}\nTrue mistake(s), from the dataset annotation: {truth}\nModel's description of the mistake: {what}\n\nDoes the model's description name the true mistake?\n- MATCH: it names the true mistake (same action or object and the same problem), even in different words.\n- PARTIAL: it points at the right object or action but the problem is vague, incomplete, or only partly right.\n- WRONG: it describes a different problem, or something that did not happen.\nIf several true mistakes are listed, judge against the one the description is closest to.\n\nAnswer in exactly this format:\nVERDICT: MATCH or PARTIAL or WRONG\nREASON: <one sentence>",
+  "started": "2026-11-29 20:58:32"
+}
