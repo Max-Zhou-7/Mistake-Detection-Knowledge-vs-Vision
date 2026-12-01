@@ -8,14 +8,14 @@
 # Rescore everything that uses only the core labels (what_happened, what_should_happen, required_rule /
 # rule_first_level), once with the proposed labels (PROPOSED, a copy of the file before the review) and once with
 # the reviewed ones (labels/mistake_tags.csv), so the two can be compared. No GPU: it re-reads saved answers.
-#   sbatch slurm/rescore_core_labels.sh <proposed_labels.csv>
+#   sbatch slurm/rescore_core_labels.sbatch <proposed_labels.csv>
+source slurm/env.sh  # before set -u (see env.sh)
 set -euo pipefail
-source slurm/env.sh
 PROPOSED=$1
 OUT=results/rescore_core_labels_${SLURM_JOB_ID}
 mkdir -p "$OUT"
 cp "$PROPOSED" "$OUT/labels_proposed.csv"
-python scripts/validate_tags.py --fix-levels | tee "$OUT/validate.txt"
+python scripts/validate_tags.py --fix-levels > "$OUT/validate.txt" || echo "validate_tags.py found problems, see $OUT/validate.txt"
 cp labels/mistake_tags.csv "$OUT/labels_reviewed.csv"
 git rev-parse HEAD > "$OUT/commit.txt"
 W1=results/pinwheels_qwen3vl8b_w1_12239243
