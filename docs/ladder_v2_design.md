@@ -1,6 +1,6 @@
 # Ladder version 2: state-check questions from the knowledge text (design, not run)
 
-Status: design only, 2026-11-30. Nothing has been generated or run.
+Status: built 2026-12-01 (scripts/ladder_v2.py, slurm/ladder_v2.sbatch); draft questions generated (knowledge/pinwheels_state_questions.yaml, status proposed), not run yet. See docs/status.md.
 
 ## Where it sits on the ladder
 1. **Version 1, direct question**: video + knowledge text -> "Did the person make a mistake?" (run_vlm.py).
