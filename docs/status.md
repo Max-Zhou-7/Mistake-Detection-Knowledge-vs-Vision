@@ -76,7 +76,10 @@ work that must stay blind to the errors (ladder version 2 questions, potential_s
    `rclone lsd onedrive:`, find the EgoPER folder, show per-task sizes, check `df -h /projects/MCADS`, and download
    annotations + RGB videos of all 5 tasks into `data/egoper/` (ask first if over 100 GB; no full download until
    Zilu confirms MCADS space), then `rclone check` each. Then fill the unknowns in `docs/egoper_format.md`.
-6. **Severity columns review (Zilu):** result_affected, later_trouble, safety_issue, potential_severity,
+6. **Subgoal framework:** `docs/subgoal_framework.md` (started 2026-12-01, written outside this session) defines
+   a mistake as an essential subgoal not met. None of its steps has been run; step 1 (the blind subgoal list)
+   must be written by an agent that has seen no labels or error descriptions.
+7. **Severity columns review (Zilu):** result_affected, later_trouble, safety_issue, potential_severity,
    interacts_with, recording_outcomes.csv; set `status=checked` when done, then rerun validate_tags.py.
 
 ## Where each result lives
