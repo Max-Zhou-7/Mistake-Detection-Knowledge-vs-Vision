@@ -20,6 +20,9 @@ Study how much, and what kind of, prior knowledge a video-language model (VLM) n
 - **Only read and write inside $PROJECT_ROOT.** No project files, data, envs or caches anywhere else on Explorer (not /home, /scratch, or other /projects/MCADS folders).
 - Never run heavy work on login nodes: no installs, downloads, extraction or model runs. Use `sbatch`, or one-shot `srun -p short ... <command>`.
 - Never paste commands after `srun --pty bash`; use batch jobs or one-shot srun.
+- Transfers between the laptop and the cluster (scp, rsync) go through the transfer node, ssh host `xfer`, where
+  /projects/... on Explorer is /work/... (PROJECT_ROOT is /work/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision
+  there). Never transfer large data through the login node (`explorer`); use it only for commands.
 - Check `squeue -u zhou.zilu` before resubmitting a job.
 - GPU partition `gpu`, 8 h limit. Use A100 (H200 is often unavailable; avoid V100/T4).
 - torch must be the CUDA 12.6 build (`+cu126`).
