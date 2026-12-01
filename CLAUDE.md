@@ -6,6 +6,8 @@ Study how much, and what kind of, prior knowledge a video-language model (VLM) n
 ## How to run things
 - Repo: git@github.com:Max-Zhou-7/Mistake-Detection-Knowledge-vs-Vision.git (branch `main`).
 - Code is edited here on the laptop, pushed to GitHub, then pulled on Explorer.
+- **On the laptop, only read and write inside the project folder.** Don't search the home folder or look in
+  Downloads, Desktop or Documents (outside this project). If a file from elsewhere is needed, ask Zilu for its path.
 - Run cluster commands through SSH: `ssh explorer "cd /projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision && <cmd>"`
 - PROJECT_ROOT=/projects/MCADS/zilu/ondemand/dev/mistakeDetectionKnowledgeVision (the cluster checkout).
 - Layout under $PROJECT_ROOT (git-ignored unless noted):
