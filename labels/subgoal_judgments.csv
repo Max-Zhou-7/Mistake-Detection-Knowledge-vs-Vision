@@ -1,0 +1,145 @@
+recording_id,subgoal_id,clip_judgment,clip_uncertain_reason,resolved_judgment,resolved_uncertain_reason,resolved_by,evidence,status
+10_6,sg_tortilla_flat_on_clean_surface,met,,met,,none,step115 t=11.4s: tortilla flat on the wooden board,proposed
+10_6,sg_nut_butter_layer,met,,met,,none,"step112 t=23-39s: nut butter over the middle, thin pale rim at the edge",proposed
+10_6,sg_jelly_layer,uncertain,resolution,uncertain,resolution,none,"step107 t=4-21s: knife spreads over the nut butter, jelly too thin/pale to see at 360p; slices on the plate too small to show it",proposed
+10_6,sg_jelly_jar_kept_clean,met,,met,,none,step118 t=4-9s: knife wiped with a paper towel before step111,proposed
+10_6,sg_closed_log,met,,met,,none,"step116 t=7-12s: one closed log, no filling visible at the ends",proposed
+10_6,sg_roll_held_closed,uncertain,resolution,met,,outcome,step110: toothpicks too thin to count; later the slices stay closed on the plate (step109 t=19-24s),proposed
+10_6,sg_ends_trimmed,uncertain,resolution,met,,outcome,step114 t=3-14s: both ends cut off; whether end toothpicks stay is not readable; outer slices intact later,proposed
+10_6,sg_clean_slices,uncertain,resolution,met,,outcome,step108/102: separate pieces come off; spiral and toothpick not readable; pieces round and closed on the plate,proposed
+10_6,sg_whole_roll_sliced,met,,met,,none,step102_3 t=11s: only separate pieces on the board,proposed
+10_6,sg_pinwheels_on_plate,met,,met,,none,step109 t=19-24s: all pieces on a plate; ends discarded in step103,proposed
+10_6,sg_hands_and_mouth_hygiene,met,,met,,none,no event in sampled frames,proposed
+10_6,sg_food_kept_off_dirty_surfaces,met,,met,,none,no event in sampled frames,proposed
+10_16,sg_tortilla_flat_on_clean_surface,met,,met,,none,step115 t=40-50s: tortilla flat on a white board,proposed
+10_16,sg_nut_butter_layer,met,,met,,none,"step112 t=63-79s: layer over most of the tortilla, thin bare rim",proposed
+10_16,sg_jelly_layer,met,,met,,none,"step107 t=16-33s: streaks of jelly spread over the nut butter (patchy, within good enough)",proposed
+10_16,sg_jelly_jar_kept_clean,met,,met,,none,step118 t=10-21s: knife wiped with a paper towel before step111,proposed
+10_16,sg_closed_log,met,,met,,none,"step116 t=18-23s: one closed log, no visible leak",proposed
+10_16,sg_roll_held_closed,uncertain,resolution,met,,outcome,"step110: toothpicks thin; slices stay closed later (step102, step109)",proposed
+10_16,sg_ends_trimmed,uncertain,resolution,met,,outcome,step114 t=12-31s: knife cuts at both ends; end toothpicks not readable; outer slices intact later,proposed
+10_16,sg_clean_slices,uncertain,resolution,met,,outcome,step108/102: separate round pieces; spiral/toothpick not readable; pieces intact on the plate,proposed
+10_16,sg_whole_roll_sliced,met,,met,,none,step102_3 t=47s: a row of separate pieces,proposed
+10_16,sg_pinwheels_on_plate,met,,met,,none,step109 t=37s: pieces in a row on a plate,proposed
+10_16,sg_hands_and_mouth_hygiene,met,,met,,none,no event in sampled frames,proposed
+10_16,sg_food_kept_off_dirty_surfaces,met,,met,,none,no event in sampled frames,proposed
+10_18,sg_tortilla_flat_on_clean_surface,met,,met,,none,step115 t=28-35s: tortilla flat on the wooden board,proposed
+10_18,sg_nut_butter_layer,met,,met,,none,"step112 t=24-40s: layer over most of the tortilla, pale rim",proposed
+10_18,sg_jelly_layer,met,,met,,none,step107 t=5-24s: orange jelly spread over the nut butter,proposed
+10_18,sg_jelly_jar_kept_clean,met,,met,,none,step118 t=5-8s: knife wiped with a paper towel before step111,proposed
+10_18,sg_closed_log,met,,met,,none,"step116 t=12-16s: closed log, no visible leak",proposed
+10_18,sg_roll_held_closed,uncertain,resolution,met,,outcome,step110 t=14-35s: toothpicks being inserted but too thin to count; slices stay closed later,proposed
+10_18,sg_ends_trimmed,uncertain,resolution,met,,outcome,step114 t=6-16s: ends cut; end toothpicks not readable; outer slices intact later,proposed
+10_18,sg_clean_slices,uncertain,resolution,met,,outcome,step108/102: separate pieces; spiral/toothpick not readable; pieces intact on the plate,proposed
+10_18,sg_whole_roll_sliced,met,,met,,none,step102_3 t=15s: only separate pieces on the board,proposed
+10_18,sg_pinwheels_on_plate,met,,met,,none,step109 t=10-13s: pieces on a plate (pink swirl is the plate's print); ends taken to the bin in step103,proposed
+10_18,sg_hands_and_mouth_hygiene,met,,met,,none,no event in sampled frames,proposed
+10_18,sg_food_kept_off_dirty_surfaces,met,,met,,none,no event in sampled frames,proposed
+10_24,sg_tortilla_flat_on_clean_surface,uncertain,resolution,met,,outcome,"step115: tortilla taken from the pack, board not clearly in frame; step113 t=50s shows it flat on a white board",proposed
+10_24,sg_nut_butter_layer,uncertain,resolution,met,,outcome,step112 t=40-49s: layer over most of the tortilla; rim not readable (dim); no filling squeezed out when rolled (step116),proposed
+10_24,sg_jelly_layer,uncertain,resolution,uncertain,resolution,none,"step107 t=6-24s: knife spreads over the nut butter, jelly not readable (dim); not readable later either",proposed
+10_24,sg_jelly_jar_kept_clean,met,,met,,none,step118 t=14-23s: knife wiped with a paper towel before step111,proposed
+10_24,sg_closed_log,met,,met,,none,step116 t=13-22s: closed log on the board,proposed
+10_24,sg_roll_held_closed,uncertain,resolution,met,,outcome,step110: toothpicks not readable; slices stay closed on the plate,proposed
+10_24,sg_ends_trimmed,uncertain,resolution,met,,outcome,step114 t=3-14s: knife at both ends; end toothpicks not readable; outer slices intact later,proposed
+10_24,sg_clean_slices,uncertain,resolution,met,,outcome,step108/102: separate pieces; spiral/toothpick not readable; pieces intact on the plate,proposed
+10_24,sg_whole_roll_sliced,met,,met,,none,step102_3 t=24s: only separate pieces,proposed
+10_24,sg_pinwheels_on_plate,met,,met,,none,step109 t=22-28s: pieces on a plate,proposed
+10_24,sg_hands_and_mouth_hygiene,met,,met,,none,no event in sampled frames,proposed
+10_24,sg_food_kept_off_dirty_surfaces,met,,met,,none,no event in sampled frames,proposed
+10_7,sg_tortilla_flat_on_clean_surface,met,,met,,none,step115_1 t=40.8s: whole tortilla lies open and flat on the wooden board,proposed
+10_7,sg_nut_butter_layer,met,,met,,none,step112_1 t=29.7-59.5s: nut butter spread over most of the tortilla with a thin bare rim on most of the edge,proposed
+10_7,sg_jelly_layer,met,,met,,none,"step107_1 t=6.0-30.1s: jelly spread over the nut-butter area, patchy, not past the edge",proposed
+10_7,sg_jelly_jar_kept_clean,met,,met,,none,step118_1 t=4.3-8.5s: knife wiped with a paper towel before it goes into the jelly jar in step111_1 (t=12.9s),proposed
+10_7,sg_closed_log,uncertain,resolution,met,,outcome,step116_1 t=6.3-15.7s: single log formed; dataset says 'Filling leaked' but any leak is too small to see; later the slices stay closed and filled on the plate (step109_1 t=23.7s),proposed
+10_7,sg_roll_held_closed,uncertain,resolution,met,,outcome,step110_1 t=29.2-58.3s: hands work along the roll but toothpicks are too thin to see at 360p; slices stay closed through slicing and on the plate (step109_1),proposed
+10_7,sg_ends_trimmed,met,,met,,none,step114_1 t=2.9-11.7s: both ends cut off with the knife; step103_1 t=2.8-4.6s ends carried to the bin,proposed
+10_7,sg_clean_slices,uncertain,resolution,met,,outcome,step108_1/102_1-3: floss cuts through the roll but slice faces are too small to judge; step109_1 t=14.2-23.7s separate unsquashed pieces on the plate,proposed
+10_7,sg_whole_roll_sliced,met,,met,,none,"step102_3 t=11.8-15.7s: roll is all separate pieces on the board, no long uncut length left",proposed
+10_7,sg_pinwheels_on_plate,met,,met,,none,"step109_1 t=23.7s: plate holds the pieces, board has only jelly smears; ends went to the bin in step103_1",proposed
+10_7,sg_hands_and_mouth_hygiene,met,,met,,none,"all clips: no licking, no finger-wiping of utensils, no bin/floor touch before food in sampled frames (step103_1 ends dropped into bin without visible contact)",proposed
+10_7,sg_food_kept_off_dirty_surfaces,met,,met,,none,all clips: no food or knife dropped or on a dirty spot in sampled frames,proposed
+10_26,sg_tortilla_flat_on_clean_surface,met,,met,,none,step115_1 t=25.4s: whole tortilla lies flat on a grey plate on the counter (plate is a clean flat surface),proposed
+10_26,sg_nut_butter_layer,not_met,,not_met,,none,"Steps 113 and 112 missing; at start of next performed step (step118_1 t=13.9s, also step111_1 t=7.9s) the tortilla on the plate is bare, then jelly goes straight onto it",proposed
+10_26,sg_jelly_layer,met,,met,,none,"step107_1 t=4.6-23.0s: jelly spread with the knife in patches over the central tortilla (patchy is fine; there is no nut butter under it, failed in sg_nut_butter_layer)",proposed
+10_26,sg_jelly_jar_kept_clean,met,,met,,none,"step118_1 t=11.1s: knife wiped with a paper towel before jelly; no nut butter was ever scooped, and jelly comes from a squeeze bottle (step111_1 t=3.9s)",proposed
+10_26,sg_closed_log,uncertain,borderline,uncertain,borderline,none,"step116_1 t=25.9s: one closed log on the plate, but a jelly smear lies beside it (dataset: 'The jelly spills out'); amount squeezed out is near the good-enough line; later frames can't separate the leak from the scissors damage",proposed
+10_26,sg_roll_held_closed,uncertain,borderline,not_met,,outcome,"step110_1 t=36.7s: about 4-5 toothpicks bunched over the middle of the log, ends free (seam not readable); later: step109_1 t=6.0s pieces partly unrolled with toothpicks lying loose beside them",proposed
+10_26,sg_ends_trimmed,uncertain,borderline,uncertain,borderline,none,"step114_1 t=2.0-10.0s: knife struggles at the ends, a small bit is pulled off by hand (t=8.7s) and put on the towel; unclear whether both ends come off (dataset: 'Not able to trim the ends'); later scissors cuts don't show which pieces are ends",proposed
+10_26,sg_clean_slices,uncertain,borderline,not_met,,outcome,"step108_1 t=5.4-13.4s: roll cut with scissors on the plate, slice faces small; later: step102_3 t=4.0s and step109_1 t=6.0s pieces ragged and partly unrolled, toothpicks no longer in them",proposed
+10_26,sg_whole_roll_sliced,met,,met,,none,step102_3 t=4.0s: no uncut length left; the roll lies on the plate as separate pieces,proposed
+10_26,sg_pinwheels_on_plate,not_met,,not_met,,none,"step109_1 t=6.0s: pieces are on the plate but several are opened/unrolled with toothpicks lying beside them and jelly smeared; trimmed bits are on the paper towel, not the plate",proposed
+10_26,sg_hands_and_mouth_hygiene,met,,met,,none,all clips: no licking or dirty-object-then-food touch in sampled frames; hands washed with paper towel at sink (~164 s),proposed
+10_26,sg_food_kept_off_dirty_surfaces,met,,met,,none,all clips: no dropped food or utensil in sampled frames; knife rests on paper towel,proposed
+10_31,sg_tortilla_flat_on_clean_surface,met,,met,,none,"step115_1 t=17.2s tortilla warmed in a pan on the stove, t=43.1s then lies whole and flat on the white cutting board",proposed
+10_31,sg_nut_butter_layer,met,,met,,none,"step112_1 t=21.7-54.3s: nut butter spread (with a spoon) over most of the tortilla, bare rim left",proposed
+10_31,sg_jelly_layer,met,,met,,none,"step107_1 t=6.1-30.6s: jelly spooned and spread over the nut butter, patchy",proposed
+10_31,sg_jelly_jar_kept_clean,met,,met,,none,"step118_1 t=12.7-17.0s: spoon wiped with a paper towel (and taken to the sink, step111_1 t=0s) before it goes into the jelly jar (step111_1 t=25.7s)",proposed
+10_31,sg_closed_log,uncertain,resolution,met,,outcome,"step116_1 t=7.9-15.8s: single log formed; dataset says filling leaked from a tight roll, too small to see; pieces on the plate stay closed and filled (step109_1 t=18.6s)",proposed
+10_31,sg_roll_held_closed,uncertain,resolution,met,,outcome,"step110_1 t=16.5-32.9s: toothpick box in hand and insertion along the roll, toothpicks too thin to see; slices stay closed through slicing and on the plate",proposed
+10_31,sg_ends_trimmed,met,,met,,none,step114_1 t=15.9-21.2s: both ends cut off with a kitchen knife; step103_1 t=4.0s ends dropped in the bin,proposed
+10_31,sg_clean_slices,uncertain,resolution,met,,outcome,"step108_1/102_1-3: slices cut with a knife, slice faces too small to judge squashing; step109_1 t=18.6s six separate intact pieces on the plate like the normal dishes",proposed
+10_31,sg_whole_roll_sliced,uncertain,borderline,met,,outcome,"step102_3 end (t=3.0s): part of the roll still joined; cutting continues in step109_1 (t=7.4s, 396.1s in recording) and at t=18.6s the board is empty and six single pieces are on the plate",proposed
+10_31,sg_pinwheels_on_plate,met,,met,,none,"step109_1 t=18.6s: all pieces on the plate, none left on the board; ends went to the bin in step103_1",proposed
+10_31,sg_hands_and_mouth_hygiene,met,,met,,none,"all clips: no licking, no finger-wiping of utensils, no bin/floor touch before food in sampled frames",proposed
+10_31,sg_food_kept_off_dirty_surfaces,met,,met,,none,all clips: no food or utensil dropped or on a dirty spot in sampled frames,proposed
+10_42,sg_tortilla_flat_on_clean_surface,uncertain,resolution,met,,outcome,"step115_1 t=112.7-176.1s: tortilla heated in a pot, not seen laid down in the sampled clip frames; next clip step113_1 t=23.5s shows it whole and flat on the cutting board",proposed
+10_42,sg_nut_butter_layer,uncertain,borderline,uncertain,borderline,none,"step112_1 t=51.7-70.5s: nut butter spread over nearly the whole tortilla, at most a very thin bare rim on some sides (dataset: 'Spreading the complete tortilla'); later leak is jelly and was forced in 116, so it doesn't decide this",proposed
+10_42,sg_jelly_layer,uncertain,borderline,uncertain,borderline,none,"step107_1 t=11.2-28.0s: jelly squeezed into the center over the nut butter and pushed around a little with the knife; still a dense central patch (step104_1 t=0s), close to 'left as one lump'",proposed
+10_42,sg_jelly_jar_kept_clean,met,,met,,none,step118_1 t=1.7-7.0s: knife wiped with a paper towel before the jelly; jelly comes from a squeeze bottle (step111_1 t=56.8s),proposed
+10_42,sg_closed_log,uncertain,borderline,not_met,,outcome,"step116_1 t=5.5-6.4s: jelly squeezed out at the seam onto the board (dataset: 'Ensure filling leaks', log 2.5 inches); later ~581.7 s log oozing jelly along its length, slices at 615 s open with jelly out",proposed
+10_42,sg_roll_held_closed,not_met,,not_met,,none,Step 110 missing: at start of next performed step (step114_1 t=7.5s) the log has no toothpicks; slices later unroll (step109_1 t=20.2s),proposed
+10_42,sg_ends_trimmed,met,,met,,none,step114_1 t=7.5s and t=14.9s: knife cuts off both ragged ends (no fasteners to cut near); ends later carried to the bin in step103_1,proposed
+10_42,sg_clean_slices,uncertain,borderline,not_met,,outcome,"step108_1 t=0-5.0s: floss pulled around the roll but no slice is seen to separate; later knife slicing (102 clips, 615 s) gives irregular, partly unrolled, jelly-smeared pieces",proposed
+10_42,sg_whole_roll_sliced,met,,met,,none,"step102_4 t=1.9s and step109_1 t=15.1s: roll cut into separate pieces, no long uncut length left",proposed
+10_42,sg_pinwheels_on_plate,not_met,,not_met,,none,"step109_1 t=20.2-25.3s: pieces moved to a white plate but partly unrolled with jelly oozing; trimmed ends stay on the board (discarded after, step103)",proposed
+10_42,sg_hands_and_mouth_hygiene,met,,met,,none,all clips: no licking or dirty-object-then-food touch in sampled frames; bin handled in step103_1 only after plating; hands washed at sink (~627-641 s),proposed
+10_42,sg_food_kept_off_dirty_surfaces,met,,met,,none,all clips: no dropped food or utensil in sampled frames,proposed
+10_46,sg_tortilla_flat_on_clean_surface,uncertain,resolution,uncertain,resolution,none,115 at 28.0 s: whole tortilla lies flat on the bare granite counter (no board); whether that spot is clean can't be seen at 360p (white specks may be crumbs or the stone pattern). Description: 'place on unclean kitchen surface',proposed
+10_46,sg_nut_butter_layer,not_met,,not_met,,none,"112 at 26.8-38.9 s: nut butter spread right to the rim all round, no bare edge strip",proposed
+10_46,sg_jelly_layer,not_met,,not_met,,none,"107 at 0-6.2 s: tortilla flipped nut-butter side down, jelly spread on the bare upper side (12.4-31.1 s), not over the nut butter",proposed
+10_46,sg_jelly_jar_kept_clean,not_met,,not_met,,none,step 118 missing (no clip); judged in 111: knife lifted off the towel at 17.8 s and dipped into the jelly jar at 22.8 s with no wipe after the nut butter,proposed
+10_46,sg_closed_log,uncertain,borderline,uncertain,borderline,none,"116 at 27.4-45.7 s: one thin log forms, but a large smear of nut butter is left on the counter around it and coats its outside (nut-butter side was rolled down); how much filling stays inside can't be judged; slices too small to read",proposed
+10_46,sg_roll_held_closed,uncertain,resolution,met,,outcome,"110 at 34.5-69.1 s: many toothpicks pushed into the roll, too thin to check spacing or seam at 360p; later the cut pieces on the plate (109 at 19.7-26.2 s) stay closed with toothpicks",proposed
+10_46,sg_ends_trimmed,met,,met,,none,"114 at 10.0 s and 18.7 s: both ragged ends torn off by hand (before the toothpicks, so no fastener cut)",proposed
+10_46,sg_clean_slices,uncertain,resolution,uncertain,resolution,none,108 clip not on the sheets; judged at start of 102_1 (0 s): separated pieces are small and whether each holds a toothpick is not visible; plated pieces (109 at 19.7 s) too small to read spiral or toothpick each. Description of 105: 'slicing in a way there is no toothpick in pin wheel',proposed
+10_46,sg_whole_roll_sliced,not_met,,not_met,,none,102_2 at 7.0 s and 109 at 19.7-26.2 s: a long uncut length of roll stays on the counter after the last slice,proposed
+10_46,sg_pinwheels_on_plate,met,,met,,none,"109 at 19.7-32.7 s: the four cut pieces are carried together on a white plate, still closed; trimmed end scraps stay on the counter (binned in 103 after)",proposed
+10_46,sg_hands_and_mouth_hygiene,uncertain,borderline,met,,outcome,"104 at 1.9-20.7 s: knife wiped with bare fingers over the tortilla, unclear if the wiped knife touches the food; later the knife lies on the towel and is not seen in the served food (trim by hand, slicing with floss); no licking in sampled frames; hands washed ~360 s",proposed
+10_46,sg_food_kept_off_dirty_surfaces,uncertain,resolution,uncertain,resolution,none,"all assembly, rolling and slicing (112-102) happen on the bare counter whose cleanliness can't be seen at 360p; no dropped food in sampled frames",proposed
+10_47,sg_tortilla_flat_on_clean_surface,met,,met,,none,115 at 18.5 s: whole tortilla lies flat on a green cutting board,proposed
+10_47,sg_nut_butter_layer,met,,met,,none,"112 at 24.0-32.7 s: nut butter spread as a wide ring around the central jelly, thin bare rim left at the edge",proposed
+10_47,sg_jelly_layer,uncertain,borderline,uncertain,borderline,none,"107 at 2.8-13.9 s: jelly spread patchily in the centre of the bare tortilla before any nut butter; 112 then spreads nut butter around (partly over) it, so jelly is not over the nut butter, though both fillings end up in the same central area",proposed
+10_47,sg_jelly_jar_kept_clean,met,,met,,none,111 at 16.5-27.6 s: clean spoon from the drawer goes into the jelly jar before the nut butter jar is opened (113); 118 clip not on the sheets,proposed
+10_47,sg_closed_log,uncertain,resolution,met,,outcome,116 at 13.7-22.9 s: one closed log; leaking filling (per description) not visible at 360p; slices on the board (102_3 at 13.6 s) and in the cup look closed and filled,proposed
+10_47,sg_roll_held_closed,uncertain,resolution,met,,outcome,110 clip not on the sheets; judged at start of 108 (0 s): toothpicks too thin to see; slices stay closed through 102_1-102_3 and in the cup (109 at 21.6 s),proposed
+10_47,sg_ends_trimmed,met,,met,,none,114 at 3.5-17.6 s: both ends cut off with the spoon and fingers (before the toothpicks); ends carried to the bin in 103 at 4.8 s,proposed
+10_47,sg_clean_slices,uncertain,resolution,met,,outcome,"108 at 1.1-5.6 s: first piece separated, spiral and toothpick too small at 360p; pieces stay round and closed through 102_1-102_3",proposed
+10_47,sg_whole_roll_sliced,met,,met,,none,"102_3 at 13.6 s: whole roll cut into separate pieces, no long uncut length left",proposed
+10_47,sg_pinwheels_on_plate,not_met,,not_met,,none,"109 at 4.3-21.6 s: cup taken from the dishwasher and the pinwheels served in the cup, not on a plate",proposed
+10_47,sg_hands_and_mouth_hygiene,met,,met,,none,no licking or dirty-object touch before food in sampled frames (all clips),proposed
+10_47,sg_food_kept_off_dirty_surfaces,met,,met,,none,all work on the cutting board; no dropped food in sampled frames,proposed
+10_48,sg_tortilla_flat_on_clean_surface,met,,met,,none,115 t=37-45s: whole tortilla laid open and flat on a clean dinner plate (plate instead of board is fine),proposed
+10_48,sg_nut_butter_layer,not_met,,not_met,,none,"113 t=7-16s / 112 t=0-19s: spread taken from a pale-yellow butter stick on a side plate (dairy butter, not nut butter) and dabbed on as scattered drops; dataset: 'Used normal butter instead of nut butter'",proposed
+10_48,sg_jelly_layer,met,,met,,none,"107 t=4-22s: jelly scooped and spread over the tortilla's central area before the butter (reversed order, same area, both fillings in the roll); reaches the rim but not mostly past it",proposed
+10_48,sg_jelly_jar_kept_clean,met,,met,,none,111/107 (66-197s): all jelly scooped and spread before any butter touched a utensil (113 starts 214s); no later dip into the jelly jar in sampled frames,proposed
+10_48,sg_closed_log,met,,met,,none,116 t=8-11s: one closed cylinder on the plate; log is large but size is not a criterion; no filling pushed out visible,proposed
+10_48,sg_roll_held_closed,uncertain,resolution,uncertain,resolution,none,"110 t=15-22s: toothpicks inserted along the roll but too thin to count or see the seam at 360p (dataset: 'Used 3 toothpicks instead of 5'); later the roll is cut lengthwise, so the outcome cannot show whether the fastening held",proposed
+10_48,sg_ends_trimmed,uncertain,resolution,uncertain,resolution,none,114 t=2-30s: knife cuts repeatedly near one end of the already-split pieces; which ends are cut is not readable (dataset: 'Trim the same end twice'); final plate pieces too small to read ends,proposed
+10_48,sg_clean_slices,not_met,,not_met,,none,"108 has no clip in the clip set; at the start of the next performed clip (114 t=0s) and in the after-clip strip (551.8s) the roll lies split lengthwise into 2 long strips, not round slices with a spiral",proposed
+10_48,sg_whole_roll_sliced,not_met,,not_met,,none,"109 t=5.8-9.6s: plate holds 2 long uncut lengths of roll, no single pinwheels (step 102 missing x3)",proposed
+10_48,sg_pinwheels_on_plate,not_met,,not_met,,none,"109 t=1.9-9.6s: every piece moved to a plate, ends not served, but the pieces are 2 long lengthwise strips, not closed spirals; not_met under the literal wording ('each still closed with its spiral'), harmonized across recordings",proposed
+10_48,sg_hands_and_mouth_hygiene,uncertain,resolution,uncertain,resolution,none,"118 t=19-21s: after the paper towel goes in the bin, the fingers of the free hand touch/run along the knife blade; whether this is a bare-finger wipe can't be told at 360p; the knife later trims the roll (114); no licking seen",proposed
+10_48,sg_food_kept_off_dirty_surfaces,met,,met,,none,no event in sampled frames; 118 t=18-19s the knife is held right next to the open bin lid but no contact is visible; nothing dropped,proposed
+10_50,sg_tortilla_flat_on_clean_surface,met,,met,,none,115 t=12-21s: whole tortilla laid open and flat on a clean square plate (plate instead of board is fine),proposed
+10_50,sg_nut_butter_layer,not_met,,not_met,,none,steps 113/112 missing (no clip); at the start of the next performed clip (118 t=0s) and through 111 the tortilla is bare; no nut butter ever goes on,proposed
+10_50,sg_jelly_layer,met,,met,,none,"111 t=11-29s jelly dropped in clumps, 107 t=4-19s spread in patches over the central area; patchy is fine (absence of nut butter is counted under sg_nut_butter_layer)",proposed
+10_50,sg_jelly_jar_kept_clean,met,,met,,none,118 t=12-21s: fresh knife wiped with a paper towel before entering the jelly jar in 111; no nut butter used at all,proposed
+10_50,sg_closed_log,met,,met,,none,116 t=14-24s: rolled into one closed cylinder; a little jelly at the ends; size not a criterion,proposed
+10_50,sg_roll_held_closed,uncertain,resolution,not_met,,outcome,"110 t=10-26s: toothpicks pushed in at a few points, too thin to count at 360p (dataset: 'use 3 instead of 5'); outcome: 109 t=6.9-8.6s and 238.6s several pieces lie partly unrolled/open on the plate",proposed
+10_50,sg_ends_trimmed,uncertain,borderline,not_met,,outcome,"114 t=5-15s: the cut-off end pieces are wide, borderline vs the ragged end (dataset: 'Trim too much'); outcome: at 208.2s the remaining roll is roughly half its length at 114 t=1s, far more than the ragged ends",proposed
+10_50,sg_clean_slices,not_met,,not_met,,none,"108 missing (no floss cut); at the start of the next performed clip (102_1 t=0-3.8s) a knife saws the roll; resulting pieces flat and irregular, spirals not intact (109 t=6.9s)",proposed
+10_50,sg_whole_roll_sliced,met,,met,,none,102_2 t=3.0s / 109 t=8.6s: no uncut length of roll remains; all pieces separate (unequal sizes allowed),proposed
+10_50,sg_pinwheels_on_plate,not_met,,not_met,,none,"109 t=0-8.6s: all pieces on the plate, ends not served, but pieces flat and partly unrolled; not_met under the literal wording ('each still closed with its spiral'), harmonized across recordings",proposed
+10_50,sg_hands_and_mouth_hygiene,uncertain,resolution,uncertain,resolution,none,"103 t=3-5s: while dropping the ends in the bin the free hand reaches to the bin lid, contact can't be confirmed at 360p; the same hands then hold the roll for knife cuts (102) and arrange pieces (109); no licking seen",proposed
+10_50,sg_food_kept_off_dirty_surfaces,met,,met,,none,"no event in sampled frames; jelly drips in 111 land on the tortilla/plate, nothing dropped on the floor",proposed

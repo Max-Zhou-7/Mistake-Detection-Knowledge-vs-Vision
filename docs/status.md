@@ -76,11 +76,14 @@ work that must stay blind to the errors (ladder version 2 questions, potential_s
    `rclone lsd onedrive:`, find the EgoPER folder, show per-task sizes, check `df -h /projects/MCADS`, and download
    annotations + RGB videos of all 5 tasks into `data/egoper/` (ask first if over 100 GB; no full download until
    Zilu confirms MCADS space), then `rclone check` each. Then fill the unknowns in `docs/egoper_format.md`.
-6. **Subgoal framework:** `docs/subgoal_framework.md` defines a mistake as an essential subgoal not met. Done
-   2026-12-01: blind list `knowledge/pinwheels_subgoals.yaml` (13 subgoals, commit 9583b9d), necessity / coverage
-   checks and the mistake mapping `labels/subgoal_breaks.csv` (proposed), results in `docs/subgoal_report.md`
-   (20 of 67 mistakes break a subgoal, 36 don't, 11 cant_tell). Open (Zilu): the list's wording problems listed at
-   the end of the report, then review subgoal_breaks.csv.
+6. **Subgoal framework:** `docs/subgoal_framework.md` defines a mistake as an essential subgoal not met. v1 list
+   (`knowledge/pinwheels_subgoals.yaml`, frozen) results in `docs/subgoal_report.md`. v2 list
+   (`knowledge/pinwheels_subgoals_v2.yaml`, reviewed) judged on all 12 recordings in `labels/subgoal_judgments.csv`
+   and mapped in the `v2_*` columns of `labels/subgoal_breaks.csv` (all proposed); results in
+   `docs/subgoal_report_v2.md`: normals meet every judgeable subgoal; any subgoal not_met splits dish_ok perfectly
+   (partly circular); 10 of 67 mistakes break a v2 subgoal (v1: 20), 20 uncertain, 37 none; 15 of 144 cases stay
+   uncertain after resolving from the outcome (48 from the clip alone). Open (Zilu): review the judgments and the
+   wording problems at the end of the v2 report.
 7. **Severity columns review (Zilu):** result_affected, later_trouble, safety_issue, potential_severity,
    interacts_with, recording_outcomes.csv; set `status=checked` when done, then rerun validate_tags.py.
 

@@ -15,7 +15,7 @@ task: pinwheels
 dataset: captaincook4d
 activity_id: 10
 version: v2
-status: proposed
+status: reviewed   # reviewed by Zilu 2026-12-01, no changes
 
 subgoals:
   - id: sg_tortilla_flat_on_clean_surface

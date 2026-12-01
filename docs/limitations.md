@@ -92,6 +92,13 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   recording (resolved_by=outcome) use information an online assistant would not have yet; they are kept apart from
   clip-only judgments. Where: `docs/subgoal_framework.md`; `knowledge/pinwheels_subgoals_v2.yaml`.
 
+- **v2 subgoal judgments come from 5 judges reading sampled frames.** Claude judged the normal recordings and 4
+  subagents with one written brief judged 2 mistaken recordings each; one reading difference (sg_pinwheels_on_plate)
+  was harmonized by hand, others may remain (e.g. sg_jelly_layer when the order is reversed). Hygiene subgoals count
+  as met when no event shows in 6 frames per clip, so short touches are missed and the hygiene uncertain rate is a
+  lower bound. Steps with only an Order Error have no extracted clip, so their state was judged from the next clip.
+  Where: `docs/subgoal_report_v2.md`; `labels/subgoal_judgments.csv`.
+
 ## Models and scoring
 
 - **One model.** All detection results use Qwen3-VL-8B-Instruct, greedy decoding, one seed. Why: pilot scope.

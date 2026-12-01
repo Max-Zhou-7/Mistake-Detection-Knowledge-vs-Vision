@@ -98,8 +98,10 @@ interrupt but may warn too late to fix anything. Choosing between them is future
   edited; results in `docs/subgoal_report.md` and `labels/subgoal_breaks.csv` use it.
 - `knowledge/pinwheels_subgoals_v2.yaml`: **v2**, a second blind list written with the round-2 rules (a
   `good_enough` line per subgoal), by a fresh agent that saw only the step texts, the task graph and
-  `knowledge/pinwheels.yaml`. Status `proposed` until Zilu reviews it.
-- `labels/subgoal_judgments.csv` (planned, after v2 is reviewed): one row per recording x subgoal, columns
-  recording_id, subgoal_id, clip_judgment, uncertain_reason, resolved_judgment, resolved_by, evidence, status.
-- `labels/subgoal_breaks.csv`: one row per mistake in `labels/mistake_tags.csv` (step 4).
-- `docs/subgoal_report.md`: results of steps 2 to 4.
+  `knowledge/pinwheels.yaml`. Reviewed by Zilu 2026-12-01 (no changes).
+- `labels/subgoal_judgments.csv`: v2 judgments, one row per recording x subgoal (144): recording_id, subgoal_id,
+  clip_judgment, clip_uncertain_reason, resolved_judgment, resolved_uncertain_reason, resolved_by, evidence, status.
+- `labels/subgoal_breaks.csv`: one row per mistake in `labels/mistake_tags.csv`; `v1_*` columns (list v1) and
+  `v2_*` columns (list v2).
+- `docs/subgoal_report.md`: v1 results. `docs/subgoal_report_v2.md`: v2 results (necessity, dish_ok, v1 vs v2,
+  uncertain rate).
