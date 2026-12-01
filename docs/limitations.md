@@ -20,7 +20,7 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   "Experiment design" and "Mistake labels", "Rules".
 - **360p input.** Videos are the GoPro 360p files; the VLM gets at most 640x360 pixels at 2 fps. Why: storage
   and GPU cost. Small objects (knife tips, floss, toothpicks, leaks) may be invisible; Q1 is judged at this
-  resolution and marked unsure=1, note "resolution", where higher resolution might show it. Where: CLAUDE.md,
+  resolution and marked unsure_label=1, note "resolution", where higher resolution might show it. Where: CLAUDE.md,
   "Mistake labels", "Rules"; `scripts/run_vlm.py` (`--max-pixels`, `--fps`); docs/captaincook4d_format.md,
   "GoPro 360p videos".
 

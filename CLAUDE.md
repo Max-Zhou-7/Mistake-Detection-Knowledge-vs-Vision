@@ -92,8 +92,8 @@ Clip setting (labeling rules for now):
 Rules:
 - Answer Q1 and Q2 separately; they do not depend on each other.
 - Judge Q1 at the resolution we use (360p). If it would be seen at higher resolution,
-  set unsure=1 and note "resolution".
-- If torn on Q1, pick the more visible option and set unsure=1.
+  set unsure_label=1 and note "resolution".
+- If torn on Q1, pick the more visible option and set unsure_label=1.
 - Order errors and missing steps are not labeled here (they need per-video questions).
 - A clip with two errors is labeled by its more visible error; put the other error's labels in `note`.
 
@@ -147,13 +147,14 @@ Principle: judge what is observed in the recording, not what might happen.
 - `critical`: result_affected=yes or safety_issue=yes
 - `minor`: only later_trouble=yes
 - `harmless`: all three no
-- `cant_tell` counts as `no` when computing severity, and any cant_tell sets unsure=1.
+- `cant_tell` counts as `no` when computing severity. `has_cant_tell` (1 if any of the three is cant_tell, else 0)
+  is derived by the same script; `unsure_label` (doubt about the Q1 label, set by hand) is kept apart from it.
 - A severity is *sure* if resolving its cant_tell values either way (each to yes or no) can't change it
   (e.g. safety_issue=yes is critical whatever result_affected is); otherwise it is *from cant_tell*.
 
 labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_error_type,
 what_happened, context, what_should_happen, required_rule, rule_first_level, required_context,
-required_measurement, result_affected, later_trouble, safety_issue, severity, unsure, note, status, old_tag.
+required_measurement, result_affected, later_trouble, safety_issue, severity, unsure_label, has_cant_tell, note, status, old_tag.
 
 ## Metrics
 Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mistake label (what_happened x what_should_happen):
