@@ -1,0 +1,167 @@
+# Essential subgoals for CaptainCook4D "Pinwheels" (activity 10).
+# Written blind on 2026-12-01 from only these files:
+#   external/captaincook4d_annotations/task_graphs/pinwheels.json (step descriptions + task graph)
+#   knowledge/pinwheels.yaml (recipe knowledge text; step_names give the step ids)
+#   docs/subgoal_framework.md (definitions)
+# No labels, error annotations, results or review sheets were seen.
+# Definitions: an essential subgoal is a condition every successful execution meets, worded by what it does,
+# clearly met or not (partly met = not met). Goal = explicit (pinwheels on a plate) + implicit (safe to eat).
+# A different way of doing a step that still meets every subgoal is a variation, not a mistake.
+# Recipe numbers (8-inch, 1/2 inch, 1.5 inches, 5 toothpicks, 1 inch apart, 3 more slices) are not subgoals:
+# missing them by a little does not by itself make the dish or safety fail.
+task: pinwheels
+dataset: captaincook4d
+activity_id: 10
+status: proposed
+
+subgoals:
+  - id: sg_tortilla_ready
+    wording: A single whole, untorn tortilla lies flat and open on a work surface, so it can be spread and rolled.
+    kind: explicit
+    step: "115 Place a flour tortilla on a cutting board."
+    met_when: One flat, round tortilla with no tears or holes lies open on the board (or another flat surface).
+    not_met_examples:
+      - The tortilla is torn or folded over, so the filling could not be spread on one open sheet.
+      - Two tortillas stacked, or a tortilla left in its bag.
+    why_essential: Spreading and rolling a spiral need one intact, open sheet.
+
+  - id: sg_nut_butter_layer
+    wording: Nut butter forms a layer over most of the tortilla's surface, short of the edges, so every slice will have filling.
+    kind: explicit
+    step: "112 Spread nut butter onto the tortilla, leaving the edges uncovered."
+    met_when: A continuous brown layer covers the tortilla's middle, with a thin bare rim at the edge.
+    not_met_examples:
+      - Nut butter left as a lump in one spot, so part of the roll has none.
+      - Nut butter spread right to the edge all around, so it squeezes out when rolled.
+    why_essential: Nut butter is one of the two fillings named by the recipe, and filling at the edge leaks out.
+
+  - id: sg_jelly_jar_not_contaminated
+    wording: The knife carries no nut butter into the jelly jar.
+    kind: implicit
+    step: "118 Clean the knife by wiping it with a paper towel (first cleaning, after the nut butter)."
+    met_when: Before the knife goes into the jelly jar, it is wiped clean (or a different clean knife or spoon is used).
+    not_met_examples:
+      - The knife goes from the nut butter straight into the jelly jar.
+    why_essential: Nut butter left in a shared jar is a hidden allergen and contaminates food beyond this dish.
+
+  - id: sg_jelly_layer
+    wording: Jelly forms a layer on top of the nut butter, inside the same area, so every slice will have both fillings.
+    kind: explicit
+    step: "107 Spread jelly over the nut butter."
+    met_when: A colored jelly layer covers the nut-butter area, without reaching past it to the bare rim.
+    not_met_examples:
+      - Jelly left as one blob, so most of the roll has none.
+      - Jelly spread on the bare tortilla instead of on the nut butter, or out to the edges.
+    why_essential: Jelly is the second named filling; the nut butter underneath holds it in place.
+
+  - id: sg_roll_closed
+    wording: The tortilla is rolled end to end into one closed log with the filling inside and none squeezed out.
+    kind: explicit
+    step: "116 Roll the tortilla from one end to the other into a log shape."
+    met_when: A single cylinder with the seam on the outside, no open flap or hollow core, and no filling oozing from the seam or ends.
+    not_met_examples:
+      - Rolled loosely, leaving gaps or a flap that falls open.
+      - Rolled so tight that filling is pushed out of the ends.
+    why_essential: The spiral of the pinwheels exists only if the log is closed and filled.
+
+  - id: sg_roll_pinned
+    wording: Toothpicks pin the roll closed along its length, with one in each section that will become a pinwheel.
+    kind: explicit
+    step: "110 Secure the rolled tortilla by inserting toothpicks."
+    met_when: A row of toothpicks goes through the seam into the log, spaced along it so cuts can fall between them.
+    not_met_examples:
+      - Toothpicks only at one end, so part of the roll unrolls when cut.
+      - Toothpicks that only scratch the surface and fall out.
+    why_essential: Without a toothpick each cut piece unrolls and is no longer a pinwheel.
+
+  - id: sg_trim_keeps_toothpicks
+    wording: Trimming removes the uneven ends of the roll without cutting through or knocking out the end toothpicks.
+    kind: explicit
+    step: "114 Trim the ends of the tortilla roll with the butter knife."
+    met_when: Both end pieces are cut off, and the outermost toothpicks still stand in the roll with tortilla on both sides.
+    not_met_examples:
+      - The cut passes through or right next to the last toothpick, so it falls out and the end section unrolls.
+    why_essential: The outer pinwheels hold together only if their toothpicks stay in.
+
+  - id: sg_cut_between_toothpicks
+    wording: Each cut goes fully through the roll between two toothpicks, giving a separate round slice that keeps its spiral.
+    kind: explicit
+    step: "108 Pull the floss ends in opposite directions to slice."
+    met_when: A slice comes free, with one toothpick in it, its spiral visible on the cut face and not squashed flat.
+    not_met_examples:
+      - The cut is only partway through, so the slice stays attached.
+      - The cut hits a toothpick or crushes the roll, so the slice unrolls or loses its shape.
+    why_essential: This is where pinwheels are made; floss is the recipe's way, any cut that meets this is a variation.
+
+  - id: sg_all_slices_separated
+    wording: The whole trimmed roll ends up as separate pinwheels, each held by a toothpick, with no uncut section left.
+    kind: explicit
+    step: "102 Continue slicing with floss to create more pinwheels."
+    met_when: After the last cut, the log is gone and only separate round slices remain, each with a toothpick.
+    not_met_examples:
+      - Two sections left joined, or a long piece left uncut.
+      - A slice with no toothpick that has unrolled.
+    why_essential: The end product is pinwheels, not a partly cut log; the exact number of slices is not essential.
+
+  - id: sg_pinwheels_on_plate
+    wording: The pinwheels are on a plate, still holding their spiral shape.
+    kind: explicit
+    step: "109 Place the pinwheels on a plate."
+    met_when: At the end of the video the slices sit on a plate as rounds with their spirals visible.
+    not_met_examples:
+      - Pinwheels left on the cutting board.
+      - Pinwheels unrolled or crushed while being moved.
+    why_essential: The recipe names pinwheels on a plate as the end product.
+
+  - id: sg_no_nonfood_left
+    wording: No floss, paper towel or other non-food item is left in or on the pinwheels, apart from whole toothpicks.
+    kind: implicit
+    step: end_of_video
+    met_when: The floss is pulled clear after every cut and put away; no torn bits of towel or wrapper are on the food; toothpicks are whole.
+    not_met_examples:
+      - A loop of floss left inside a slice.
+      - A broken toothpick tip left in a pinwheel.
+    why_essential: Non-food pieces in the food make it unsafe to eat.
+
+  - id: sg_no_food_contamination
+    wording: Nothing that goes into the pinwheels has touched a dirty surface or a mouth.
+    kind: implicit
+    step: end_of_video
+    met_when: No food, knife, floss or toothpick is dropped on the floor and then used; the person does not lick fingers or the knife and then touch the food.
+    not_met_examples:
+      - The tortilla or a pinwheel falls on the floor and is put back on the plate.
+      - The person licks the knife, then keeps spreading or trimming with it.
+    why_essential: Contaminated food is not safe to eat, even if it looks fine.
+
+  - id: sg_no_injury
+    wording: The person finishes without cutting or pricking themselves.
+    kind: implicit
+    step: end_of_video
+    met_when: No sudden pull-back of the hand, no blood, no bandage; knife strokes and toothpick pushes go away from the fingers.
+    not_met_examples:
+      - The knife slips onto the hand holding the roll during trimming.
+      - A toothpick is pushed through the roll into the fingers below.
+    why_essential: Injury breaks the implicit safety part of the goal and can contaminate the food.
+
+steps_without_subgoal:
+  - step: 113
+    name: Use a butter knife to scoop nut butter from the jar.
+    reason: A means of getting nut butter onto the tortilla; any utensil works, and the result is judged by sg_nut_butter_layer.
+  - step: 111
+    name: Use the knife to scoop jelly from the jar.
+    reason: A means of getting jelly; judged by sg_jelly_layer, and jar hygiene by sg_jelly_jar_not_contaminated.
+  - step: 104
+    name: Clean the knife again by wiping it with a paper towel (second cleaning, after the jelly).
+    reason: Jelly left on the knife only touches the same dish when trimming; the dish and safety do not depend on it.
+  - step: 103
+    name: Discard the ends of the tortilla.
+    reason: The trimmed ends are edible scraps; throwing them away, setting them aside or eating them all leave the pinwheels unchanged.
+  - step: 106
+    name: Slide floss under the tortilla roll.
+    reason: Positioning the floss is a means of cutting; judged by sg_cut_between_toothpicks.
+  - step: 117
+    name: Place the floss between toothpicks.
+    reason: Positioning the floss is a means; where the cut falls is judged by sg_cut_between_toothpicks.
+  - step: 105
+    name: Cross the floss's two ends over the top of the roll.
+    reason: A means of cutting with floss; judged by sg_cut_between_toothpicks.
