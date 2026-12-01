@@ -37,7 +37,7 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   earlier one. Where: docs/captaincook4d_format.md, "Were the mistakes planned?".
 - **Several mistakes per recording.** Mistaken recordings have many errors, so a consequence (an irregular dish,
   a slow step) usually can't be pinned on one of them. Why: that is how the dataset was recorded. Effect:
-  result_affected stays cant_tell when several mistakes could explain the outcome. Where: CLAUDE.md,
+  result_affected is cant_tell when another mistake could explain the outcome (check 3). Where: CLAUDE.md,
   "Severity".
 
 ## Labels
@@ -45,10 +45,16 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 - **All labels are still proposed.** Claude proposed what_happened, what_should_happen, the rule columns and the
   severity evidence; one person reviews them. Why: no second annotator yet. Where: labels/mistake_tags.csv
   (status=proposed).
-- **Severity is judged only from what the recording shows, and much of it is cant_tell.** 31 of the 62 harmless
+- **Severity is judged only from what the recording shows, and much of it is cant_tell.** 50 of the 64 harmless
   rows are harmless only because a cant_tell counted as no. Why: the outcome is often not visible at 360p, or
   several mistakes could explain it. Results are reported both ways (`sev=... sure` / `sev=... from cant_tell`).
   Where: CLAUDE.md, "Severity"; `scripts/derive_severity.py`; `scripts/evaluate.py`.
+- **result_affected=yes is strict, so it is rare (1 of 67).** yes needs four checks: the dish differs from the
+  reference, in the part this mistake touched, no other mistake could explain it, and the normal dishes don't
+  show the same difference. Any dish that differs but fails a check is cant_tell, including mistakes that never
+  touch the dish (a dirty tool), so result_affected=no appears only in recordings whose dish looks normal (10_7,
+  10_31). Why: avoid crediting a dish change to the wrong mistake. Normal variation comes from only 4 normal
+  recordings. Where: CLAUDE.md, "Severity"; the note column of labels/mistake_tags.csv.
 - **A later labeled mistake doesn't count as later_trouble for an earlier one** (rows 27, 30). Why: it may have
   been planned on its own, and the paper never says one error was a reaction to another. Where: CLAUDE.md,
   "Severity"; docs/captaincook4d_format.md, "Were the mistakes planned?"; the note column of those rows.
