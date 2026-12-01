@@ -78,6 +78,12 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 - **Knowledge text is hand-written or LLM-drafted, then checked.** Why: CaptainCook4D gives step text, not key
   states or details. Wording choices may help or hurt. Where: knowledge/pinwheels.yaml; CLAUDE.md, "Experiment
   design".
+- **Subgoal checks are one annotator's reading of 360p frames.** The necessity and coverage checks and
+  `labels/subgoal_breaks.csv` (all `proposed`) were judged by Claude from 6 sampled frames per clip. Thin objects
+  (toothpicks, floss, small leaks, thin jelly) can't be read, so 11 of 67 rows are cant_tell and several normal-
+  recording checks are unconfirmed. The end-of-video subgoals were judged from the same dish evidence as dish_ok,
+  so their agreement with dish_ok is partly circular. The subgoal list was written blind, but the mapping was not.
+  Where: `docs/subgoal_report.md`, `docs/subgoal_framework.md`.
 
 ## Models and scoring
 

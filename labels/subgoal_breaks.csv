@@ -1,0 +1,68 @@
+row,clip,video_id,dataset_error_type,subgoal_id,subgoal_kind,breaks,note,status
+1,10_7_step116_1.mp4,10_7,Technique Error,sg_roll_closed,explicit,yes,"filling leaked while rolling; wording says none squeezed out, so a small leak breaks it although the dish is fine (dish_ok=yes)",proposed
+2,10_26_step115_1.mp4,10_26,Preparation Error,none,none,no,plate instead of board: the tortilla still lies flat and open (sg_tortilla_ready met); variation,proposed
+3,10_26_step118_1.mp4,10_26,Preparation Error,none,none,no,kitchen knife for wiping: the knife is still wiped before the jelly jar; variation,proposed
+4,10_26_step111_1.mp4,10_26,Preparation Error,none,none,no,kitchen knife for scooping jelly: tool only; variation,proposed
+5,10_26_step116_1.mp4,10_26,Technique Error,sg_roll_closed,explicit,yes,jelly spills out while rolling,proposed
+6,10_26_step110_1.mp4,10_26,Measurement Error,sg_roll_pinned,explicit,cant_tell,toothpicks at random places; whether every section still has one is not readable at 360p; the dish has toothpicks lying beside partly unrolled pieces,proposed
+7,10_26_step114_1.mp4,10_26,Preparation Error,sg_trim_keeps_toothpicks,explicit,yes,ends not trimmed off; the wording requires the uneven ends to be removed (whether removing them is essential is open),proposed
+8,10_26_step108_1.mp4,10_26,Preparation Error,sg_cut_between_toothpicks,explicit,cant_tell,"scissors instead of floss: tool alone is a variation; the dish shows partly unrolled pieces, but it is not readable whether the scissor cuts caused it",proposed
+9,10_26_step102_1.mp4,10_26,Preparation Error,sg_cut_between_toothpicks,explicit,cant_tell,scissors instead of floss; as row 8,proposed
+10,10_26_step102_2.mp4,10_26,Preparation Error,sg_cut_between_toothpicks,explicit,cant_tell,scissors instead of floss; as row 8,proposed
+11,10_26_step102_3.mp4,10_26,Preparation Error,sg_cut_between_toothpicks,explicit,cant_tell,scissors instead of floss; as row 8,proposed
+12,10_31_step115_1.mp4,10_31,Preparation Error,none,none,no,toasted tortilla: still one flat intact sheet; dish fine; variation,proposed
+13,10_31_step113_1.mp4,10_31,Preparation Error,none,none,no,spoon instead of butter knife: tool only; variation,proposed
+14,10_31_step112_1.mp4,10_31,Preparation Error,none,none,no,spoon for spreading: layer still formed; variation,proposed
+15,10_31_step118_1.mp4,10_31,Preparation Error,none,none,no,wiping a spoon: the utensil is still wiped before the jelly jar; variation,proposed
+16,10_31_step111_1.mp4,10_31,Preparation Error,none,none,no,spoon for jelly: tool only; variation,proposed
+17,10_31_step107_1.mp4,10_31,Preparation Error,none,none,no,spoon for spreading jelly: layer still formed; variation,proposed
+18,10_31_step104_1.mp4,10_31,Preparation Error,none,none,no,"wiping a spoon (second cleaning, step 104 has no subgoal); variation",proposed
+19,10_31_step116_1.mp4,10_31,Technique Error,sg_roll_closed,explicit,yes,"filling leaked; as row 1, dish fine (dish_ok=yes)",proposed
+20,10_31_step114_1.mp4,10_31,Measurement Error;Preparation Error,none,none,no,"kitchen knife and 1-inch margin: end toothpicks kept, dish neat; variation",proposed
+21,10_31_step108_1.mp4,10_31,Preparation Error,none,none,no,"knife instead of floss: slices separate and round, dish neat; variation",proposed
+22,10_31_step102_1.mp4,10_31,Preparation Error,none,none,no,knife instead of floss; as row 21,proposed
+23,10_31_step102_2.mp4,10_31,Preparation Error,none,none,no,knife instead of floss; as row 21,proposed
+24,10_31_step102_3.mp4,10_31,Preparation Error,none,none,no,knife instead of floss; as row 21,proposed
+25,10_42_step115_1.mp4,10_42,Preparation Error,none,none,no,heated tortilla: still flat and intact; variation,proposed
+26,10_42_step113_1.mp4,10_42,Preparation Error,none,none,no,kitchen knife for scooping: tool only; variation,proposed
+27,10_42_step112_1.mp4,10_42,Technique Error,sg_nut_butter_layer,explicit,yes,nut butter spread to the edges; the wording requires it short of the edges,proposed
+28,10_42_step116_1.mp4,10_42,Measurement Error;Technique Error,sg_roll_closed,explicit,yes,filling leaks (labeled error); the 2.5-inch log alone breaks no subgoal,proposed
+29,10_42_step114_1.mp4,10_42,Preparation Error,none,none,no,normal knife for trimming: tool only; variation,proposed
+30,10_42_step108_1.mp4,10_42,Technique Error,sg_cut_between_toothpicks,explicit,yes,"floss not pulled tight, no cut by the end of the step; fixed_later with a knife",proposed
+31,10_42_step102_1.mp4,10_42,Preparation Error,none,none,no,"knife instead of floss: tool only; the unrolled pieces are explained by the missing toothpicks (missing step 110), not by the knife",proposed
+32,10_42_step102_2.mp4,10_42,Preparation Error,none,none,no,knife instead of floss; as row 31,proposed
+33,10_42_step102_3.mp4,10_42,Preparation Error,none,none,no,knife instead of floss; as row 31,proposed
+34,10_42_step102_4.mp4,10_42,Preparation Error,none,none,no,knife instead of floss; as row 31,proposed
+35,10_46_step115_1.mp4,10_46,Order Error;Preparation Error,sg_no_food_contamination,implicit,yes,"tortilla placed on an unclean counter (implicit, hygiene)",proposed
+36,10_46_step112_1.mp4,10_46,Technique Error,sg_nut_butter_layer,explicit,yes,no edge gap; the wording requires the layer short of the edges,proposed
+37,10_46_step111_1.mp4,10_46,Order Error;Preparation Error;Technique Error,sg_jelly_jar_not_contaminated,implicit,yes,breaks it through the clip's other error (soiled knife into the jelly jar; step 118 missing). The labeled error (jelly spilled while scooping) breaks no subgoal,proposed
+38,10_46_step107_1.mp4,10_46,Technique Error,sg_jelly_layer,explicit,yes,"jelly spread on the other side of the tortilla, not on the nut butter",proposed
+39,10_46_step104_1.mp4,10_46,Preparation Error,none,none,no,"knife wiped with a bare hand at step 104 (no subgoal). Gap: no subgoal covers hand hygiene, though safety_issue=yes in mistake_tags.csv",proposed
+40,10_46_step114_1.mp4,10_46,Order Error;Technique Error,sg_trim_keeps_toothpicks,explicit,cant_tell,trimmed by hand; whether the end toothpicks survived is not readable,proposed
+41,10_46_step110_1.mp4,10_46,Measurement Error,none,none,no,10 toothpicks instead of 5: the roll is still pinned; variation,proposed
+42,10_46_step105_1.mp4,10_46,Preparation Error,sg_cut_between_toothpicks,explicit,yes,slicing so that a pinwheel has no toothpick; the wording requires one toothpick per slice,proposed
+43,10_47_step111_1.mp4,10_47,Order Error;Preparation Error,none,none,no,spoon instead of knife: tool only; variation,proposed
+44,10_47_step107_1.mp4,10_47,Order Error;Technique Error,sg_jelly_layer,explicit,yes,"jelly does not cover the nut butter (partly met = not met). Normal recordings' jelly coverage was not readable, so this may be too strict",proposed
+45,10_47_step113_1.mp4,10_47,Order Error;Preparation Error,none,none,no,spoon for scooping: tool only; variation,proposed
+46,10_47_step112_1.mp4,10_47,Order Error;Technique Error,sg_jelly_layer,explicit,cant_tell,"nut butter spread around the jelly (jelly first); jelly is not on top of a nut-butter layer, but whether the fillings end up stacked is not readable",proposed
+47,10_47_step116_1.mp4,10_47,Technique Error,sg_roll_closed,explicit,yes,filling leaked; pieces look like the reference,proposed
+48,10_47_step114_1.mp4,10_47,Order Error;Preparation Error,none,none,no,spoon and fingers to trim: the ends look like the reference; variation,proposed
+49,10_47_step109_1.mp4,10_47,Preparation Error,sg_pinwheels_on_plate,explicit,yes,served in a cup,proposed
+50,10_48_step115_1.mp4,10_48,Preparation Error,none,none,no,plate instead of board: tortilla still flat; variation,proposed
+51,10_48_step111_1.mp4,10_48,Order Error;Technique Error,none,none,no,jelly not scooped properly (vague); no subgoal broken that can be seen,proposed
+52,10_48_step107_1.mp4,10_48,Order Error;Technique Error,sg_jelly_layer,explicit,yes,"jelly spread onto the boundary, past the nut-butter area (met_when: without reaching the bare rim)",proposed
+53,10_48_step113_1.mp4,10_48,Order Error;Preparation Error,sg_nut_butter_layer,explicit,yes,dairy butter instead of nut butter: no nut-butter layer,proposed
+54,10_48_step112_1.mp4,10_48,Measurement Error;Order Error,sg_nut_butter_layer,explicit,yes,"drops of butter, not a layer over most of the surface",proposed
+55,10_48_step118_1.mp4,10_48,Technique Error,none,none,no,"one side of the knife not wiped; jelly was already scooped earlier (order error), so no nut butter can reach the jelly jar",proposed
+56,10_48_step116_1.mp4,10_48,Measurement Error,none,none,no,large log: still closed and filled; size alone breaks no subgoal,proposed
+57,10_48_step110_1.mp4,10_48,Measurement Error,sg_roll_pinned,explicit,cant_tell,3 toothpicks; whether each future section has one depends on how it was cut (slicing steps missing),proposed
+58,10_48_step106_1.mp4,10_48,Technique Error,sg_cut_between_toothpicks,explicit,cant_tell,"floss parallel to the roll would not give round slices; the dish has long uncut pieces, but slicing was also omitted (missing 102 x3)",proposed
+59,10_48_step114_1.mp4,10_48,Order Error;Preparation Error,sg_trim_keeps_toothpicks,explicit,yes,"the same end trimmed twice, so one uneven end stays",proposed
+60,10_50_step115_1.mp4,10_50,Preparation Error,none,none,no,plate instead of board: tortilla still flat; variation,proposed
+61,10_50_step111_1.mp4,10_50,Technique Error,none,none,no,jelly spilled while scooping: outside the dish; no subgoal,proposed
+62,10_50_step104_1.mp4,10_50,Preparation Error,none,none,no,jelly left on the knife after the second wipe (step 104 has no subgoal). The dataset calls it unhygienic; the subgoal list does not,proposed
+63,10_50_step116_1.mp4,10_50,Measurement Error,none,none,no,larger log: still closed and filled; size alone breaks no subgoal,proposed
+64,10_50_step110_1.mp4,10_50,Measurement Error,sg_roll_pinned,explicit,cant_tell,"3 toothpicks; the dish has partly unrolled pieces, but cuts were also irregular (row 66)",proposed
+65,10_50_step114_1.mp4,10_50,Measurement Error,sg_trim_keeps_toothpicks,explicit,cant_tell,trimmed too much; whether an end toothpick was cut out is not readable,proposed
+66,10_50_step102_1.mp4,10_50,Preparation Error;Technique Error,sg_cut_between_toothpicks,explicit,yes,"knife cut into irregular shapes: large flat pieces that lose the spiral (other error: knife instead of floss, a variation)",proposed
+67,10_50_step102_2.mp4,10_50,Preparation Error,none,none,no,knife instead of floss: tool only; variation,proposed
