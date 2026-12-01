@@ -44,21 +44,26 @@ LLM = "Qwen/Qwen3-14B"
 VLM = "Qwen/Qwen3-VL-8B-Instruct"
 
 GEN_PROMPT = """You write questions for a vision model. It will watch a short video clip of one step of a cooking task and \
-answer each question in a few words. Its answers will later be compared with the recipe rules, so the questions must \
-let the answers show whether each rule was followed, without telling the model what the rule is.
+answer each question in a few words. Its answers will later be compared with the recipe rules, so the answers must \
+show whether each rule was followed. The person in the clip may have done the step wrong: a different tool, \
+ingredient, place, direction or count than the rule says.
 
 Step in the clip: {step}
 Rule line(s) for this step:
 {lines}
-
+{previous}
 Write one question for each state in these lines that can be checked by watching this step.
-- Ask what is there or what happens. Never state or hint at the expected value: ask "What does the person spread \
-with?", not "Is a butter knife used?".
+- Never put the expected tool, ingredient, object, place, direction or amount in the question, and don't assume the \
+person used it. Ask "What does the person spread with?", not "Is a butter knife used?" or "What does the butter \
+knife do?". Ask "What is the tortilla placed on?", not "What is placed on the cutting board?".
+- Ask about what can be seen in the clip. Don't ask why something is done or what it prevents.
 - Open questions with short answers. No yes/no questions and no multiple choice.
 {numbers}- Only ask about this step, and only about what the lines say.
 Write only the questions, one per line, with no numbering and no other text."""
-NUMBERS_L5 = "- These lines give numbers. Ask for the number itself (\"How many ...?\", \"About how far ...?\").\n"
+NUMBERS_L5 = ("- These lines give numbers. Ask only for the numbers (\"How many ...?\", \"About how far ...?\"), and don't "
+              "repeat the questions above.\n")
 NUMBERS_L4 = "- Do not ask for numbers or measurements.\n"
+PREVIOUS = "Questions already asked for this step (don't repeat them):\n{qs}\n"
 
 ANSWER_PROMPT = "Answer this question about what the person does in the clip, in a few words.\n{question}"
 
@@ -116,8 +121,10 @@ def cmd_questions(args):
         for lv in LEVELS:
             if not by_level.get(lv):
                 continue
+            prev = out["steps"].get(sid, {}).get(4, []) if lv == 5 else []
             prompt = GEN_PROMPT.format(step=kn["step_names"][sid], lines="\n".join(f"- {l}" for l in by_level[lv]),
-                                       numbers=NUMBERS_L5 if lv == 5 else NUMBERS_L4)
+                                       numbers=NUMBERS_L5 if lv == 5 else NUMBERS_L4,
+                                       previous=PREVIOUS.format(qs="\n".join(f"- {q}" for q in prev)) if prev else "")
             _, raw = llm_generate(tok, model, prompt, 200)
             qs = [re.sub(r"^\s*(?:\d+[.)]\s*|[-*]\s*)", "", l).strip() for l in raw.splitlines()]
             qs = [q for q in qs if q.endswith("?")]
