@@ -42,9 +42,10 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 
 ## Labels
 
-- **All labels are still proposed.** Claude proposed what_happened, what_should_happen, the rule columns and the
-  severity evidence; one person reviews them. Why: no second annotator yet. Where: labels/mistake_tags.csv
-  (status=proposed).
+- **Labels have one reviewer, and only the core columns are reviewed so far.** Claude proposed every column.
+  Zilu reviewed what_happened, what_should_happen and required_rule for all 67 rows (status=core_checked) and
+  changed none of them; the severity columns, potential_severity and interacts_with are still proposals. Why: no
+  second annotator yet. Where: labels/mistake_tags.csv (status); CLAUDE.md, column list.
 - **Severity is judged only from what the recording shows, and much of it is cant_tell.** 33 of the 64 harmless
   rows could change if a cant_tell were resolved the other way; a severity counts as sure only if no resolution
   of its cant_tell values could change it. Why: the outcome is often not visible at 360p, or

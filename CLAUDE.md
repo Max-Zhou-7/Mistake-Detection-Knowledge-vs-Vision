@@ -179,6 +179,10 @@ labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_er
 what_happened, context, what_should_happen, required_rule, rule_first_level, required_context,
 required_measurement, result_affected, later_trouble, safety_issue, severity, potential_severity, interacts_with,
 unsure_label, has_cant_tell, note, status, old_tag.
+`status`: `proposed` (Claude's proposal, not reviewed), `core_checked` (what_happened, what_should_happen and
+required_rule reviewed by Zilu; the other columns still proposed), `checked` (the severity columns reviewed too).
+`scripts/validate_tags.py` checks allowed values, that each required_rule is a word-for-word yaml line, and
+recomputes rule_first_level (`--fix-levels`). Run it after every edit of the file.
 
 ## Metrics
 Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mistake label (what_happened x what_should_happen):

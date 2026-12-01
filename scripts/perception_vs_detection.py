@@ -1,7 +1,7 @@
 """Perception (Q1) vs right-reason detection, on mistaken clips. No GPU needed.
 
 1. Perception accuracy (run_perception.py output), per condition (video / text_only) x clip type (mistaken /
-   correct), and for mistaken clips by what_happened.
+   correct), and for mistaken clips by what_happened (from --tags, the reviewed labels).
 2. For mistaken clips, per (step mode, level) of a run_vlm.py run, a 2x2 table:
    perception right / wrong (video condition)  x  caught for the right reason yes / no.
    Right reason = answered YES and the judge (judge_what.py) says MATCH (with --lenient: MATCH or PARTIAL).
@@ -56,9 +56,17 @@ def main():
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--csv")
+    ap.add_argument("--tags", default="labels/mistake_tags.csv",
+                    help="what_happened is read from here (the reviewed labels), not from the perception run's copy")
     args = ap.parse_args()
 
     P = [json.loads(l) for l in open(Path(args.perception) / "raw.jsonl")]
+    wh = {t["clip"]: t["what_happened"] for t in csv.DictReader(open(args.tags))}
+    changed = sum(1 for p in P if p["gt_mistake"] == "YES" and wh.get(p["clip"], p["what_happened"]) != p["what_happened"])
+    for p in P:
+        if p["gt_mistake"] == "YES":
+            p["what_happened"] = wh.get(p["clip"], p["what_happened"])
+    print(f"what_happened from {args.tags}: differs from the perception run's copy on {changed} items", file=sys.stderr)
 
     # 1. Perception accuracy
     print("Perception accuracy (share of items answered right; chance is 1/number of options)")

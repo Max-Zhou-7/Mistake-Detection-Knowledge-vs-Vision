@@ -32,6 +32,9 @@ whose severity can't change however their cant_tell values are resolved (sev=har
 derive_severity.py) and on the rest (sev=harmless from cant_tell, ...). Correct clips are in every group.
 A group holds that label's mistaken clips plus ALL correct clips, so mistake_rate is per label and pair_acc only
 counts pairs whose mistaken clip has that label. Files with the old single 'tag' column are still accepted.
+Also per level, mistaken clips split by whether the rule they break is in that level's prompt (rule=in prompt:
+level >= rule_first_level; rule=not in prompt: a lower level, or not_in_levels; rule=not needed: obvious). With
+--judgments this gives the right-reason rate split by whether the required rule is in the prompt.
 """
 import argparse, collections, csv, json, random, sys
 from pathlib import Path
@@ -130,6 +133,19 @@ def bootstrap(rows, n_boot, seed):
     return out
 
 
+RULE_GROUPS = ["rule=in prompt", "rule=not in prompt", "rule=not needed"]
+
+
+def rule_group(wsh, first_level, level):
+    """Is the rule this mistake breaks in the prompt at this level? Levels are cumulative, so yes from
+    rule_first_level on. not_in_levels rules (first_level 'none' with needs_rule) are never in the prompt."""
+    if wsh == "obvious":
+        return "rule=not needed"
+    if first_level.isdigit() and int(level) >= int(first_level):
+        return "rule=in prompt"
+    return "rule=not in prompt"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+", help="results/<run> folders")
@@ -166,11 +182,13 @@ def main():
         print(f"dropped {len(rows) - len(keep)} answers on clips tagged only {sorted(excl)}", file=sys.stderr)
 
     tag_of = {}  # (recording, clip) -> list of group names
+    rule_of = {}  # (recording, clip) -> (what_should_happen, rule_first_level), for the rule-in-prompt split
     if args.tags:
         for t in csv.DictReader(open(args.tags)):
             if t.get("what_happened"):
                 wh, wsh = t["what_happened"], t["what_should_happen"]
                 tag_of[(t["video_id"], t["clip"])] = [f"{wh}+{wsh}", f"Q1={wh}", f"Q2={wsh}"]
+                rule_of[(t["video_id"], t["clip"])] = (wsh, t.get("rule_first_level", ""))
                 if t.get("severity"):  # severity split; "sure" = resolving its cant_tell values can't change it
                     tag_of[(t["video_id"], t["clip"])].append(f"sev={t['severity']}")
                     if is_sure(t):
@@ -190,12 +208,18 @@ def main():
             if r["gt_mistake"] == "NO":
                 for t in sorted({g for gs in tag_of.values() for g in gs}):
                     groups[base + (t,)].append(r)
+                if rule_of:
+                    for g in RULE_GROUPS:
+                        groups[base + (g,)].append(r)
             else:
                 for t in tag_of.get((r["recording_id"], r["clip"]), []):
                     groups[base + (t,)].append(r)
+                if (r["recording_id"], r["clip"]) in rule_of:
+                    groups[base + (rule_group(*rule_of[(r["recording_id"], r["clip"])], r["level"]),)].append(r)
     order = {"video": 0, "text_only": 1}
-    def tag_key(t):  # all, combinations, Q1 margins, Q2 margins, then severity (old tags sort with combinations)
-        return (t != "all", t.startswith(("Q", "sev=")), t.startswith(("Q2=", "sev=")), t.startswith("sev="), t)
+    def tag_key(t):  # all, combinations, Q1 margins, Q2 margins, severity, rule in prompt (old tags with combinations)
+        return (t != "all", t.startswith(("Q", "sev=", "rule=")), t.startswith(("Q2=", "sev=", "rule=")),
+                t.startswith(("sev=", "rule=")), t.startswith("rule="), t)
     keys = sorted(groups, key=lambda k: (k[0], k[1], order.get(k[2], 9), k[3] != "unnamed", k[3], k[4], tag_key(k[5])))
     table = []
     for k in keys:
