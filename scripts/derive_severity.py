@@ -2,12 +2,13 @@
 
 critical: result_affected=yes or safety_issue=yes; minor: only later_trouble=yes; harmless: all three no.
 cant_tell counts as no, and any cant_tell sets unsure=1 (unsure is never cleared here, since it also covers Q1).
+A severity is "sure" if resolving its cant_tell values either way can't change it (is_sure), else "from cant_tell".
 Rerun after editing the evidence columns. Rows with an empty evidence column are left with an empty severity.
 
   python scripts/derive_severity.py            # rewrites labels/mistake_tags.csv in place
   python scripts/derive_severity.py --check    # only reports rows whose severity is out of date
 """
-import argparse, csv, sys
+import argparse, csv, itertools, sys
 
 EVIDENCE = ["result_affected", "later_trouble", "safety_issue"]
 VALUES = {"yes", "no", "cant_tell"}
@@ -27,14 +28,21 @@ def severity(row):
     return "harmless"
 
 
+def is_sure(row):
+    """True if every way of resolving the cant_tell values (each to yes or no) gives the same severity."""
+    ct = [k for k in EVIDENCE if row[k].strip() == "cant_tell"]
+    outcomes = {severity({**row, **dict(zip(ct, vals))}) for vals in itertools.product(("yes", "no"), repeat=len(ct))}
+    return len(outcomes) == 1
+
+
 def summary(rows):
-    """Severity counts, each split into sure (no cant_tell evidence) and from cant_tell (a cant_tell was counted as no)."""
+    """Severity counts, each split into sure (is_sure) and from cant_tell (resolving a cant_tell could change it)."""
     out = []
     for sev in ("critical", "minor", "harmless", ""):
         rs = [r for r in rows if r["severity"] == sev]
         if not rs:
             continue
-        unsure = sum(any(r[k].strip() == "cant_tell" for k in EVIDENCE) for r in rs)
+        unsure = sum(sev != "" and not is_sure(r) for r in rs)
         out.append(f"{sev or '(no evidence)'}: {len(rs)}  ({sev or '-'} (sure) {len(rs) - unsure}, "
                    f"{sev or '-'} (from cant_tell) {unsure})")
     return "severity counts:\n  " + "\n  ".join(out)

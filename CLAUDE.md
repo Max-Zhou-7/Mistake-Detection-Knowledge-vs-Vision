@@ -125,11 +125,15 @@ Three evidence columns, each `yes` / `no` / `cant_tell`, judged from the clip pl
 recording: 10_6 is the reference, 10_16 / 10_18 / 10_24 show normal variation).
 Principle: judge what is observed in the recording, not what might happen.
 - `result_affected`: only the task's end product (the finished dish). Side effects on other objects (mess, dirty
-  tools, waste) don't count. `yes` only if all four hold: (1) the finished dish visibly differs from the reference
-  frame; (2) the difference is in the part this mistake touched; (3) no other mistake in the recording could
-  explain it; (4) the same difference doesn't appear in the normal recordings' finished dishes. If the dish
-  differs but any of (2)-(4) fails: `cant_tell`. If it looks like the reference: `no`. Also `cant_tell` if the
-  dish is not visible enough to judge. Name the difference and the failed check in `note`.
+  tools, waste) don't count. Compare the finished dish with the reference frame:
+  (1) the dish looks like the reference: `no`.
+  (2) the dish differs, but not in a part this mistake touched (including mistakes that never touch the dish):
+  `no`.
+  (3) the dish differs in the part this mistake touched: `yes` if both checks pass, otherwise `cant_tell`:
+  check 3, no other mistake in the recording could explain the difference; check 4, the same difference
+  doesn't appear in the normal recordings' finished dishes.
+  Also `cant_tell` if the part this mistake touched is not visible enough in the dish to judge. Name the
+  difference and the failed check in `note`.
 - `later_trouble`: `yes` only if the recording shows (1) a redo of a later step, (2) an extra action not in the
   recipe to deal with the mistake, or (3) a later step visibly failing. The event must be in a step downstream
   of the mistake in the task graph and involve the same object. Fixing the mistake itself doesn't count (that's
@@ -144,6 +148,8 @@ Principle: judge what is observed in the recording, not what might happen.
 - `minor`: only later_trouble=yes
 - `harmless`: all three no
 - `cant_tell` counts as `no` when computing severity, and any cant_tell sets unsure=1.
+- A severity is *sure* if resolving its cant_tell values either way (each to yes or no) can't change it
+  (e.g. safety_issue=yes is critical whatever result_affected is); otherwise it is *from cant_tell*.
 
 labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_error_type,
 what_happened, context, what_should_happen, required_rule, rule_first_level, required_context,

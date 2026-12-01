@@ -103,10 +103,10 @@ def main():
             stop_t, stop_name = last_end[rid], "the last annotated step"
         end = min(rtotal - 1, int(round(clip_end * rfps)))
         stop = max(end, min(rtotal - 1, int(round(stop_t * rfps))))
-        k_after = args.after_frames
+        k_after = args.after_frames if stop > end else 0  # clip ends at the last step: nothing after it
         # evenly spaced after the clip's end; the last index is the end frame of the final step
         aidx = [end + round((i + 1) * (stop - end) / k_after) for i in range(k_after)]
-        after = [Image.fromarray(a).resize((fw, fh)) for a in rec.get_batch(aidx).asnumpy()]
+        after = [Image.fromarray(a).resize((fw, fh)) for a in rec.get_batch(aidx).asnumpy()] if aidx else []
         after_labels = [f"t = {k / rfps:.1f} s in recording" + (f"  (end of {stop_name})" if k == stop else "")
                         for k in aidx]
         del rec
@@ -133,9 +133,9 @@ def main():
         head = 14 + sum(34 if fnt is f_title else 26 for fnt, _ in wrapped)
         rows_n = (args.frames + cols - 1) // cols
         arows_n = (k_after + cols - 1) // cols
+        after_h = arows_n * (fh + 22) if k_after else 0
         bar = 34  # heading above the after-clip strip
         clip_h = rows_n * (fh + 22)
-        after_h = arows_n * (fh + 22)
         sheet = Image.new("RGB", (fw * cols, head + clip_h + bar + after_h + bar + refrows_n * (fh + 22)), "white")
         d = ImageDraw.Draw(sheet)
         y = 8
@@ -143,8 +143,9 @@ def main():
             d.text((10, y), s, fill="black", font=fnt)
             y += 34 if fnt is f_title else 26
         d.rectangle([0, head + clip_h, fw * cols, head + clip_h + bar - 4], fill="#e8e8e8")
-        d.text((10, head + clip_h + 6), f"AFTER THE CLIP: {float(m['end_time']):.1f} s to the end of {stop_name} "
-                                        f"({stop / rfps:.1f} s)", fill="black", font=f_text)
+        after_title = (f"AFTER THE CLIP: {float(m['end_time']):.1f} s to the end of {stop_name} ({stop / rfps:.1f} s)"
+                       if k_after else f"AFTER THE CLIP: no later steps (the clip ends at the end of {stop_name})")
+        d.text((10, head + clip_h + 6), after_title, fill="black", font=f_text)
         ref_top = head + clip_h + bar + after_h
         d.rectangle([0, ref_top, fw * cols, ref_top + bar - 4], fill="#e8e8e8")
         d.text((10, ref_top + 6), ref_label, fill="black", font=f_text)

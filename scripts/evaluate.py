@@ -28,8 +28,8 @@ Example:
 With --tags, each (run, ..., level) is split by mistake label (CLAUDE.md, "Mistake labels"): one group per
 what_happened+what_should_happen combination (e.g. seen+needs_rule), plus the two margins (Q1=seen, Q2=obvious, ...).
 If the tags file has a severity column, also per severity (sev=critical, ...) and per severity on only the rows
-whose three evidence columns have no cant_tell (sev=harmless sure, ...) and on the rest (sev=harmless from
-cant_tell, ...: a cant_tell was counted as no). Correct clips are in every group.
+whose severity can't change however their cant_tell values are resolved (sev=harmless sure, ...; is_sure in
+derive_severity.py) and on the rest (sev=harmless from cant_tell, ...). Correct clips are in every group.
 A group holds that label's mistaken clips plus ALL correct clips, so mistake_rate is per label and pair_acc only
 counts pairs whose mistaken clip has that label. Files with the old single 'tag' column are still accepted.
 """
@@ -37,6 +37,7 @@ import argparse, collections, csv, json, random, sys
 from pathlib import Path
 
 from answers import parse  # scripts/answers.py
+from derive_severity import is_sure  # scripts/derive_severity.py
 
 
 def auc(rows):
@@ -170,11 +171,11 @@ def main():
             if t.get("what_happened"):
                 wh, wsh = t["what_happened"], t["what_should_happen"]
                 tag_of[(t["video_id"], t["clip"])] = [f"{wh}+{wsh}", f"Q1={wh}", f"Q2={wsh}"]
-                if t.get("severity"):  # severity split; "sure" = none of the three evidence columns is cant_tell
+                if t.get("severity"):  # severity split; "sure" = resolving its cant_tell values can't change it
                     tag_of[(t["video_id"], t["clip"])].append(f"sev={t['severity']}")
-                    if all(t[c] != "cant_tell" for c in ("result_affected", "later_trouble", "safety_issue")):
+                    if is_sure(t):
                         tag_of[(t["video_id"], t["clip"])].append(f"sev={t['severity']} sure")
-                    else:  # severity computed with a cant_tell counted as no
+                    else:  # a cant_tell, resolved the other way, would change the severity
                         tag_of[(t["video_id"], t["clip"])].append(f"sev={t['severity']} from cant_tell")
             else:
                 tag_of[(t["video_id"], t["clip"])] = [t["tag"]]
