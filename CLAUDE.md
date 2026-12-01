@@ -152,9 +152,30 @@ Principle: judge what is observed in the recording, not what might happen.
 - A severity is *sure* if resolving its cant_tell values either way (each to yes or no) can't change it
   (e.g. safety_issue=yes is critical whatever result_affected is); otherwise it is *from cant_tell*.
 
+Mistakes can compound, so two more columns describe each mistake apart from the others (typed by hand, not derived):
+- `potential_severity`: how bad it would be if it were the only mistake in an otherwise normal recording.
+  `critical`: alone, the finished dish would be expected to come out wrong (shape, size, filling, ingredient,
+  serving), or the action is unsafe. `minor`: alone, it would be expected only to cause a redo or an extra action
+  in a later step, with the dish still fine. `harmless`: alone, the dish would be expected to come out fine.
+  `cant_tell` if the expected effect can't be judged. It is an expectation from the recipe and the error, not an
+  observation; where the same mistake appears in a recording with a normal-looking dish, use that as evidence
+  (e.g. knife slicing in 10_31). Name the expected effect in `note`.
+- `interacts_with`: the row numbers (data rows of mistake_tags.csv, `;`-separated) of other labeled mistakes in the
+  same recording whose expected problem overlaps with this one's (same object or same part of the dish) or makes it
+  worse. Symmetric: if row a lists b, row b lists a. Empty if none. Order errors and missing steps have no row;
+  they are listed per recording in labels/recording_outcomes.csv.
+
+labels/recording_outcomes.csv, one row per recording: recording_id, normal (yes/no), dish_ok, reason,
+excluded_mistakes.
+- `dish_ok`: `yes` if the finished dish falls within the variation of the 4 normal recordings' dishes, `no` if it
+  visibly falls outside it, `cant_tell` if the dish isn't visible enough. Normal recordings are `yes`.
+- `reason`: one line on what the dish shows. `excluded_mistakes`: the recording's missing steps (not in the
+  single-clip labels), since they can explain the dish too.
+
 labels/mistake_tags.csv columns: clip, video_id, segment_id, dataset, dataset_error_type,
 what_happened, context, what_should_happen, required_rule, rule_first_level, required_context,
-required_measurement, result_affected, later_trouble, safety_issue, severity, unsure_label, has_cant_tell, note, status, old_tag.
+required_measurement, result_affected, later_trouble, safety_issue, severity, potential_severity, interacts_with,
+unsure_label, has_cant_tell, note, status, old_tag.
 
 ## Metrics
 Computed by `scripts/evaluate.py`, per knowledge level x step-named mode x mistake label (what_happened x what_should_happen):

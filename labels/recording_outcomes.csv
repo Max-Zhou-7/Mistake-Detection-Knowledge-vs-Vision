@@ -1,0 +1,13 @@
+recording_id,normal,dish_ok,reason,excluded_mistakes
+10_6,yes,yes,normal (the reference): neat round pieces on a plate,none
+10_16,yes,yes,normal: round pieces in a row on a plate,none
+10_18,yes,yes,"normal: round pieces on a plate, with a jelly smear",none
+10_24,yes,yes,normal: a few round pieces on a plate,none
+10_7,no,yes,"round pieces on a plate, as in the normal dishes (jelly on the board is not the dish)",none
+10_26,no,no,"loose, partly unrolled pieces with toothpicks lying beside them and jelly on the plate","Missing Step 103: Discard ends of the tortilla; Missing Step 113: Use a butter knife to scoop nut butter from the jar; Missing Step 112: Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges; Missing Step 106: Slide floss under the tortilla, perpendicular to the length of the roll; Missing Step 117: Place the floss halfway between toothpicks; Missing Step 105: Cross the floss's two ends over the tortilla roll's top"
+10_31,no,yes,"neat pieces on a plate, as in the normal dishes","Missing Step 106: Slide floss under the tortilla, perpendicular to the length of the roll; Missing Step 117: Place the floss halfway between toothpicks; Missing Step 105: Cross the floss's two ends over the tortilla roll's top"
+10_42,no,no,"pieces partly unrolled, no toothpicks, jelly oozing out over the plate and board",Missing Step 110: Secure the rolled tortilla by inserting 5 toothpicks about 1 inch apart
+10_46,no,no,only a few small pieces on the plate; part of the roll left on the counter,Missing Step 118: Clean the knife by wiping it with a paper towel
+10_47,no,no,"pinwheels served in a cup, not on a plate",none
+10_48,no,no,"roll left in 2-3 long pieces on the plate, not sliced into pinwheels",Missing Step 102: Continue slicing with floss to create 1 more pinwheel (x3)
+10_50,no,no,"large, flat, irregular pieces, partly unrolled, with jelly smears","Missing Step 117: Place the floss halfway between toothpicks; Missing Step 105: Cross the floss's two ends over the tortilla roll's top; Missing Step 108: pull the floss ends in opposite directions to slice; Missing Step 102: Continue slicing with floss to create 1 more pinwheel; Missing Step 112: Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges; Missing Step 113: Use a butter knife to scoop nut butter from the jar"

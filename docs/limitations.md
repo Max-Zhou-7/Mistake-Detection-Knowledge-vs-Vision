@@ -2,7 +2,7 @@
 
 A running list. Each entry says what is assumed or limited, why, and where it is documented. Add to it whenever a
 new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules for Claude"). Last updated
-2026-11-30.
+2026-12-01.
 
 ## Setting
 
@@ -56,6 +56,15 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   dish, is no. Why: avoid crediting a dish change to the wrong mistake. Normal variation comes from only 4 normal
   recordings, and "the part this mistake touched" is a judgment call. Where: CLAUDE.md, "Severity"; the note
   column of labels/mistake_tags.csv.
+- **potential_severity is an expectation, not an observation, and was proposed after seeing the dishes.** It says
+  how bad a mistake would be alone, from the recipe and the error text, with recordings that have few other
+  mistakes as evidence (knife slicing in 10_31). Why: mistakes compound, and the observed severity can't separate
+  them. Hindsight may push it toward explaining the dishes I had already seen; scissors (4 rows) are cant_tell for
+  lack of clean evidence. Where: CLAUDE.md, "Severity"; labels/mistake_tags.csv (`potential_severity`, note).
+- **interacts_with and dish_ok are coarse.** interacts_with marks overlap by object or part of the dish, judged by
+  hand, without a size of the effect. dish_ok compares one end frame per recording with only 4 normal dishes.
+  Missing steps have no row in mistake_tags.csv, but they can explain a bad dish (10_42 skipped the toothpicks), so
+  they are listed in labels/recording_outcomes.csv. Where: CLAUDE.md, "Severity"; labels/recording_outcomes.csv.
 - **A later labeled mistake doesn't count as later_trouble for an earlier one** (rows 27, 30). Why: it may have
   been planned on its own, and the paper never says one error was a reaction to another. Where: CLAUDE.md,
   "Severity"; docs/captaincook4d_format.md, "Were the mistakes planned?"; the note column of those rows.
