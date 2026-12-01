@@ -85,6 +85,13 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   so their agreement with dish_ok is partly circular. The subgoal list was written blind, but the mapping was not.
   Where: `docs/subgoal_report.md`, `docs/subgoal_framework.md`.
 
+- **Subgoal "good enough" lines are common-sense judgments.** From v2 on, each subgoal carries a hand-written
+  (agent-drafted, Zilu-reviewed) line for how much deviation still counts as met, and anything seen in a good
+  recording is taken to be within it. So whether a deviation is a mistake depends on where that line is drawn, and
+  the 4 normal recordings are a small sample of acceptable variation. Uncertain cases resolved from later in the
+  recording (resolved_by=outcome) use information an online assistant would not have yet; they are kept apart from
+  clip-only judgments. Where: `docs/subgoal_framework.md`; `knowledge/pinwheels_subgoals_v2.yaml`.
+
 ## Models and scoring
 
 - **One model.** All detection results use Qwen3-VL-8B-Instruct, greedy decoding, one seed. Why: pilot scope.

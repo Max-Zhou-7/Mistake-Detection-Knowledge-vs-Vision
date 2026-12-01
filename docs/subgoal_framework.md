@@ -22,6 +22,48 @@ Started 2026-12-01. Pinwheels (CaptainCook4D activity 10) is the first task it i
   of sub-actions, a different amount that still works). Under this framework such a deviation is a *variation*,
   even if the dataset tags it as an error.
 
+## General rules for writing subgoals (added 2026-12-01, round 2)
+
+- **Fixed per task.** One list per task, written before looking at any recording or label, and used unchanged for
+  every recording. A recording never gets its own subgoals.
+- **Worded by function, with no recipe measurements.** No inches, counts, times or temperatures in a subgoal.
+  "The roll holds together through slicing", not "5 toothpicks 1 inch apart".
+- **Each subgoal has a common-sense "good enough" line** (`good_enough` in the yaml): how much deviation still
+  counts as met. E.g. a small leak is fine if enough filling stays in the roll. Partly met still counts as not met,
+  but "partly" is measured against this line, not against a perfect result.
+- **Variation seen in good recordings doesn't fail a subgoal.** If a normal recording (or one with a good dish)
+  shows something, that thing is within good enough. Where the wording and the normal recordings disagree, the
+  wording is wrong.
+- **Hygiene includes hands.** Bare hands touching food after touching something dirty, or used in place of a tool
+  to clean a utensil that goes back into food, fail the hygiene subgoal, as do dirty surfaces and mouths.
+
+## Judging recordings
+
+Each subgoal in each recording gets one of:
+
+- `met`: clearly within good enough.
+- `not_met`: clearly outside good enough.
+- `uncertain`: can't be decided, with `uncertain_reason`:
+  - `borderline`: visible, but close to the good-enough line;
+  - `resolution`: the relevant thing is too small or hidden at 360p (thin toothpicks, floss, a small leak).
+
+Two judgments are kept apart:
+
+1. **Clip-only judgment:** from the frames of the subgoal's own step (or, for end_of_video subgoals, the final
+   step).
+2. **Resolved judgment:** an `uncertain` clip-only judgment may be resolved from later in the same recording
+   (e.g. a roll that stays closed through slicing shows the roll was closed enough). It then gets the resolved
+   value and `resolved_by=outcome`. Judgments that were not uncertain, or could not be resolved, get
+   `resolved_by=none`.
+
+The count of cases that stay `uncertain` after resolution is reported. It estimates how often an assistant would
+have to ask the user.
+
+**Offline vs online (future work).** Offline (whole recording available), uncertain cases are resolved from the
+outcome later in the recording, as above. Online (while the person works) there are two choices for an uncertain
+case: **ask the user now**, which interrupts but leaves time to fix the problem, or **wait and see**, which doesn't
+interrupt but may warn too late to fix anything. Choosing between them is future work.
+
 ## How it relates to the existing labels
 
 - The dataset's error tags (`dataset_error_type` in `labels/mistake_tags.csv`) are deviations from the recipe
@@ -52,6 +94,12 @@ Started 2026-12-01. Pinwheels (CaptainCook4D activity 10) is the first task it i
 
 ## Files
 
-- `knowledge/pinwheels_subgoals.yaml`: the blind list (step 1).
+- `knowledge/pinwheels_subgoals.yaml`: **v1**, the first blind list (13 subgoals, commit 9583b9d). Frozen: never
+  edited; results in `docs/subgoal_report.md` and `labels/subgoal_breaks.csv` use it.
+- `knowledge/pinwheels_subgoals_v2.yaml`: **v2**, a second blind list written with the round-2 rules (a
+  `good_enough` line per subgoal), by a fresh agent that saw only the step texts, the task graph and
+  `knowledge/pinwheels.yaml`. Status `proposed` until Zilu reviews it.
+- `labels/subgoal_judgments.csv` (planned, after v2 is reviewed): one row per recording x subgoal, columns
+  recording_id, subgoal_id, clip_judgment, uncertain_reason, resolved_judgment, resolved_by, evidence, status.
 - `labels/subgoal_breaks.csv`: one row per mistake in `labels/mistake_tags.csv` (step 4).
 - `docs/subgoal_report.md`: results of steps 2 to 4.

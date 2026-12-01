@@ -27,8 +27,8 @@ is shown only for the coarse ones.
 | sg_pinwheels_on_plate | met | met | met | met | |
 | sg_no_nonfood_left, sg_no_food_contamination, sg_no_injury | no sign of failure | same | same | same | The frames are sampled, so a short event between frames would be missed |
 
-Side finding: the "jelly smear" on 10_18's dish in `recording_outcomes.csv` is probably the plate's printed pink
-pattern. It is visible on the empty plate at the start of step 109 (t≈2.5 s). Worth correcting the reason text.
+Side finding: the "jelly smear" on 10_18's dish in `recording_outcomes.csv` was the plate's printed pink pattern
+(visible on the empty plate at the start of step 109, t≈2.5 s). The reason text was corrected in round 2.
 
 ## 2. Coverage check (6 recordings with dish_ok=no)
 

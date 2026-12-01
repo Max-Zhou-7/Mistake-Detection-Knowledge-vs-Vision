@@ -1,7 +1,7 @@
 recording_id,normal,dish_ok,reason,excluded_mistakes
 10_6,yes,yes,normal (the reference): neat round pieces on a plate,none
 10_16,yes,yes,normal: round pieces in a row on a plate,none
-10_18,yes,yes,"normal: round pieces on a plate, with a jelly smear",none
+10_18,yes,yes,"normal: round pieces on a plate (the pink swirl is the plate's printed pattern, visible on the empty plate)",none
 10_24,yes,yes,normal: a few round pieces on a plate,none
 10_7,no,yes,"round pieces on a plate, as in the normal dishes (jelly on the board is not the dish)",none
 10_26,no,no,"loose, partly unrolled pieces with toothpicks lying beside them and jelly on the plate","Missing Step 103: Discard ends of the tortilla; Missing Step 113: Use a butter knife to scoop nut butter from the jar; Missing Step 112: Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges; Missing Step 106: Slide floss under the tortilla, perpendicular to the length of the roll; Missing Step 117: Place the floss halfway between toothpicks; Missing Step 105: Cross the floss's two ends over the tortilla roll's top"

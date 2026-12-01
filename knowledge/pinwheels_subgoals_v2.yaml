@@ -1,0 +1,186 @@
+# Essential subgoals for CaptainCook4D "Pinwheels" (activity 10), version 2.
+# Written blind on 2026-12-01 from only two files:
+#   external/captaincook4d_annotations/task_graphs/pinwheels.json (step descriptions + task graph)
+#   knowledge/pinwheels.yaml (knowledge levels; step_names give the CaptainCook4D step ids used below)
+# No recordings, labels, results or earlier subgoal lists were read.
+# Rules:
+#   - One fixed list for every recording. A mistake = an essential subgoal not met.
+#   - Goal = explicit part (pinwheels on a plate) + implicit part (safe to eat: hygiene incl. hands, mouths, jars).
+#   - Subgoals are worded by function, with no recipe measurements and no named tool unless only that tool works.
+#     Another tool, surface, order of sub-actions or amount that still meets every subgoal is not a mistake.
+#   - Each subgoal has a common-sense good-enough line; normal, slightly imperfect careful home cooking passes.
+#   - Each must be judgeable as met / not met from egocentric 360p video (hard_to_see flags the hard ones).
+#   - Some steps have no subgoal: they are one means to a condition another subgoal checks.
+task: pinwheels
+dataset: captaincook4d
+activity_id: 10
+version: v2
+status: proposed
+
+subgoals:
+  - id: sg_tortilla_flat_on_clean_surface
+    wording: The tortilla lies flat and whole on a clean, stable work surface, ready to be spread.
+    kind: explicit
+    step: "115 Place a flour tortilla on a cutting board"
+    met_when: A whole tortilla lies open and flat on a board, plate or clean counter.
+    good_enough: Any clean flat surface counts (board not required); a slightly curled edge or small tear that does not stop spreading or rolling is fine. Not met if it is folded, badly torn, or laid on a dirty or wet spot.
+    not_met_examples:
+      - Tortilla left folded or rolled up and spread that way.
+      - Tortilla placed on a crumb-covered or wet patch of counter.
+    hard_to_see: yes, cleanliness of the surface and small tears are hard to judge at 360p
+    why_essential: Spreading and rolling need a flat, intact base, and the food must not pick up dirt.
+
+  - id: sg_nut_butter_layer
+    wording: A layer of nut butter covers most of the tortilla while a strip near the edge stays bare or nearly bare, so the filling does not squeeze out when rolled.
+    kind: explicit
+    step: "112 Spread nut butter onto the tortilla, leaving the edges uncovered"
+    met_when: Nut butter is visibly spread over the central area of the tortilla, thinning out or stopping short of the rim.
+    good_enough: Uneven thickness, small bare patches and a few spots touching the rim are fine. Not met if most of the tortilla is bare, the butter is left as a lump, it is spread right to the rim all round, or another spread (e.g. dairy butter) is used.
+    not_met_examples:
+      - Only a dollop in the middle, not spread.
+      - Nut butter smeared thickly over the whole tortilla including the edges.
+    hard_to_see: yes, the bare edge strip and the type of spread can be hard to tell at 360p
+    why_essential: The nut butter is one of the two fillings, and a bare edge is what keeps the roll from leaking.
+
+  - id: sg_jelly_layer
+    wording: Jelly is spread on top of the nut butter so both fillings end up in the roll.
+    kind: explicit
+    step: "107 Spread jelly over the nut butter"
+    met_when: A layer of jelly lies over the nut-butter area before rolling.
+    good_enough: Patchy or uneven jelly is fine, and so is jelly that does not cover every bit of the nut butter. Not met if no jelly goes on, it is left as one lump, it goes on a different area than the nut butter, or most of it goes past the edge.
+    not_met_examples:
+      - Jelly dolloped in one spot and rolled without spreading.
+      - Jelly spread on the bare edge strip instead of over the nut butter.
+    hard_to_see: no
+    why_essential: Jelly is the second filling of the dish.
+
+  - id: sg_jelly_jar_kept_clean
+    wording: Whatever utensil goes into the jelly jar carries no nut butter, so the shared jar is not contaminated.
+    kind: implicit
+    step: "118 Clean the knife by wiping it with a paper towel (first cleaning, after the nut butter)"
+    met_when: The knife is wiped clean (or a different clean utensil is used) before it enters the jelly jar.
+    good_enough: A thin trace left after a real wipe is fine; using a second clean knife or spoon is fine. Not met if the knife goes into the jelly jar with visible nut butter on it, or is cleaned by licking or with bare fingers.
+    not_met_examples:
+      - Knife goes straight from the nut butter into the jelly jar.
+      - Knife wiped with fingers, then dipped into the jelly.
+    hard_to_see: yes, residue on the knife blade is small at 360p; judge from whether a wipe happens
+    why_essential: Nut butter in a shared jelly jar spoils the jar and is an allergen risk for anyone using it later.
+
+  - id: sg_closed_log
+    wording: The filled tortilla is rolled into one closed log with layers lying together and the filling inside.
+    kind: explicit
+    step: "116 Roll the tortilla from one end to the other into a log shape"
+    met_when: A single cylinder with the seam on the outside, no large hollow inside, and little filling pushed out at the ends or seam.
+    good_enough: A slightly loose or slightly oval log, small gaps, and a little filling oozing at the ends are fine. Not met if the tortilla is folded instead of rolled, the roll stays loose enough to fall open, there are large hollows, or a lot of filling is squeezed out.
+    not_met_examples:
+      - Tortilla folded in half like a taco instead of rolled.
+      - Rolled so hard that much of the filling squeezes out of the ends.
+    hard_to_see: yes, gaps inside the roll are hidden until it is sliced
+    why_essential: The spiral of a pinwheel comes from a closed, filled roll.
+
+  - id: sg_roll_held_closed
+    wording: The roll is fastened along its length so it and each later slice stay closed.
+    kind: explicit
+    step: "110 Secure the rolled tortilla by inserting toothpicks"
+    met_when: Fasteners (toothpicks) go through the seam at intervals along the roll, so each future slice will have one.
+    good_enough: Uneven spacing and a different number of fasteners are fine if the roll stays shut and each slice keeps its spiral. Not met if the roll is not fastened and opens up, the fasteners miss the seam, or one end has no fastener so a slice falls open.
+    not_met_examples:
+      - No toothpicks inserted; the roll unrolls during slicing.
+      - All toothpicks bunched at one end, leaving the other half unsecured.
+    hard_to_see: yes, toothpicks are thin and whether they pass through the seam is hard to see at 360p
+    why_essential: Without fastening, the pinwheels unroll and lose their shape.
+
+  - id: sg_ends_trimmed
+    wording: The thin, uneven ends of the roll are cut off without cutting into the fastened part.
+    kind: explicit
+    step: "114 Trim the ends of the tortilla roll with the butter knife"
+    met_when: Both end pieces are cut away, and every fastener stays in the remaining roll with some roll beyond it.
+    good_enough: Ends of slightly different lengths and any sharp knife are fine. Not met if an end is left untrimmed, a cut passes through or right next to a fastener so the outer slice falls apart, or far more than the ragged end is cut away.
+    not_met_examples:
+      - Only one end trimmed.
+      - Trim cut made so close to the last toothpick that it falls out.
+    hard_to_see: no
+    why_essential: The ends are thin and partly empty, so they would make poor pinwheels.
+
+  - id: sg_clean_slices
+    wording: Each cut goes cleanly through the roll between two fasteners, leaving a round slice with its spiral intact and not squashed.
+    kind: explicit
+    step: "108 Pull the floss ends in opposite directions to slice"
+    met_when: The cut piece is fully separated, round in section, shows the spiral, and holds a fastener.
+    good_enough: Floss is the recipe's means, but any method (e.g. a sharp knife) that gives round, unsquashed slices is fine; slightly slanted cuts and a little smeared filling are fine. Not met if slices are crushed flat or torn, the cut goes through a fastener, or a slice is left joined to the roll.
+    not_met_examples:
+      - Sawing with a dull knife flattens the roll and pushes the filling out.
+      - Cut made through a toothpick, so the slice has none and unrolls.
+    hard_to_see: yes, floss is thin and the spiral face of a slice is small at 360p
+    why_essential: Round, intact slices with a visible spiral are what make the dish pinwheels.
+
+  - id: sg_whole_roll_sliced
+    wording: The whole trimmed roll ends up cut into separate single pinwheels.
+    kind: explicit
+    step: "102 Continue slicing with floss to create more pinwheels"
+    met_when: No uncut length of roll remains; every piece is one slice with one fastener.
+    good_enough: A different number of slices or slightly unequal widths are fine. Not met if a long double-width piece is left uncut, or slicing stops with part of the roll still whole.
+    not_met_examples:
+      - Two slices left joined as one long piece.
+      - Slicing stops after the first cut.
+    hard_to_see: no
+    why_essential: The end product is individual pinwheels, not a part-cut log.
+
+  - id: sg_pinwheels_on_plate
+    wording: All the pinwheels, and none of the trimmed ends, are served together on a plate, still intact.
+    kind: explicit
+    step: "109 Place the pinwheels on a plate"
+    met_when: At the end, a plate holds every pinwheel, each still closed with its spiral, and the discarded ends are elsewhere.
+    good_enough: Any arrangement, lying or standing, and any plate are fine; a slice briefly rolling over and set back is fine. Not met if pinwheels are left on the board, some are missing or fall apart on the way, or the trimmed ends are served with them.
+    not_met_examples:
+      - Pinwheels left on the cutting board at the end of the video.
+      - Trimmed ends put on the plate with the pinwheels.
+    hard_to_see: no
+    why_essential: The stated end product is pinwheels on a plate.
+
+  - id: sg_hands_and_mouth_hygiene
+    wording: Hands and mouth do not carry dirt or saliva into the food, the jars or utensils that go into them.
+    kind: implicit
+    step: "end_of_video (judged over all steps)"
+    met_when: No licking of fingers or utensils, and no touching of dirty things (bin, floor, phone, face, raw-food waste) followed by touching food or a jar's contents.
+    good_enough: Normal handling of the tortilla and roll with clean hands, wiping fingers on a towel, and a brief touch of a clean counter are fine. Not met if a licked finger or knife goes back into food or a jar, a utensil wiped with bare fingers goes back into food, or the hand touches the bin or floor and then the food.
+    not_met_examples:
+      - Person licks nut butter off the knife and dips it back into the jar.
+      - Hand reaches into the bin with the trimmed ends, then handles the pinwheels unwashed.
+    hard_to_see: yes, brief hand-to-mouth or hand-to-object touches are small and may be off-frame
+    why_essential: The food must be safe to eat; hands and mouths are the main route of contamination.
+
+  - id: sg_food_kept_off_dirty_surfaces
+    wording: Food, and the utensils that touch it, stay off dirty surfaces, and anything dropped is not served.
+    kind: implicit
+    step: "end_of_video (judged over all steps)"
+    met_when: No food or food utensil touches the floor, the bin or a dirty spot, or anything that does is cleaned or discarded before use.
+    good_enough: Setting a knife down on the board, a clean counter or a paper towel is fine; crumbs of filling on the board are fine. Not met if a dropped pinwheel, tortilla or knife is used or served without being cleaned or replaced.
+    not_met_examples:
+      - A pinwheel falls on the floor and is put back on the plate.
+      - The knife drops on the floor and is used again unwashed.
+    hard_to_see: yes, the floor and edge of the counter are often out of frame
+    why_essential: The food must be safe to eat; dropped or dirtied food is not.
+
+steps_without_subgoal:
+  - step: 113
+    name: Use a butter knife to scoop nut butter from the jar.
+    reason: Only a means to the nut-butter layer (sg_nut_butter_layer); jar hygiene is checked by sg_hands_and_mouth_hygiene.
+  - step: 111
+    name: Use the knife to scoop jelly from the jar.
+    reason: Only a means to the jelly layer (sg_jelly_layer); a clean utensil in the jar is checked by sg_jelly_jar_kept_clean.
+  - step: 104
+    name: Clean the knife again by wiping it with a paper towel (second cleaning, after the jelly).
+    reason: The knife then only trims the same filled roll, so jelly left on it harms neither the dish nor any shared jar.
+  - step: 103
+    name: Discard the ends of the tortilla.
+    reason: Its function (ends not served) is checked at the plate by sg_pinwheels_on_plate; where the ends go otherwise does not matter.
+  - step: 106
+    name: Slide floss under the tortilla roll.
+    reason: One sub-action of the floss method; its result is checked by sg_clean_slices.
+  - step: 117
+    name: Place the floss between toothpicks.
+    reason: Positioning the cut between fasteners is part of sg_clean_slices.
+  - step: 105
+    name: Cross the floss's two ends over the top of the roll.
+    reason: One sub-action of the floss method; its result is checked by sg_clean_slices.
