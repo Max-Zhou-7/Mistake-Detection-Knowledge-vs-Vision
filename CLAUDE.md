@@ -121,11 +121,15 @@ Four more columns, filled for the clip's labeled (more visible) error; the other
 
 Severity (separate from the mistake label; filled for the labeled error, the other error's values go in `note`).
 Three evidence columns, each `yes` / `no` / `cant_tell`, judged from the clip plus the rest of the recording
-(the review sheets show frames from the clip's end to the finished dish, and a reference frame of the finished
-dish from a normal recording). Principle: judge what is observed in the recording, not what might happen.
-- `result_affected`: only the task's end product (the finished dish), compared with the reference frame. Side
-  effects on other objects (mess, dirty tools, waste) don't count. `yes` only if the finished dish visibly
-  differs; `cant_tell` if it's not visible enough to judge.
+(the review sheets show frames from the clip's end to the finished dish, and the finished dish of each normal
+recording: 10_6 is the reference, 10_16 / 10_18 / 10_24 show normal variation).
+Principle: judge what is observed in the recording, not what might happen.
+- `result_affected`: only the task's end product (the finished dish). Side effects on other objects (mess, dirty
+  tools, waste) don't count. `yes` only if all four hold: (1) the finished dish visibly differs from the reference
+  frame; (2) the difference is in the part this mistake touched; (3) no other mistake in the recording could
+  explain it; (4) the same difference doesn't appear in the normal recordings' finished dishes. If the dish
+  differs but any of (2)-(4) fails: `cant_tell`. If it looks like the reference: `no`. Also `cant_tell` if the
+  dish is not visible enough to judge. Name the difference and the failed check in `note`.
 - `later_trouble`: `yes` only if the recording shows (1) a redo of a later step, (2) an extra action not in the
   recipe to deal with the mistake, or (3) a later step visibly failing. The event must be in a step downstream
   of the mistake in the task graph and involve the same object. Fixing the mistake itself doesn't count (that's
@@ -133,7 +137,6 @@ dish from a normal recording). Principle: judge what is observed in the recordin
   Step duration is not a criterion: a slow step can't be attributed to one mistake, and 4 normal recordings
   aren't a fair baseline. The review sheets still print each downstream step's duration / normal median
   (LATER STEPS line, from `scripts/later_step_durations.py`) as evidence of where to look, only.
-- `result_affected` stays `cant_tell` when several mistakes in the recording could explain the outcome.
 - `safety_issue`: `yes` if the action itself is visibly risky (injury or contamination), even if nothing bad
   follows.
 `severity` is derived from them by `scripts/derive_severity.py`, never typed by hand:

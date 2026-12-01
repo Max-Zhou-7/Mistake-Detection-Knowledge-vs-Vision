@@ -4,8 +4,8 @@ Below the clip frames is an after-clip strip (for the severity labels): 8 frames
 evenly from the clip's end to the end of the final step (--final-step, "Place the pinwheels on a plate"), the last
 one being that step's end frame: the finished dish. If the clip ends at or after that point (or the recording has
 no final step), the strip ends at the end of the recording's last annotated step instead. Each frame is printed
-with its time in the recording. Last comes one reference frame of the finished dish from a normal recording
-(--reference, at the end of its final step). Needs the full recordings in --recording-dir.
+with its time in the recording. Last comes the finished dish of each normal recording (--reference, at the end of
+its final step): the first is the reference, the others show normal variation (check (4) of result_affected). Needs the full recordings in --recording-dir.
 
 Sheets are named after the row number in labels/mistake_tags.csv (row01.jpg = first data row). Every column of
 mistake_tags.csv is printed (so new columns show up without code changes), plus the clip's perception question
@@ -46,7 +46,8 @@ def main():
     ap.add_argument("--after-frames", type=int, default=8)
     ap.add_argument("--frame-width", type=int, default=480)
     ap.add_argument("--final-step", default="109", help="step_id of the last step (Pinwheels: place on a plate)")
-    ap.add_argument("--reference", default="10_6", help="normal recording that shows the finished dish")
+    ap.add_argument("--reference", nargs="+", default=["10_6", "10_16", "10_18", "10_24"],
+                    help="normal recordings whose finished dish is shown; the first is the reference")
     args = ap.parse_args()
 
     from decord import VideoReader, cpu
@@ -77,11 +78,15 @@ def main():
     fw, cols = args.frame_width, 4
     fh = fw * 9 // 16
     f_title, f_text, f_small = font(26), font(19), font(15)
-    ref = VideoReader(str(Path(args.recording_dir) / f"{args.reference}.mp4"), ctx=cpu(0))
-    ref_k = min(len(ref) - 1, int(round(final_end[args.reference] * ref.get_avg_fps())))
-    ref_img = Image.fromarray(ref[ref_k].asnumpy()).resize((fw, fh))
-    ref_label = f"REFERENCE: finished dish in normal recording {args.reference}, t = {ref_k / ref.get_avg_fps():.1f} s"
-    del ref
+    ref_imgs, ref_labs = [], []
+    for i, rr in enumerate(args.reference):
+        ref = VideoReader(str(Path(args.recording_dir) / f"{rr}.mp4"), ctx=cpu(0))
+        ref_k = min(len(ref) - 1, int(round(final_end[rr] * ref.get_avg_fps())))
+        ref_imgs.append(Image.fromarray(ref[ref_k].asnumpy()).resize((fw, fh)))
+        ref_labs.append(f"{rr}{' (reference)' if i == 0 else ''}, t = {ref_k / ref.get_avg_fps():.1f} s")
+        del ref
+    ref_label = "NORMAL RECORDINGS: finished dish at the end of the final step (first = reference)"
+    refrows_n = (len(ref_imgs) + cols - 1) // cols
     for n, t in enumerate(rows, 1):
         m = man[t["clip"]]
         vr = VideoReader(str(Path(args.clip_dir) / t["clip"]), ctx=cpu(0))
@@ -131,7 +136,7 @@ def main():
         bar = 34  # heading above the after-clip strip
         clip_h = rows_n * (fh + 22)
         after_h = arows_n * (fh + 22)
-        sheet = Image.new("RGB", (fw * cols, head + clip_h + bar + after_h + bar + fh + 22), "white")
+        sheet = Image.new("RGB", (fw * cols, head + clip_h + bar + after_h + bar + refrows_n * (fh + 22)), "white")
         d = ImageDraw.Draw(sheet)
         y = 8
         for fnt, s in wrapped:
@@ -144,7 +149,7 @@ def main():
         d.rectangle([0, ref_top, fw * cols, ref_top + bar - 4], fill="#e8e8e8")
         d.text((10, ref_top + 6), ref_label, fill="black", font=f_text)
         for top, ims, labs in ((head, frames, clip_labels), (head + clip_h + bar, after, after_labels),
-                               (ref_top + bar, [ref_img], [""])):
+                               (ref_top + bar, ref_imgs, ref_labs)):
             for i, (im, lab) in enumerate(zip(ims, labs)):
                 x, yy = (i % cols) * fw, top + (i // cols) * (fh + 22)
                 sheet.paste(im, (x, yy))
