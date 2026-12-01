@@ -1,0 +1,20 @@
+Perception accuracy (share of items answered right; chance is 1/number of options)
+  text_only correct                      n=224  acc 0.60 [0.55,0.64]  chance 0.39
+  text_only mistaken                     n= 67  acc 0.39 [0.27,0.51]  chance 0.36
+  text_only mistaken:seen                n= 64  acc 0.39 [0.25,0.52]  chance 0.35
+  text_only mistaken:seen_with_context   n=  3  acc 0.33 [0.00,1.00]  chance 0.44
+  video     correct                      n=224  acc 0.68 [0.61,0.74]  chance 0.39
+  video     mistaken                     n= 67  acc 0.72 [0.59,0.85]  chance 0.36
+  video     mistaken:seen                n= 64  acc 0.72 [0.59,0.85]  chance 0.35
+  video     mistaken:seen_with_context   n=  3  acc 0.67 [0.50,1.00]  chance 0.44
+
+2x2 on mistaken clips (right reason = MATCH); cells are shares of all mistaken clips
+  step        L  n         perc R & RR    perc R & no RR       perc W & RR    perc W & no RR        P(RR|perc R)      P(RR|perc W)
+  unnamed     1  67   0.00 [0.00,0.00]  0.72 [0.59,0.85]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.00 [0.00,0.00]  0.00 [0.00,0.00]
+  unnamed     2  67   0.00 [0.00,0.00]  0.72 [0.59,0.85]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.00 [0.00,0.00]  0.00 [0.00,0.00]
+  unnamed     3  67   0.03 [0.00,0.08]  0.69 [0.56,0.82]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.04 [0.00,0.11]  0.00 [0.00,0.00]
+  unnamed     4  67   0.06 [0.01,0.13]  0.66 [0.51,0.81]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.08 [0.02,0.19]  0.00 [0.00,0.00]
+  unnamed     5  67   0.06 [0.00,0.15]  0.66 [0.52,0.80]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.08 [0.00,0.22]  0.00 [0.00,0.00]
+  expectation 3  67   0.10 [0.02,0.21]  0.61 [0.50,0.74]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.15 [0.03,0.29]  0.00 [0.00,0.00]
+  expectation 4  67   0.13 [0.03,0.24]  0.58 [0.46,0.71]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.19 [0.05,0.34]  0.00 [0.00,0.00]
+  expectation 5  67   0.07 [0.01,0.17]  0.64 [0.51,0.79]  0.00 [0.00,0.00]  0.28 [0.15,0.41]    0.10 [0.02,0.23]  0.00 [0.00,0.00]

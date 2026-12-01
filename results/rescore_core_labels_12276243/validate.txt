@@ -1,0 +1,3 @@
+row 58 10_48_step106_1.mp4: required_rule not found word for word in knowledge/pinwheels.yaml: 'Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between toothpicks; its two ends are crossed over the top and pulled in opposite directions.'
+row 65 10_50_step114_1.mp4: required_rule not found word for word in knowledge/pinwheels.yaml: 'The ends of the roll are trimmed with the butter knife, leaving a margin between the last toothpick and the end of the roll, and the ends are discarded.'
+67 rows: 2 problems, 0 rule_first_level values rewritten
