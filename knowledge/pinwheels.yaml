@@ -112,3 +112,54 @@ step_names:
   108: Pull the floss ends in opposite directions to slice.
   102: Continue slicing with floss to create more pinwheels.
   109: Place the pinwheels on a plate.
+
+# Ladder version 2 (scripts/ladder_v2.py, docs/ladder_v2_design.md): the level-4 and level-5 lines that belong to
+# each step, copied word for word from level4 / level5 above (a wrapped line is one line). Level 4 follows the
+# "Sources, line by line" comments; level 5 was mapped by hand (2026-12-01) from the same step descriptions:
+#   8-inch tortilla 115; 1/2 inch edges 112; log 1.5 inches 116; 5 toothpicks 1 inch apart 110;
+#   1/2 inch margin 114; perpendicular + halfway 106, 117; 3 more slices 102.
+# Steps 113/112 share the nut-butter line, 111/107 the jelly line, 114/103 the trim line, and 106/117/105/108/102
+# the floss line. ladder_v2.py checks that every line here appears in its level.
+state_lines:
+  115:
+    4: ["The tortilla is on a cutting board."]
+    5: ["The tortilla is an 8-inch flour tortilla."]
+  113:
+    4: ["Nut butter is scooped with a butter knife and spread onto the tortilla, with the edges left uncovered."]
+  112:
+    4: ["Nut butter is scooped with a butter knife and spread onto the tortilla, with the edges left uncovered."]
+    5: ["Leave 1/2 inch uncovered at the edges when spreading the nut butter."]
+  118:
+    4: ["The knife is cleaned by wiping it with a paper towel after the nut butter, before the jelly."]
+  111:
+    4: ["Jelly is scooped with the knife and spread over the nut butter."]
+  107:
+    4: ["Jelly is scooped with the knife and spread over the nut butter."]
+  104:
+    4: ["The knife is cleaned again by wiping it with a paper towel after the jelly."]
+  116:
+    4: ["The tortilla is rolled from one end to the other into a log shape, tight enough to prevent gaps, but not so tight that the filling leaks."]
+    5: ["The log is about 1.5 inches thick."]
+  110:
+    4: ["Toothpicks are inserted into the rolled tortilla, spaced apart."]
+    5: ["Use 5 toothpicks, about 1 inch apart."]
+  114:
+    4: ["The ends of the roll are trimmed with the butter knife, leaving a margin between the last toothpick and the end of the roll, and the ends are discarded."]
+    5: ["When trimming, leave a 1/2 inch margin between the last toothpick and the end of the roll."]
+  103:
+    4: ["The ends of the roll are trimmed with the butter knife, leaving a margin between the last toothpick and the end of the roll, and the ends are discarded."]
+  106:
+    4: ["Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between toothpicks; its two ends are crossed over the top and pulled in opposite directions."]
+    5: ["The floss goes perpendicular to the length of the roll, halfway between toothpicks."]
+  117:
+    4: ["Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between toothpicks; its two ends are crossed over the top and pulled in opposite directions."]
+    5: ["The floss goes perpendicular to the length of the roll, halfway between toothpicks."]
+  105:
+    4: ["Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between toothpicks; its two ends are crossed over the top and pulled in opposite directions."]
+  108:
+    4: ["Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between toothpicks; its two ends are crossed over the top and pulled in opposite directions."]
+  102:
+    4: ["Slicing is done with floss: the floss slides under the roll, across the roll, and is placed between toothpicks; its two ends are crossed over the top and pulled in opposite directions."]
+    5: ["After the first floss cut, continue slicing with floss 3 more times, one pinwheel each time."]
+  109:
+    4: ["The pinwheels are placed on a plate."]

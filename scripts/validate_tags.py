@@ -51,7 +51,7 @@ def level_lines(text):
         if ITEM.match(raw):
             cur = [ITEM.sub("", raw)]
             out.append(cur)
-        elif cur is not None and raw.startswith("    "):  # continuation of a wrapped list item
+        elif cur is not None and raw[:1].isspace():  # continuation of a wrapped list item (indented under it)
             cur.append(raw)
         else:
             cur = [raw]
