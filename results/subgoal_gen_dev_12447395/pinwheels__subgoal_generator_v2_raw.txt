@@ -1,0 +1,101 @@
+step_notes:
+  - step: 16
+    note: Provides the base for the pinwheel; needed
+  - step: 13
+    note: Obtains the nut butter for spreading; needed
+  - step: 12
+    note: Applies nut butter to the tortilla; needed
+  - step: 19
+    note: Cleans the knife after spreading nut butter; needed
+  - step: 11
+    note: Obtains the jelly for spreading; needed
+  - step: 7
+    note: Applies jelly over the nut butter; needed
+  - step: 4
+    note: Cleans the knife after spreading jelly; needed
+  - step: 17
+    note: Rolls the tortilla into a log; needed
+  - step: 10
+    note: Secures the roll with toothpicks; needed
+  - step: 15
+    note: Trims the ends of the roll; needed
+  - step: 2
+    note: Removes inedible ends; needed
+  - step: 6
+    note: Prepares the floss for cutting; needed
+  - step: 18
+    note: Positions the floss for cutting; needed
+  - step: 5
+    note: Positions the floss for cutting; needed
+  - step: 8
+    note: Cuts the roll into pinwheels; needed
+  - step: 14
+    note: Creates additional pinwheels; needed
+  - step: 1
+    note: Creates additional pinwheels; needed
+  - step: 3
+    note: Creates additional pinwheels; needed
+  - step: 9
+    note: Places the pinwheels on a plate; needed
+
+conditions:
+  - id: nut_butter_applied
+    condition: The nut butter is spread evenly on the tortilla, leaving a margin.
+    when: 12
+    good_enough: The nut butter is spread in a usable amount and does not leak out when rolled.
+  - id: jelly_applied
+    condition: The jelly is spread over the nut butter.
+    when: 7
+    good_enough: The jelly is spread in a usable amount and does not mix with the nut butter in an unsafe way.
+  - id: knife_clean_after_nut_butter
+    condition: The knife is clean after spreading the nut butter.
+    when: 19
+    good_enough: The knife is wiped with a paper towel and free of nut butter residue.
+  - id: knife_clean_after_jelly
+    condition: The knife is clean after spreading the jelly.
+    when: 4
+    good_enough: The knife is wiped with a paper towel and free of jelly residue.
+  - id: tortilla_rolled_tightly
+    condition: The tortilla is rolled tightly enough to prevent gaps but not so tight that the filling leaks.
+    when: 17
+    good_enough: The roll holds its shape and the filling is contained.
+  - id: roll_secured_with_toothpicks
+    condition: The rolled tortilla is secured with toothpicks.
+    when: 10
+    good_enough: The toothpicks are inserted and hold the roll in place.
+  - id: ends_trimmed
+    condition: The ends of the tortilla roll are trimmed to leave a margin.
+    when: 15
+    good_enough: The ends are trimmed and the margin is visible.
+  - id: inedible_ends_discarded
+    condition: The trimmed ends of the tortilla are discarded.
+    when: 2
+    good_enough: The ends are removed and not left in the dish.
+  - id: floss_prepared_for_cutting
+    condition: The floss is positioned under the tortilla roll for cutting.
+    when: 6
+    good_enough: The floss is placed correctly and ready to cut.
+  - id: floss_positioned_for_cutting
+    condition: The floss is placed halfway between toothpicks.
+    when: 18
+    good_enough: The floss is positioned correctly for cutting.
+  - id: floss_used_to_cut
+    condition: The floss is used to cut the roll into pinwheels.
+    when: 8
+    good_enough: The floss cleanly slices the roll without tearing.
+  - id: pinwheels_created
+    condition: The tortilla roll is cut into multiple pinwheels.
+    when: 14
+    good_enough: At least two pinwheels are created from the roll.
+  - id: pinwheels_placed_on_plate
+    condition: The pinwheels are placed on a plate.
+    when: 9
+    good_enough: The pinwheels are placed on a clean plate and ready to serve.
+  - id: no_cross_contamination
+    condition: No cross-contamination occurs between ingredients or utensils.
+    when: end
+    good_enough: Utensils are cleaned between uses, and ingredients are not mixed in unsafe ways.
+  - id: no_unsafe_hygiene
+    condition: Hands and utensils do not touch the food after being contaminated.
+    when: end
+    good_enough: Hands and utensils are clean throughout the process and do not touch the food after being used for non-food purposes.
