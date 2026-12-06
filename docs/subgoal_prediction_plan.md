@@ -177,3 +177,25 @@ read the Pinwheels errors.
    VLM with NEON's rank-against-normals as a second, automatic judge?
 4. Goal line template: is "Make <recipe name> and serve it, safe to eat." the goal you want given, or should the
    goal come from the last step's text?
+
+## Dev log (Pinwheels, 2026-12-06)
+
+Three prompt versions, the most the plan allows; each run is committed under `results/subgoal_gen_dev_<jobid>/`.
+All Qwen3-14B @ 40c06982, greedy, thinking off, on an A100-SXM4-80GB.
+
+| Run | Prompt | Conditions | Rule problems | Seen by eye |
+|---|---|---|---|---|
+| 12443351 | v1 | 8 | 0 | Misses both filling layers, the fastening and slicing the whole roll; names tools (floss, paper towel); calls toothpicks left in the dish a failure although the recipe leaves them in; fails any reuse of an unwashed utensil. |
+| 12447395 | v2 (step notes, components, essential test, hands/mouth) | 15 | 1 ("two") | Covers the components, but one condition per step; every step noted "needed"; names floss, toothpicks, paper towel. |
+| 12448404 | v3 (function first: draft, checks, final) | 8 | 0 | Short and mostly functional; drops floss as a method. Still: one condition bundles assembly, rolling and cutting; no fastening condition; "clean the knife" names a tool; "no shared utensils" is too strict; "without overlapping" contradicts jelly over nut butter; drops the injury condition from its draft. |
+
+**Frozen: prompt v3 with Qwen3-14B** (tag `subgoal-gen-frozen`). Reason: the plan's limit of three versions is
+reached and the rule checks pass, so Qwen3-32B is not used. The remaining faults are kept as a finding about the
+generator rather than tuned away on the dev recipe. The comparison with `knowledge/pinwheels_subgoals_v2.yaml` is
+by eye only (scoring (c) is postponed).
+
+Model loading from /projects took 53 min in the first two jobs and 3 min in the third (file-system cache);
+the script now loads the model once per job.
+
+Determinism check: the test job also reruns Pinwheels with prompt v3; its `raw_sha256` must equal run 12448404's
+(`5ebe3adb7bf51fadbd9ca82ae02dbacec7f66ecb7d440bef70d20901b1dee9d7`).

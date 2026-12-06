@@ -1,0 +1,87 @@
+draft:
+  - The pinwheels are fully assembled with nut butter and jelly layers, rolled tightly, and cut into individual pinwheels.
+  - The pinwheels are placed on a plate and ready to serve.
+  - The nut butter and jelly are spread evenly on the tortilla without overlapping or gaps.
+  - The tortilla is rolled tightly enough to prevent filling from leaking.
+  - The ends of the tortilla roll are trimmed and discarded.
+  - The floss is used to slice the roll into individual pinwheels.
+  - The knife is cleaned after spreading each filling.
+  - The person does not touch the food with dirty hands or utensils.
+  - The pinwheels are not contaminated by cross-contamination from other foods or surfaces.
+  - The person does not risk injury from improper use of tools.
+
+checks:
+  - draft: The pinwheels are fully assembled with nut butter and jelly layers, rolled tightly, and cut into individual pinwheels.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the dish must be complete and correctly formed
+  - draft: The pinwheels are placed on a plate and ready to serve.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the dish must be served in the correct manner
+  - draft: The nut butter and jelly are spread evenly on the tortilla without overlapping or gaps.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the filling must be properly distributed
+  - draft: The tortilla is rolled tightly enough to prevent filling from leaking.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the roll must be secure to avoid leakage
+  - draft: The ends of the tortilla roll are trimmed and discarded.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the ends must be removed for presentation
+  - draft: The floss is used to slice the roll into individual pinwheels.
+    tool_or_technique: yes (floss)
+    measurement: no
+    essential: no, because the method of slicing is not essential to the final dish
+  - draft: The knife is cleaned after spreading each filling.
+    tool_or_technique: yes (knife)
+    measurement: no
+    essential: yes, because cleanliness is essential for safety
+  - draft: The person does not touch the food with dirty hands or utensils.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because this is essential for safety
+  - draft: The pinwheels are not contaminated by cross-contamination from other foods or surfaces.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because this is essential for safety
+  - draft: The person does not risk injury from improper use of tools.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because this is essential for safety
+
+conditions:
+  - id: assembled_pinwheels
+    condition: The pinwheels are fully assembled with nut butter and jelly layers, rolled tightly, and cut into individual pinwheels.
+    when: end
+    good_enough: The pinwheels are complete and correctly formed, even if slightly uneven.
+  - id: served_on_plate
+    condition: The pinwheels are placed on a plate and ready to serve.
+    when: 9
+    good_enough: The pinwheels are on a plate, even if not perfectly arranged.
+  - id: even_filling
+    condition: The nut butter and jelly are spread evenly on the tortilla without overlapping or gaps.
+    when: 7
+    good_enough: The filling is mostly even, with minor imperfections acceptable.
+  - id: secure_roll
+    condition: The tortilla is rolled tightly enough to prevent filling from leaking.
+    when: 17
+    good_enough: The roll is tight enough to avoid significant leakage.
+  - id: trimmed_ends
+    condition: The ends of the tortilla roll are trimmed and discarded.
+    when: 15
+    good_enough: The ends are trimmed and discarded, even if slightly uneven.
+  - id: clean_knife
+    condition: The knife is cleaned after spreading each filling.
+    when: 4
+    good_enough: The knife is wiped clean after each use, even if not perfectly spotless.
+  - id: no_contamination
+    condition: The pinwheels are not contaminated by cross-contamination from other foods or surfaces.
+    when: end
+    good_enough: The pinwheels are not visibly contaminated, and no shared utensils were used.
+  - id: safe_handling
+    condition: The person does not touch the food with dirty hands or utensils.
+    when: end
+    good_enough: The person avoids touching the food with unwashed hands or utensils, even if minor contact occurs.
