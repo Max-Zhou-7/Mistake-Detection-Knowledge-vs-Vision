@@ -212,6 +212,14 @@ error file of activities 1 or 20 was opened. Tag `subgoal-test-lists`.
   list in its first condition), so `yaml.safe_load` rejects it. The raw text is complete (12 conditions) and kept in
   `results/subgoal_gen_test_12448561/sautedmushrooms__subgoal_generator_v3_raw.txt`. Per the protocol it is reported as a failure; no list file
   exists. Whether a parse-only fix may be applied is Zilu's decision.
+  - **Format failure recovered by quoting (approved by Zilu, 2026-12-06).** `scripts/quote_yaml_values.py` wraps in
+    double quotes every value that contains ": " and is not already quoted, and checks that removing the quotes
+    gives back the raw lines. It changed 3 lines (the ingredient-list sentence, once each in draft, checks and
+    conditions) and no words. The raw output is untouched (SHA-256 unchanged, ca712fd4…); the quoted text is
+    `sautedmushrooms__subgoal_generator_v3_raw_quoted.txt`, the parsed list (12 conditions, rule problems 0)
+    `sautedmushrooms__subgoal_generator_v3_conditions.yaml`, marked `status: generated_recovered_by_quoting`, with a
+    byte copy at `knowledge/sautedmushrooms_conditions.yaml`. The generator itself is unchanged: this counts as one
+    format failure out of three test-job outputs, and it is reported as such.
 
 SHA-256 of the committed files:
 ```
@@ -221,3 +229,17 @@ ca712fd4dd3448d5f3827cd348067f7dff8b17fc25c0614605ddf9917578c13a  sautedmushroom
 eef6be9faa728d2772bab0d45043f7819e6c62a9c3be861617c4c91cdac39db8  microwaveeggsandwich__subgoal_generator_v3_conditions.yaml
 7ccc12e244a6612f6dbef036cc45ddea9b18db01451cc61c45e0e66034daffed  pinwheels__subgoal_generator_v3_conditions.yaml
 ```
+Added after the quoting recovery:
+```
+dd6abdd2a4d2036058b27b7782d84788f6ad9093a77f0e12aaa291dabbc597a3  sautedmushrooms__subgoal_generator_v3_raw_quoted.txt
+d55d93823e1ab4f8e7ca5558691059f08f7a5b3c618af97ecaa5363a17509311  sautedmushrooms__subgoal_generator_v3_conditions.yaml
+```
+
+## Review of the test lists (Zilu)
+
+`labels/subgoal_review_microwaveeggsandwich.csv` and `labels/subgoal_review_sautedmushrooms.csv`, made by
+`scripts/make_subgoal_review.py` from the generated lists. One row per condition (`row_type=condition`, its text
+copied for reading) with `verdict` = keep / not_essential / reword / wrong_when and a free `note` (for reword, the
+suggested wording; for wrong_when, the right step or end). Below them, empty `row_type=missing` rows for conditions
+the list lacks: fill `condition`, `when`, `good_enough` and `note`, leave `verdict` empty. The generated files are
+never edited; the review lives only in these CSVs.

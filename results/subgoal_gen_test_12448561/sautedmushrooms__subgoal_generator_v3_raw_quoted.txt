@@ -1,0 +1,113 @@
+draft:
+  - "The dish contains all the required ingredients: mushrooms, shallot, garlic, olive oil, balsamic vinegar, salt, and pepper."
+  - The mushrooms are fully cooked and safe to eat.
+  - The dish is served in a clean serving dish.
+  - The mushrooms are not contaminated by unclean hands, mouths, or surfaces.
+  - The person does not touch their mouth or lick utensils after handling unclean items.
+  - The mushrooms are sliced and prepared correctly.
+  - The shallot and garlic are properly chopped and minced.
+  - The olive oil is heated before adding the mushrooms.
+  - The balsamic vinegar is added after the mushrooms and shallot are cooked.
+  - The garlic is added after the shallot and before the final seasoning.
+  - The dish is seasoned with salt and pepper.
+  - The dish is transferred to a serving dish at the end of cooking.
+
+checks:
+  - draft: "The dish contains all the required ingredients: mushrooms, shallot, garlic, olive oil, balsamic vinegar, salt, and pepper."
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because missing any ingredient would make the dish incomplete.
+  - draft: The mushrooms are fully cooked and safe to eat.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because undercooked mushrooms can be unsafe.
+  - draft: The dish is served in a clean serving dish.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because a dirty dish could contaminate the food.
+  - draft: The mushrooms are not contaminated by unclean hands, mouths, or surfaces.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because contamination could make the dish unsafe.
+  - draft: The person does not touch their mouth or lick utensils after handling unclean items.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because this prevents cross-contamination.
+  - draft: The mushrooms are sliced and prepared correctly.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because improper slicing could affect cooking and safety.
+  - draft: The shallot and garlic are properly chopped and minced.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because improper preparation could affect flavor and texture.
+  - draft: The olive oil is heated before adding the mushrooms.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because heating oil is necessary for proper cooking.
+  - draft: The balsamic vinegar is added after the mushrooms and shallot are cooked.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because timing affects flavor and safety.
+  - draft: The garlic is added after the shallot and before the final seasoning.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because timing affects flavor and safety.
+  - draft: The dish is seasoned with salt and pepper.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because seasoning is essential for flavor.
+  - draft: The dish is transferred to a serving dish at the end of cooking.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because serving is the final step.
+
+conditions:
+  - id: all_ingredients_present
+    condition: "The dish contains all the required ingredients: mushrooms, shallot, garlic, olive oil, balsamic vinegar, salt, and pepper."
+    when: end
+    good_enough: All ingredients are present in the dish, even if in slightly different proportions, as long as the dish is recognizable.
+  - id: mushrooms_cooked_safe
+    condition: The mushrooms are fully cooked and safe to eat.
+    when: end
+    good_enough: Mushrooms are soft and browned, indicating they are cooked through and safe.
+  - id: clean_serving_dish
+    condition: The dish is served in a clean serving dish.
+    when: end
+    good_enough: The dish is placed on a clean surface or in a clean container, even if it is not visibly spotless.
+  - id: no_contamination
+    condition: The mushrooms are not contaminated by unclean hands, mouths, or surfaces.
+    when: end
+    good_enough: Hands and utensils are washed before handling food, and no visible dirt or residue is on the mushrooms.
+  - id: no_licking_or_mouth_contact
+    condition: The person does not touch their mouth or lick utensils after handling unclean items.
+    when: end
+    good_enough: The person avoids touching their mouth or licking utensils after handling raw ingredients or unclean surfaces.
+  - id: mushrooms_prepared_correctly
+    condition: The mushrooms are sliced and prepared correctly.
+    when: 6
+    good_enough: Mushrooms are cut into uniform pieces, even if not perfectly even.
+  - id: shallot_and_garlic_prepared
+    condition: The shallot and garlic are properly chopped and minced.
+    when: 8
+    good_enough: Shallot and garlic are cut into small, usable pieces, even if not perfectly uniform.
+  - id: oil_heated
+    condition: The olive oil is heated before adding the mushrooms.
+    when: 11
+    good_enough: The oil is hot enough to sizzle when the mushrooms are added.
+  - id: vinegar_added_after_cooking
+    condition: The balsamic vinegar is added after the mushrooms and shallot are cooked.
+    when: 15
+    good_enough: The vinegar is added after the mushrooms and shallot are cooked, even if slightly before or after.
+  - id: garlic_added_before_seasoning
+    condition: The garlic is added after the shallot and before the final seasoning.
+    when: 16
+    good_enough: Garlic is added after the shallot and before salt and pepper, even if slightly off timing.
+  - id: dish_seasoned
+    condition: The dish is seasoned with salt and pepper.
+    when: end
+    good_enough: Salt and pepper are added to the dish, even if in small amounts.
+  - id: dish_transferred
+    condition: The dish is transferred to a serving dish at the end of cooking.
+    when: 12
+    good_enough: The contents of the pan are moved to a serving dish, even if slightly before or after.

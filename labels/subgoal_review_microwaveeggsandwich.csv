@@ -1,0 +1,12 @@
+row_type,id,condition,when,good_enough,verdict,note
+condition,egg_cooked,The egg is fully cooked and safe to eat.,end,"The egg is mostly set and not runny; if it is slightly undercooked, it is still acceptable if the person is not at risk of foodborne illness.",,
+condition,cheese_melted,The cheese is melted over the egg.,end,The cheese is mostly melted; a small amount of unmelted cheese is acceptable.,,
+condition,salsa_present,The salsa is on top of the egg.,end,The salsa is visible and spread over the egg; a small amount missing is acceptable.,,
+condition,egg_over_lettuce,The egg is placed over lettuce on the bottom of the English muffin.,end,The egg is mostly over the lettuce; a small portion of the egg slightly off-center is acceptable.,,
+condition,muffin_assembled,The English muffin is assembled with the top piece placed back on.,end,The muffin is mostly closed; a small gap is acceptable.,,
+condition,no_contamination,The hands and mouth are not contaminated with anything that could make the dish unsafe.,end,"The person did not touch the dish with unwashed hands or their mouth; if they did, it is not acceptable.",,
+missing,missing_1,,,,,
+missing,missing_2,,,,,
+missing,missing_3,,,,,
+missing,missing_4,,,,,
+missing,missing_5,,,,,
