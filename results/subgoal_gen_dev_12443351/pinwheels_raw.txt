@@ -1,0 +1,33 @@
+conditions:
+  - id: safe_hygiene_during_preparation
+    condition: All utensils and surfaces that come into contact with the food are clean and free from contaminants.
+    when: end
+    good_enough: Utensils are wiped with a paper towel after use, and no visible dirt or residue is present. If a utensil is reused without cleaning, it fails.
+  - id: no_cross_contamination
+    condition: The nut butter and jelly are not contaminated by other foods or surfaces during preparation.
+    when: end
+    good_enough: The knife is cleaned between spreading nut butter and jelly, and no other foods are handled on the same surface. If the same knife is used without cleaning, it fails.
+  - id: pinwheel_rolled_tightly
+    condition: The tortilla is rolled tightly enough to prevent filling from leaking out.
+    when: 17
+    good_enough: The roll is firm and no gaps are visible. If the roll is too loose and filling leaks, it fails.
+  - id: pinwheel_ends_trimmed
+    condition: The ends of the rolled tortilla are trimmed to leave a margin between the last toothpick and the end.
+    when: 15
+    good_enough: The ends are cut to leave a small margin, ensuring the pinwheels are even and safe to eat. If the ends are not trimmed or cut too close, it fails.
+  - id: pinwheels_cut_cleanly
+    condition: The pinwheels are cut cleanly with the floss without tearing or damaging the filling.
+    when: 8
+    good_enough: The floss slices through the roll cleanly, and the pinwheels are intact. If the floss tears the roll or causes the filling to spill, it fails.
+  - id: pinwheels_placed_on_plate
+    condition: The pinwheels are placed on a plate for serving.
+    when: 9
+    good_enough: The pinwheels are on a clean plate ready to be served. If they are left on a dirty surface or not placed on a plate, it fails.
+  - id: no_inedible_materials
+    condition: No inedible materials are left in the pinwheels.
+    when: end
+    good_enough: The pinwheels contain only edible ingredients. If toothpicks or floss remain in the pinwheels, it fails.
+  - id: safe_handling_of_tools
+    condition: Tools are used in a way that minimizes risk of cuts or burns.
+    when: end
+    good_enough: The knife is used carefully, and the floss is handled without risk of cutting fingers. If the person cuts themselves or burns themselves, it fails.

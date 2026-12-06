@@ -1,0 +1,66 @@
+TASK GOAL: Make Pinwheels that is safe to eat.
+
+RECIPE STEPS (number: text), listed in an order the recipe allows:
+16: Place 8-inch flour tortilla on cutting board
+13: Use a butter knife to scoop nut butter from the jar
+12: Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges
+19: Clean the knife by wiping it with a paper towel
+11: Use the knife to scoop jelly from the jar
+7: Spread jelly over the nut butter
+4: Clean the knife by wiping with a paper towel
+17: Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks
+10: Secure the rolled tortilla by inserting 5 toothpicks about 1 inch apart
+15: Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin between the last toothpick and the end of the roll
+2: Discard ends of the tortilla
+6: Slide floss under the tortilla, perpendicular to the length of the roll
+18: Place the floss halfway between toothpicks
+5: Cross the floss's two ends over the tortilla roll's top
+8: pull the floss ends in opposite directions to slice
+14: Continue slicing with floss to create 1 more pinwheel
+1: Continue slicing with floss to create 1 more pinwheel
+3: Continue slicing with floss to create 1 more pinwheel
+9: Place the pinwheels on a plate
+
+ORDER CONSTRAINTS (a -> b means step a must be done before step b):
+1 -> 3
+3 -> 9
+4 -> 17
+5 -> 8
+6 -> 18
+7 -> 4
+8 -> 14
+10 -> 15
+11 -> 7
+12 -> 19
+13 -> 12
+14 -> 1
+15 -> 2
+15 -> 6
+16 -> 13
+17 -> 10
+18 -> 5
+19 -> 11
+
+Write the ESSENTIAL CONDITIONS of this task.
+
+An essential condition is something that must be true in EVERY successful execution of the task. The goal has two parts:
+- the explicit part: the dish the goal names, finished and served;
+- the implicit part: the dish is safe to eat (cooked enough to be safe where that matters, not contaminated by dirty hands, mouths, surfaces or utensils, no cross-contamination between foods or into shared containers, nothing inedible left in it), and the person is not put at risk (burns, cuts, fire).
+
+Rules:
+1. Word each condition by what it achieves, not by how it is done or how it looks. Write "the water is boiling", not "heat the water for 3 minutes on high".
+2. No measurements: no numbers, times, temperatures, amounts, sizes or counts. A number in the recipe matters only through what it achieves.
+3. Do not name a tool, appliance setting or method unless only that one can meet the condition. Another tool, another order of sub-actions or another amount that still meets every condition is a valid variation, not a mistake.
+4. Each condition must be clearly met or not met when watching a first-person video of the person doing the task. Partly met counts as not met.
+5. good_enough: a common-sense line for how much deviation still counts as met in normal, careful home cooking. Say what still passes and what fails.
+6. when: the number of the step at whose end the condition must first hold, or "end" if it must hold for the finished dish or over the whole task (such as hygiene).
+7. Not every step needs a condition. A step that is only one way to reach a condition checked elsewhere gets none. Do not write one condition per step by default.
+8. Include implicit conditions (hygiene, food safety, personal safety) wherever this task gives a way to fail them. Hygiene includes hands and mouths: licking fingers or utensils, or touching something dirty and then the food.
+9. Each condition is one thing. Do not combine unrelated requirements in one condition.
+
+Output only YAML in exactly this form, with nothing before or after it:
+conditions:
+  - id: short_snake_case_name
+    condition: <what must be true>
+    when: <step number or end>
+    good_enough: <what still counts as met, and what does not>

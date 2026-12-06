@@ -1,0 +1,23 @@
+{
+  "pinwheels": {
+    "recipe": "pinwheels",
+    "dish": "Pinwheels",
+    "goal": "Make Pinwheels that is safe to eat.",
+    "prompt_file": "prompts/subgoal_generator_v1.txt",
+    "prompt_template_sha256": "ba029188fbc94646351f9d81ccd9cce3db0320961ab5702735a437c2bb3b26cb",
+    "filled_prompt_sha256": "ef1b0f98eb5a0a7688081ce385349f40e03189ed3a52546557156e8d633b785f",
+    "model": "Qwen/Qwen3-14B",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "decoding": "greedy (do_sample=False), batch size 1",
+    "enable_thinking": false,
+    "max_new_tokens": 4096,
+    "new_tokens": 576,
+    "seed": 0,
+    "torch": "2.8.0+cu126",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "git_commit": "8e686c8893f990c58fb5a37f33b3758047e641e5",
+    "raw_sha256": "5a1450b7f1bf31ed7c692bdfbc15492b67c2b03b08d842a12753b6e5d1464072",
+    "made": "2026-12-06 08:04:23"
+  }
+}
