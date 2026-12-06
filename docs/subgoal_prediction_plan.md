@@ -199,3 +199,25 @@ the script now loads the model once per job.
 
 Determinism check: the test job also reruns Pinwheels with prompt v3; its `raw_sha256` must equal run 12448404's
 (`5ebe3adb7bf51fadbd9ca82ae02dbacec7f66ecb7d440bef70d20901b1dee9d7`).
+
+## Blind test lists (job 12448561, 2026-12-06)
+
+Generated with the frozen setup (tag `subgoal-gen-frozen`) from the task graphs only; committed unedited before any
+error file of activities 1 or 20 was opened. Tag `subgoal-test-lists`.
+
+- **Determinism:** the Pinwheels rerun in this job has raw_sha256 5ebe3adb…, identical to dev run 12448404.
+- **Microwave Egg Sandwich:** 6 conditions, rule problems 0. `knowledge/microwaveeggsandwich_conditions.yaml`
+  (byte copy of `results/subgoal_gen_test_12448561/microwaveeggsandwich__subgoal_generator_v3_conditions.yaml`).
+- **Sauted Mushrooms: PARSE FAILURE.** The model's YAML has unquoted values containing ": " (e.g. the ingredient
+  list in its first condition), so `yaml.safe_load` rejects it. The raw text is complete (12 conditions) and kept in
+  `results/subgoal_gen_test_12448561/sautedmushrooms__subgoal_generator_v3_raw.txt`. Per the protocol it is reported as a failure; no list file
+  exists. Whether a parse-only fix may be applied is Zilu's decision.
+
+SHA-256 of the committed files:
+```
+625d52cdc9dc8556ed7a9d0e63e7f0476b09c1735dc63673c0c3efec189f45de  microwaveeggsandwich__subgoal_generator_v3_raw.txt
+5ebe3adb7bf51fadbd9ca82ae02dbacec7f66ecb7d440bef70d20901b1dee9d7  pinwheels__subgoal_generator_v3_raw.txt
+ca712fd4dd3448d5f3827cd348067f7dff8b17fc25c0614605ddf9917578c13a  sautedmushrooms__subgoal_generator_v3_raw.txt
+eef6be9faa728d2772bab0d45043f7819e6c62a9c3be861617c4c91cdac39db8  microwaveeggsandwich__subgoal_generator_v3_conditions.yaml
+7ccc12e244a6612f6dbef036cc45ddea9b18db01451cc61c45e0e66034daffed  pinwheels__subgoal_generator_v3_conditions.yaml
+```

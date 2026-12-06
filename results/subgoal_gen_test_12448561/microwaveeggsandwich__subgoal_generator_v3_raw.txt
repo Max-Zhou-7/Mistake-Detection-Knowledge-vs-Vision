@@ -1,0 +1,64 @@
+draft:
+  - The egg is fully cooked and safe to eat.
+  - The cheese is melted over the egg.
+  - The salsa is on top of the egg.
+  - The egg is placed over lettuce on the bottom of the English muffin.
+  - The English muffin is assembled with the top piece placed back on.
+  - The hands and mouth are not contaminated with anything that could make the dish unsafe.
+  - The dish is served as a complete sandwich with all components present.
+
+checks:
+  - draft: The egg is fully cooked and safe to eat.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because undercooked egg can be unsafe
+  - draft: The cheese is melted over the egg.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because unmelted cheese would not be part of the intended dish
+  - draft: The salsa is on top of the egg.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the salsa is a required component of the dish
+  - draft: The egg is placed over lettuce on the bottom of the English muffin.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because this is the correct assembly of the sandwich
+  - draft: The English muffin is assembled with the top piece placed back on.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because the sandwich is not complete without the top piece
+  - draft: The hands and mouth are not contaminated with anything that could make the dish unsafe.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because contamination can make the dish unsafe
+  - draft: The dish is served as a complete sandwich with all components present.
+    tool_or_technique: no
+    measurement: no
+    essential: yes, because missing components would make the dish incomplete
+
+conditions:
+  - id: egg_cooked
+    condition: The egg is fully cooked and safe to eat.
+    when: end
+    good_enough: The egg is mostly set and not runny; if it is slightly undercooked, it is still acceptable if the person is not at risk of foodborne illness.
+  - id: cheese_melted
+    condition: The cheese is melted over the egg.
+    when: end
+    good_enough: The cheese is mostly melted; a small amount of unmelted cheese is acceptable.
+  - id: salsa_present
+    condition: The salsa is on top of the egg.
+    when: end
+    good_enough: The salsa is visible and spread over the egg; a small amount missing is acceptable.
+  - id: egg_over_lettuce
+    condition: The egg is placed over lettuce on the bottom of the English muffin.
+    when: end
+    good_enough: The egg is mostly over the lettuce; a small portion of the egg slightly off-center is acceptable.
+  - id: muffin_assembled
+    condition: The English muffin is assembled with the top piece placed back on.
+    when: end
+    good_enough: The muffin is mostly closed; a small gap is acceptable.
+  - id: no_contamination
+    condition: The hands and mouth are not contaminated with anything that could make the dish unsafe.
+    when: end
+    good_enough: The person did not touch the dish with unwashed hands or their mouth; if they did, it is not acceptable.

@@ -117,3 +117,12 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   3. Where: `scripts/run_perception.py`; `scripts/ladder_v3.py`.
 - **F1 is never reported alone.** Answering YES to everything still scores a high F1. Pair accuracy and the
   text-only baseline are reported next to it. Where: CLAUDE.md, "Metrics".
+- **Subgoal generator: one fixed open model, prompt chosen on one recipe.** Essential-condition lists are generated
+  by Qwen3-14B (greedy, thinking off), the same family as the WHAT judge and the VLM. Prompt v3 was chosen among
+  three versions on Pinwheels by Claude, who knows the Pinwheels errors; the prompt is task-generic but the choice
+  may still fit Pinwheels. The frozen prompt still bundles conditions, names some tools and misses some (dev log in
+  the plan). Where: `docs/subgoal_prediction_plan.md`; `prompts/subgoal_generator_v3.txt`.
+- **Subgoal test recipes were chosen from error-type counts.** Microwave Egg Sandwich and Sauted Mushrooms were
+  picked because they have many Timing / Temperature steps (aggregate counts only, no descriptions). This selects
+  for degree errors on purpose; results on them are not typical of CaptainCook4D. Where:
+  `docs/subgoal_prediction_plan.md`, section 4.

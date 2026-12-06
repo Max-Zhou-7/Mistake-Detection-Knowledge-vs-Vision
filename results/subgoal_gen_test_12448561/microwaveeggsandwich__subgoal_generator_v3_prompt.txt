@@ -1,0 +1,64 @@
+TASK GOAL: Make Microwave Egg Sandwich that is safe to eat.
+
+RECIPE STEPS (number: text), listed in an order the recipe allows:
+3: Coat a 6-oz. ramekin cup with cooking spray
+1: Pour 1 egg into the ramekin cup
+4: Microwave the ramekin cup uncovered on high for 30 seconds
+11: stir the ramekin cup
+8: Continue to Microwave for 15-30 more seconds or until the egg is almost set
+6: Top cup with 1 tablespoon of salsa
+5: sprinkle 1 tablespoon of cheese on cup
+10: Microwave just until cheese melts, about 10 seconds
+12: Cut the English muffin into two pieces with a knife
+9: Line the bottom piece of the English muffin with lettuce
+2: Place the egg from the cup over the lettuce
+7: replace the top of the English muffin
+
+ORDER CONSTRAINTS (a -> b means step a must be done before step b):
+1 -> 4
+2 -> 7
+3 -> 1
+4 -> 11
+5 -> 10
+6 -> 5
+8 -> 6
+9 -> 2
+10 -> 2
+11 -> 8
+12 -> 9
+
+Write the ESSENTIAL CONDITIONS of this task: the few things that must be true in EVERY successful execution, whatever tools or sub-actions the person chooses. They are NOT a restatement of the steps. A good list is much shorter than the step list.
+
+The goal has two parts:
+- the explicit part: the finished dish the goal names, with every component it needs, served;
+- the implicit part: the dish is safe to eat (cooked enough to be safe where that matters, not contaminated by dirty hands, mouths, surfaces or utensils, no cross-contamination between foods or into shared containers, nothing inedible in it that the recipe does not put there on purpose), and the person is not put at risk (burns, cuts, fire).
+
+Rules for each condition:
+A. FUNCTION, NOT METHOD. Say what must be true of the food (or of safety), never which tool, utensil, appliance setting or technique produced it. Test: if the person used another tool or technique and the food came out the same, would the condition still be met? It must be. Write "the screw holds the shelf firmly", not "the screw is tightened with a screwdriver". Name an object only if the dish itself contains it on purpose.
+B. NO MEASUREMENTS. No numbers, number words, times, temperatures, amounts, sizes or counts, in the condition or in good_enough.
+C. ESSENTIAL. If a careful cook fails it, the dish comes out wrong, incomplete or unsafe. If failing it would harm nothing, leave it out. A step that only prepares, positions or repeats another step gets no condition of its own.
+D. COMPLETE. Every component the finished dish needs (each ingredient, layer, filling, coating or part) is covered by some condition, and so is the dish's final form and its serving.
+E. SAFETY. Include the implicit conditions this task gives a way to fail, and always one on hands and mouths: no licking of fingers or utensils that then touch the food or a shared container, and no touching something dirty and then the food.
+F. VISIBLE. Clearly met or not met when watching a first-person video of the person. Partly met counts as not met.
+G. ONE THING per condition.
+good_enough: a common-sense line for how much deviation still counts as met in normal, careful home cooking; say what still passes and what fails. It also follows A and B.
+when: the number of the step at whose end the condition must first hold, or "end" if it must hold for the finished dish or over the whole task.
+
+Work in three parts:
+1. draft: describe the finished, safe dish as conditions, starting from the end product and working back to what must be true earlier.
+2. checks: for each draft condition answer, in a few words: does it name a tool or technique (rule A)? does it contain a measurement (rule B)? would failing it make the dish wrong or unsafe (rule C)?
+3. conditions: the final list. Drop or reword every draft condition that failed a check, merge duplicates, and add anything rule D or E still misses.
+
+Output only YAML in exactly this form, with nothing before or after it:
+draft:
+  - <condition>
+checks:
+  - draft: <condition>
+    tool_or_technique: <yes/no, which>
+    measurement: <yes/no>
+    essential: <yes/no, why>
+conditions:
+  - id: short_snake_case_name
+    condition: <what must be true>
+    when: <step number or end>
+    good_enough: <what still counts as met, and what does not>
