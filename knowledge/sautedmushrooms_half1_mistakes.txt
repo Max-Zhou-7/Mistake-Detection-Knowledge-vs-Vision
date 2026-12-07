@@ -1,4 +1,4 @@
-Cook R1. Finished dish: came out fine (browned mushroom pieces on a flowered plate).
+Cook R1. Finished dish: could not be judged (browned pieces, but browning not clear enough at 360p to place within the normal dishes).
   - step "Peel 2 garlic cloves": Technique Error: Improperly peel the garlic cloves. (done instead: Peel 2 garlic cloves improperly.)
   - step "Slice the mushrooms": Technique Error: Cut instead of slicing the mushrooms.
   - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Order Error: Step performed before preparing the ingredients

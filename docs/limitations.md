@@ -134,7 +134,8 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 - **The blind test lists were never reviewed by a person.** Zilu skipped the planned review of the A lists (the recipes are
   unfamiliar). So no human checked that their conditions are sensible before scoring, and scoring (c)
   has no reference list. Where: `docs/subgoal_prediction_plan.md` (end), `docs/small_test.md`.
-- **Small test, fold 2: half-1 judgments are not blind to the annotated errors.** Claude read the half-1 error text
-  (to build fold 1's B input) before judging half 1 against A and fold-2 B. Half-2 judgments were made before any
-  half-2 error text was read. The coverage pool is still only 5 failed dishes. Where: `docs/small_test.md`
+- **Small test: the two folds have different judges.** Half 2 (fold 1) is judged by the main session, which had
+  read the half-1 error text and the dish labels (but no half-2 error text). Half 1 (fold 2) is judged by a fresh
+  subagent that saw no error text and no dish labels. Judge differences are mixed with fold differences, and pooled
+  numbers combine both. The coverage pool is still only 5 failed dishes. Where: `docs/small_test.md`
   ("Two-fold version").

@@ -15,7 +15,7 @@ recording_id,recipe,half,normal,dish_ok,reason,evidence,status
 1_42,microwaveeggsandwich,1,no,yes,"closed sandwich, egg at the edge, on the board",end of step 7 (383.7 s),proposed
 1_43,microwaveeggsandwich,1,no,yes,"closed sandwich, egg at the edge, on the board",end of video (439.9 s),proposed
 1_49,microwaveeggsandwich,1,no,yes,"closed sandwich with a lot of lettuce sticking out, on the board",end of step 7 / video,proposed
-1_136,microwaveeggsandwich,2,no,no,"no sandwich: the egg ends spattered over the microwave floor beside an empty cup; the egg is never put on the muffin",step 8 frames 708-745 s; end of video,proposed
+1_136,microwaveeggsandwich,2,no,no,no sandwich: the egg ends spattered over the microwave floor beside an empty cup; the egg is never put on the muffin,step 8 frames 708-745 s; end of video,proposed
 1_143,microwaveeggsandwich,1,no,no,"sandwich left open: egg and lettuce on the bottom half, top never put on; egg cooked in a large bowl with salsa",step 2 frames 568-600 s; end of video,proposed
 20_9,sautedmushrooms,1,yes,yes,normal: browned mushroom pieces on a white plate,step 12 frames 1841-1855 s,proposed
 20_14,sautedmushrooms,1,yes,yes,normal: browned mushroom pieces on a white plate,end of step 12 / video,proposed
@@ -24,10 +24,10 @@ recording_id,recipe,half,normal,dish_ok,reason,evidence,status
 20_19,sautedmushrooms,2,yes,yes,normal: browned mushroom slices on a patterned plate,1320 s and end of video,proposed
 20_22,sautedmushrooms,1,yes,yes,normal: browned mushroom pieces on a plate,end of step 12 (772.3 s),proposed
 20_25,sautedmushrooms,2,no,yes,"dark browned mushroom slices on an oval plate, as in the normals",end of step 12 (1031.8 s),proposed
-20_26,sautedmushrooms,2,no,no,"pale, unbrowned mushroom pieces mixed with many green pieces; normal dishes are browned mushrooms with no green",step 12 frames 1065-1084 s,proposed
+20_26,sautedmushrooms,2,no,no,"pale, unbrowned mushroom pieces mixed with many green pieces; normal dishes are browned mushrooms with no green",step 12 frames 1065-1084 s,checked
 20_29,sautedmushrooms,2,no,yes,"browned mushroom chunks on a white plate, within the normals' range (20_9 and 20_14 are also small pieces)",1217 s (end of step 12),proposed
-20_32,sautedmushrooms,2,no,no,"pale grey-pink mushroom pieces, not browned; every normal dish is browned",end of step 12 (1181 s),proposed
-20_39,sautedmushrooms,1,no,yes,browned mushroom pieces on a flowered plate,end of step 12 (615.0 s),proposed
+20_32,sautedmushrooms,2,no,no,"pale grey-pink mushroom pieces, not browned; every normal dish is browned",end of step 12 (1181 s),checked
+20_39,sautedmushrooms,1,no,cant_tell,"browned pieces, but browning not clear enough at 360p to place within the normal dishes",end of step 12 (615.0 s); Zilu browning check 2026-12-07 changed yes to cant_tell,checked
 20_44,sautedmushrooms,1,no,yes,browned mushroom pieces with reddish pieces (shallot) on a grey plate,601 s,proposed
-20_47,sautedmushrooms,1,no,cant_tell,"pieces lighter than every normal dish, some browning; borderline at 360p",1153 s (pan tipped into a small bowl),proposed
+20_47,sautedmushrooms,1,no,cant_tell,"pieces lighter than every normal dish, some browning; borderline at 360p",1153 s (pan tipped into a small bowl),checked
 20_48,sautedmushrooms,1,no,yes,browned mushroom pieces on a white plate,737 s and end of video,proposed

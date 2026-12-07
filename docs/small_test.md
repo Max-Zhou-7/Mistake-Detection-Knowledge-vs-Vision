@@ -25,12 +25,19 @@ Half 2 has only 3 failed dishes (1_136, 20_26, 20_32), too few to compare, so th
      model. Claude does not print or read it, and does not read the fold-2 B lists, until all half-2 judgments
      (A + fold-1 B) are committed.
   2. Judge half 2 against A + fold-1 B (pooled, method hidden), and commit.
-  3. Then read the fold-2 B lists and judge half 1 against A + fold-2 B (pooled, method hidden), and commit.
-- **Known asymmetry:** Claude had already read the half-1 error text (while building fold 1's B input) before
-  judging half 1, so half-1 judgments are not blind to the annotated errors. Half-2 judgments are. Every judgment
-  names its evidence frame so Zilu can check it.
-- **Browning check:** Zilu checks the browning labels of 20_26, 20_32, 20_47 and 20_39 against two normal dishes
-  (`figs/small_test/browning_check.jpg`).
+  3. Then half 1 is judged against A + fold-2 B (pooled, method hidden) by a **fresh subagent** (Zilu, 2026-12-07),
+     because this session has read the half-1 error text. The subagent gets only: the half-1 step frame sheets
+     (`figs/small_test/steps/`), `labels/small_test_step_times.csv` (times and step texts, no error fields),
+     `labels/small_test_judgments_fold2.csv` and the judging rules. It is told not to open any error or annotation
+     file, any `*_mistakes.txt`, the B prompt, the condition key, the dish outcomes, or the rest of `docs/`/`labels/`.
+     Its judgments are committed as they come back; this session does not edit them.
+- **Judges differ by fold:** half 2 is judged by this session (blind to half-2 errors, but it has seen the half-1
+  errors and the dish labels); half 1 by the fresh subagent (blind to all error text and dish labels). Every
+  judgment names its evidence frame so Zilu can check it.
+- **Browning check (Zilu, 2026-12-07):** 20_26 `no`, 20_32 `no`, 20_47 `cant_tell` agreed; 20_39 changed from `yes`
+  to `cant_tell`. These four rows are `checked` in `labels/small_test_outcomes.csv`. This was before any B list was
+  generated, and `knowledge/sautedmushrooms_half1_mistakes.txt` was rebuilt so B's input carries the new outcome.
+  The coverage pool is unchanged (20_39 was not a failed dish); 20_39 and 20_47 are left out of coverage.
 
 ## Question
 
