@@ -6,8 +6,9 @@ annotation_json/error_annotations.json; plus the recording's finished-dish outco
 outcomes file. Recordings are renamed R1, R2, ... so no id reaches the prompt. Half-2 recordings are never read:
 the script selects half-1 ids before touching the error file and refuses to write anything for a half-2 id.
 
-Writes knowledge/<recipe>_half1_mistakes.txt (the exact text put in the prompt's {mistakes}) and refuses to
-overwrite it.
+--half 2 (two-fold version) does the same for half 2 and never reads half-1 ids. Writes
+knowledge/<recipe>_half<h>_mistakes.txt (the exact text put in the prompt's {mistakes}), prints only the count of
+recordings (never the text), and refuses to overwrite it.
 
   python scripts/half1_mistakes.py --recipe sautedmushrooms --outcomes labels/small_test_outcomes.csv
   python scripts/half1_mistakes.py --recipe pinwheels --outcomes labels/recording_outcomes.csv   # dev
@@ -31,13 +32,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recipe", required=True)
     ap.add_argument("--outcomes", required=True, help="csv with recording_id, dish_ok, reason")
+    ap.add_argument("--half", choices=["1", "2"], default="1")
     a = ap.parse_args()
-    dest = Path("knowledge") / f"{a.recipe}_half1_mistakes.txt"
+    other = {"1": "2", "2": "1"}[a.half]
+    dest = Path("knowledge") / f"{a.recipe}_half{a.half}_mistakes.txt"
     if dest.exists():
         sys.exit(f"{dest} exists; never overwritten")
     split = [r for r in csv.DictReader(open("labels/small_test_split.csv")) if r["recipe"] == a.recipe]
-    half1 = [r["recording_id"] for r in split if r["half"] == "1" and r["normal"] == "no"]
-    half2 = {r["recording_id"] for r in split if r["half"] == "2"}
+    half1 = [r["recording_id"] for r in split if r["half"] == a.half and r["normal"] == "no"]  # this half
+    half2 = {r["recording_id"] for r in split if r["half"] == other}  # the held-out half
     outcome = {r["recording_id"]: r for r in csv.DictReader(open(a.outcomes))}
     errs = {r["recording_id"]: r for r in json.load(open(ERR)) if r["recording_id"] in half1}
 
@@ -59,7 +62,7 @@ def main():
                     lines.append(line)
         blocks.append("\n".join(lines))
     dest.write_text("\n\n".join(blocks) + "\n")
-    print(f"{dest}: {len(blocks)} half-1 erroneous recordings")
+    print(f"{dest}: {len(blocks)} half-{a.half} erroneous recordings")
 
 
 if __name__ == "__main__":

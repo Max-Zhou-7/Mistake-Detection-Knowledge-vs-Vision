@@ -3,6 +3,35 @@
 Status: approved by Zilu 2026-12-07 with three changes: the A-list review is skipped (A is scored as generated), the
 halves are split by person, and the 32 videos may be downloaded after a free-space check.
 
+## Two-fold version (Zilu, 2026-12-07; replaces "Evaluation on half 2" where they differ)
+
+Half 2 has only 3 failed dishes (1_136, 20_26, 20_32), too few to compare, so the test is run in both directions:
+
+| Fold | B learns from | B list | Evaluated on |
+|---|---|---|---|
+| 1 | half 1 errors + half 1 dish outcomes | `knowledge/<recipe>_conditions_b_fromhalf1.yaml` | half 2 (14 recordings) |
+| 2 | half 2 errors + half 2 dish outcomes | `knowledge/<recipe>_conditions_b_fromhalf2.yaml` | half 1 (18 recordings) |
+
+- **A** (the blind list) is judged on all 32 recordings. **B** is scored as the pair: each recording is judged
+  against the B list that did not see it. Necessity and coverage are reported over all 32 recordings: 11 normal
+  recordings, and 5 failed dishes (1_28, 1_143, 1_136, 20_26, 20_32; 20_47 is `cant_tell` and left out).
+  Per-fold numbers are shown too. Length: A's count, and B's count per fold.
+- **Same frozen B prompt, model and decoding for both folds**, generated in one job.
+- **Dish labels stay fixed.** `labels/small_test_outcomes.csv` (all 32) was committed in 53c3c39 before any error
+  text of either test recipe was opened, so it is fixed before either fold's error text is used. It is not edited
+  after that (the browning check below may correct it only if Zilu decides so, and any change is logged).
+- **Order that keeps the half-2 judgments blind:**
+  1. Half-2 error text is extracted by script into `knowledge/<recipe>_half2_mistakes.txt` and goes only to the
+     model. Claude does not print or read it, and does not read the fold-2 B lists, until all half-2 judgments
+     (A + fold-1 B) are committed.
+  2. Judge half 2 against A + fold-1 B (pooled, method hidden), and commit.
+  3. Then read the fold-2 B lists and judge half 1 against A + fold-2 B (pooled, method hidden), and commit.
+- **Known asymmetry:** Claude had already read the half-1 error text (while building fold 1's B input) before
+  judging half 1, so half-1 judgments are not blind to the annotated errors. Half-2 judgments are. Every judgment
+  names its evidence frame so Zilu can check it.
+- **Browning check:** Zilu checks the browning labels of 20_26, 20_32, 20_47 and 20_39 against two normal dishes
+  (`figs/small_test/browning_check.jpg`).
+
 ## Question
 
 Does showing the generator real mistakes and their consequences, from some recordings of a recipe, give a

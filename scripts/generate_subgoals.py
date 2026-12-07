@@ -1,6 +1,6 @@
 """Generate a task's essential conditions (docs/subgoal_prediction_plan.md, approved scope) with a fixed open LLM.
 
-Inputs: the recipe's task graph only (for Method B prompts, plus <mistakes-dir>/<recipe>_half1_mistakes.txt; see
+Inputs: the recipe's task graph only (for Method B prompts, plus <mistakes-dir>/<recipe>_half<h>_mistakes.txt, h = 1 or --mistakes-halves; see
 docs/small_test.md) (external/captaincook4d_annotations/task_graphs/<recipe>.json: step texts and
 order edges), a dish name for the goal line "Make <dish> that is safe to eat.", and a prompt file from prompts/.
 No other annotation file is read; error and step-annotation files are refused, so test lists stay blind.
@@ -127,6 +127,9 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--mistakes-dir", help="for prompts with {mistakes}: reads <dir>/<recipe>_half1_mistakes.txt "
                     "(docs/small_test.md, Method B)")
+    ap.add_argument("--mistakes-halves", nargs="+", choices=["1", "2"],
+                    help="two-fold small test: run each {mistakes} prompt once per half, reading "
+                    "<dir>/<recipe>_half<h>_mistakes.txt, output stem suffix __fromhalf<h>. Omitted: half 1, no suffix")
     args = ap.parse_args()
 
     run = Path(args.run_dir)
@@ -141,19 +144,25 @@ def main():
             recipe, dish = pair.split(":", 1)
             dish = dish.replace("_", " ")
             steps, edges = load_graph(recipe)
-            stem = f"{recipe}__{Path(pf).stem}"
-            if (run / f"{stem}_conditions.yaml").exists():
-                sys.exit(f"{run / stem}_conditions.yaml exists; never overwritten")
-            mistakes, mpath = "", None
-            if "{mistakes}" in template:
-                if not args.mistakes_dir:
-                    sys.exit(f"{pf} needs --mistakes-dir")
-                mpath = Path(args.mistakes_dir) / f"{recipe}_half1_mistakes.txt"
-                if any(b in str(mpath) for b in BLOCKED):
-                    sys.exit(f"refusing blocked input: {mpath}")
-                mistakes = mpath.read_text()
-            jobs.append((recipe, dish, pf, template, steps, fill_prompt(template, dish, steps, edges, mistakes), stem,
-                         mpath, sha256(mistakes) if mpath else None))
+            if "{mistakes}" not in template:
+                variants = [(f"{recipe}__{Path(pf).stem}", None)]
+            elif not args.mistakes_dir:
+                sys.exit(f"{pf} needs --mistakes-dir")
+            elif args.mistakes_halves:
+                variants = [(f"{recipe}__{Path(pf).stem}__fromhalf{h}", h) for h in args.mistakes_halves]
+            else:
+                variants = [(f"{recipe}__{Path(pf).stem}", "1")]
+            for stem, h in variants:
+                if (run / f"{stem}_conditions.yaml").exists():
+                    sys.exit(f"{run / stem}_conditions.yaml exists; never overwritten")
+                mistakes, mpath = "", None
+                if h:
+                    mpath = Path(args.mistakes_dir) / f"{recipe}_half{h}_mistakes.txt"
+                    if any(b in str(mpath) for b in BLOCKED):
+                        sys.exit(f"refusing blocked input: {mpath}")
+                    mistakes = mpath.read_text()
+                jobs.append((recipe, dish, pf, template, steps, fill_prompt(template, dish, steps, edges, mistakes),
+                             stem, mpath, sha256(mistakes) if mpath else None))
 
     import torch
     import transformers

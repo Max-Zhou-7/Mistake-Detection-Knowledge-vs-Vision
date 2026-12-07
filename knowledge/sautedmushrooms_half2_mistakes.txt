@@ -1,0 +1,78 @@
+Cook R1. Finished dish: came out fine (dark browned mushroom slices on an oval plate, as in the normals).
+  - step "Rinse 3 mushrooms under cold water": Measurement Error: Took only 2 mushrooms (done instead: Rinse 2 mushrooms under cold water)
+  - step "cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown": Preparation Error: Burnt because of different type of utensils (done instead: cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown; burn)
+  - step "cook the pan, often stirring, for 1 minute": Preparation Error: Pan too hot, burnt (done instead: cook the pan, often stirring, for 1 minute; burn)
+
+Cook R2. Finished dish: came out wrong (pale, unbrowned mushroom pieces mixed with many green pieces; normal dishes are browned mushrooms with no green).
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Measurement Error: Add 2 tbsp oil instead of 1 tbsp (done instead: Heat 2 tbsp olive oil in a large skillet over low heat)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Temperature Error: heat set to low heat instead of medium-high heat (done instead: Heat 2 tbsp olive oil in a large skillet over low heat)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Order Error: Step performed before preparing the ingredients (done instead: Heat 2 tbsp olive oil in a large skillet over low heat)
+  - step "Rinse 3 mushrooms under cold water": Temperature Error: Use hot water also to rinse (done instead: Rinse 3 mushrooms under cold water followed by hot water)
+  - step "Rinse 3 mushrooms under cold water": Order Error: Step performed after heating the pan (done instead: Rinse 3 mushrooms under cold water followed by hot water)
+  - step "Peel 2 garlic cloves": Technique Error: Peel garlic cloves improperly (done instead: Peel 2 garlic cloves incompletely)
+  - step "Peel 2 garlic cloves": Order Error: Step performed after heating the pan (done instead: Peel 2 garlic cloves incompletely)
+  - step "pat rinsed mushrooms dry with a paper towel": Preparation Error: Use cloth towel to pat instead of paper towel (done instead: immediately pat rinsed mushrooms dry with a cloth towel)
+  - step "pat rinsed mushrooms dry with a paper towel": Order Error: Step performed after heating the pan (done instead: immediately pat rinsed mushrooms dry with a cloth towel)
+  - step "Pull out mushroom stems": Technique Error: Pull only half stem out for one of the mushrooms (done instead: Pull out mushroom stems incompletely)
+  - step "Pull out mushroom stems": Order Error: Step performed after heating the pan (done instead: Pull out mushroom stems incompletely)
+  - step "Chop 1 shallot": Preparation Error: Use scallion instead of shallot (done instead: Chop 1 Scallion)
+  - step "Chop 1 shallot": Order Error: Step performed after heating the pan (done instead: Chop 1 Scallion)
+  - step "Slice the mushrooms": Technique Error: chop instead of slice (done instead: chop the mushrooms)
+  - step "Slice the mushrooms": Order Error: Step performed after heating the pan (done instead: chop the mushrooms)
+  - step "Once the pan is hot, add the mushrooms": Timing Error: dont wait for pan to be hot and spill while adding to pan (done instead: add the mushrooms to the pan even if it is cold spilling some outside and increase heat to medium)
+  - step "Once the pan is hot, add the mushrooms": Technique Error: Spill while adding mushrooms to the pan (done instead: add the mushrooms to the pan even if it is cold spilling some outside and increase heat to medium)
+  - step "Once the pan is hot, add the mushrooms": Order Error: Step performed before mincing the garlic (done instead: add the mushrooms to the pan even if it is cold spilling some outside and increase heat to medium)
+  - step "cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown": Timing Error: cook for 6 mins instead of 3-5 mins and dont wait till mushrooms are soft and brown (done instead: cook for 6 minutes, stirring often, and dont wait until mushrooms start to soften and brown)
+  - step "cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown": Order Error: Step performed before mincing the garlic (done instead: cook for 6 minutes, stirring often, and dont wait until mushrooms start to soften and brown)
+  - step "mince garlic cloves": Order Error: Step performed after cooking the mushrooms
+  - step "cook the pan, often stirring, for 1 minute": Order Error: Step performed before adding chopped scallion to the pan
+  - step "Add 2 cloves of minced garlic to the pan": Order Error: Step performed before adding chopped scallion to the pan
+  - step "Add chopped shallot to the pan": Technique Error: spill while adding scallion to the pan (done instead: Add chopped scallion to the pan and spill while adding)
+  - step "Add chopped shallot to the pan": Order Error: Step performed after adding minced garlic to the pan (done instead: Add chopped scallion to the pan and spill while adding)
+  - step "1/4 tbsp balsamic vinegar to the pan": Missing Step: Skipped this step
+
+Cook R3. Finished dish: came out fine (browned mushroom chunks on a white plate, within the normals' range (20_9 and 20_14 are also small pieces)).
+  - step "Rinse 3 mushrooms under cold water": Measurement Error: use 2 mushrooms instead of 3 (done instead: Rinse 2 mushrooms under cold water)
+  - step "Peel 2 garlic cloves": Technique Error: Peel garlic cloves partially instead of fully (done instead: Peel 2 garlic cloves partially)
+  - step "pat rinsed mushrooms dry with a paper towel": Technique Error: squeeze mushrooms instead of patting (done instead: squeeze rinsed mushrooms dry with a paper towel)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Temperature Error: use low heat instead of high heat (done instead: Heat 1 tbsp olive oil in a large skillet over low heat)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Order Error: Step performed before preparing the ingredients (done instead: Heat 1 tbsp olive oil in a large skillet over low heat)
+  - step "Chop 1 shallot": Preparation Error: chop shallot without peeling it (done instead: Chop 1 shallot without peeling)
+  - step "Chop 1 shallot": Order Error: Step performed after heating the pan (done instead: Chop 1 shallot without peeling)
+  - step "Slice the mushrooms": Technique Error: Chop mushrooms instead of slicing (done instead: chop the mushrooms)
+  - step "Slice the mushrooms": Order Error: Step performed after heating the pan (done instead: chop the mushrooms)
+  - step "mince garlic cloves": Order Error: Step performed after heating the pan
+  - step "cook the pan, often stirring, for 1 minute": Timing Error: cook for 2 mins instead of 1 min (done instead: cook the pan, often stirring, for 2 minute)
+  - step "1/4 tbsp balsamic vinegar to the pan": Measurement Error: add 1 tbsp balsamic vinegar instead of 1/4 tbsp (done instead: 1 tbsp balsamic vinegar to the pan)
+  - step "cook the pan, often stirring, for 1 minute": Timing Error: Cooked for 2.5 minutes instead of 1 minute
+  - step "Season pan with salt": Preparation Error: Use hand to season the pan instead of using a spoon
+  - step "pepper on pan to taste": Technique Error: spill some pepper outside (done instead: pepper on pan to taste and spill some outside while adding)
+  - step "Add chopped shallot to the pan": Missing Step: Skipped this step
+  - step "Pull out mushroom stems": Missing Step: Skipped this step
+
+Cook R4. Finished dish: came out wrong (pale grey-pink mushroom pieces, not browned; every normal dish is browned).
+  - step "pat rinsed mushrooms dry with a paper towel": Preparation Error: Use cloth instead of paper towel (done instead: pat rinsed mushrooms dry with a cloth towel)
+  - step "Slice the mushrooms": Technique Error: Chop the mushrooms (done instead: Chop the mushrooms)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Temperature Error: Used lower heat (done instead: Heat a large skillet over medium heat)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Preparation Error: Heat pan only, and forget to add oil (done instead: Heat a large skillet over medium heat)
+  - step "Heat 1 tbsp olive oil in a large skillet over medium-high heat": Order Error: Step performed before preparing the ingredients (done instead: Heat a large skillet over medium heat)
+  - step "Chop 1 shallot": Measurement Error: Chopped 1/2 onion instead of 1 shallot (done instead: Chop 1/2 onion)
+  - step "Chop 1 shallot": Preparation Error: Use onion instead of shallot (done instead: Chop 1/2 onion)
+  - step "Chop 1 shallot": Order Error: Step performed after heating the pan (done instead: Chop 1/2 onion)
+  - step "Once the pan is hot, add the mushrooms": Order Error: add oil now (done instead: Once the pan is hot, add oil and mushrooms)
+  - step "Once the pan is hot, add the mushrooms": Order Error: Step performed before preparing the ingredients (done instead: Once the pan is hot, add oil and mushrooms)
+  - step "cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown": Timing Error: Cook for one minute (done instead: cook for 1 minute, stirring often)
+  - step "cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown": Technique Error: dont wait until mushrooms start to soften and brown (done instead: cook for 1 minute, stirring often)
+  - step "cook for 3-5 minutes, stirring often, until mushrooms start to soften and brown": Order Error: Step performed before preparing the ingredients (done instead: cook for 1 minute, stirring often)
+  - step "Add chopped shallot to the pan": Technique Error: Spill while adding chopped shallot to the pan (done instead: Add chopped shallot to the pan but spill)
+  - step "Add chopped shallot to the pan": Order Error: Step performed before preparing the ingredients (done instead: Add chopped shallot to the pan but spill)
+  - step "Peel 2 garlic cloves": Measurement Error: Use 1 garlic clove (done instead: Peel 1 garlic clove)
+  - step "Peel 2 garlic cloves": Order Error: Step performed after heating the contents of the pan (done instead: Peel 1 garlic clove)
+  - step "cook the pan, often stirring, for 1 minute": Timing Error: Cooked for more than 4 minutes
+  - step "mince garlic cloves": Technique Error: Slice garlic cloves (done instead: slice garlic cloves)
+  - step "mince garlic cloves": Order Error: Step performed after heating the contents of the pan (done instead: slice garlic cloves)
+  - step "Add 2 cloves of minced garlic to the pan": Measurement Error: Add 1 clove of sliced garlic due to previous step errors (done instead: Add 1 clove of sliced garlic to the pan)
+  - step "1/4 tbsp balsamic vinegar to the pan": Measurement Error: Add 1/2 tbsp instead of 1/4 tbsp balsamic vinegar (done instead: 1/2 tbsp honey to the pan)
+  - step "1/4 tbsp balsamic vinegar to the pan": Preparation Error: Add honey instead of balsamic vinegar (done instead: 1/2 tbsp honey to the pan)
+  - step "cook the pan, often stirring, for 1 minute": Timing Error: Cooked for 1.5 minutes instead of 1 minute, forgot to turn off the heat after the alarm
+  - step "Season pan with salt": Missing Step: Skipped this step
