@@ -1,0 +1,87 @@
+Cook R1. Finished dish: came out wrong (egg is a wide flat disk overhanging the muffin all round (normal eggs are about muffin size), on a plate).
+  - step "Cut the English muffin into two pieces with a knife": Preparation Error: Cut the muffin into two pieces with hand (done instead: Cut the English muffin into two pieces with hand)
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Preparation Error: Coat a bowl than ramekin cup with cooking spray (done instead: Coat a mircowave safe bowl with cooking spray)
+  - step "Pour 1 egg into the ramekin cup": Technique Error: Cracking the egg inappropriately (done instead: Crack inappropriately while pouring 1 egg into the ramekin cup)
+  - step "Continue to Microwave for 15-30 more seconds or until the egg is almost set": Timing Error: Microwave on high for 1 min (done instead: Continue to Microwave on high for 1 min)
+  - step "Top cup with 1 tablespoon of salsa": Measurement Error: Top the cup with 1 teaspoon of salsa (done instead: Top cup with 1 teaspoon of salsa)
+  - step "Microwave just until cheese melts, about 10 seconds": Timing Error: Microwave for 30 sec (done instead: Microwave for 30 seconds)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Missing Step: Skipped this step
+
+Cook R2. Finished dish: came out fine (closed sandwich, egg at the edge, as in the normals).
+  - step "Pour 1 egg into the ramekin cup": Measurement Error: 2 instead of 1 egg (done instead: Pour 2 eggs into the bowl)
+  - step "Pour 1 egg into the ramekin cup": Preparation Error: Bowl instead of cup (done instead: Pour 2 eggs into the bowl)
+  - step "Cut the English muffin into two pieces with a knife": Preparation Error: hand instead of knife (done instead: Cut the English muffin into two pieces with hands)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Timing Error: 15 instead of 30 seconds (done instead: Microwave the ramekin cup uncovered on high for 15 seconds)
+  - step "stir the ramekin cup": Technique Error: stir too rapidly (done instead: stir the ramekin cup rapidly)
+  - step "Top cup with 1 tablespoon of salsa": Measurement Error: 2 instead of 1 tablespoon (done instead: Top cup with 2 tablespoon of salsa)
+  - step "Place the egg from the cup over the lettuce": Order Error: Remove already present lettuce, place egg and then place lettuce on top of the egg (done instead: Place the egg from the cup under the lettuce)
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Missing Step: Skipped this step
+
+Cook R3. Finished dish: came out fine (closed sandwich with lettuce on the board (end of video shows other food on the counter)).
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Preparation Error: Coating a large bowl instead of 6-oz ramekin cup
+  - step "Pour 1 egg into the ramekin cup": Technique Error: Accidentally, cracked an egg such that it spills on the kitchen top and floor and clean it
+  - step "Pour 1 egg into the ramekin cup": Measurement Error: Cracking another egg thus making a measurement error
+  - step "Cut the English muffin into two pieces with a knife": Technique Error: Cut the muffin improperly such that it results into 3 pieces
+  - step "Cut the English muffin into two pieces with a knife": Measurement Error: Cut the muffin improperly such that it results into 3 pieces
+  - step "replace the top of the English muffin": Other: add and replace - add contents of the bowl to the lettuce and replace the top of the English muffin (done instead: add contents of the bowl to the lettuce and replace the top of the English muffin)
+  - step "Top cup with 1 tablespoon of salsa": Missing Step: Skipped this step
+
+Cook R4. Finished dish: came out fine (closed sandwich, egg at the edge, on the board).
+  - step "Pour 1 egg into the ramekin cup": Preparation Error: bowl instead of ramekin cup (done instead: Pour 1 egg into the bowl)
+  - step "Pour 1 egg into the ramekin cup": Order Error: Step performed before coating with cooking spray (done instead: Pour 1 egg into the bowl)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Timing Error: 60 instead of 30 seconds (done instead: Microwave the ramekin cup uncovered on medium for 60 seconds)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Temperature Error: medium instead of high (done instead: Microwave the ramekin cup uncovered on medium for 60 seconds)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Order Error: Step performed before coating with cooking spray (done instead: Microwave the ramekin cup uncovered on medium for 60 seconds)
+  - step "stir the ramekin cup": Order Error: Step performed before coating with cooking spray
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Preparation Error: use regular oil instead of cooking spray (done instead: oz. ramekin cup)
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Order Error: Step performed after adding egg, microwaving and stirring (done instead: oz. ramekin cup)
+  - step "Cut the English muffin into two pieces with a knife": Preparation Error: hands instead of knife (done instead: Cut the English muffin into two pieces with hands)
+  - step "Cut the English muffin into two pieces with a knife": Order Error: Step performed after correct order (done instead: Cut the English muffin into two pieces with hands)
+  - step "Line the bottom piece of the English muffin with lettuce": Order Error: Step performed after correct order
+  - step "Continue to Microwave for 15-30 more seconds or until the egg is almost set": Technique Error: Not checking if the egg is set or not and microwaving for only 30 seconds
+  - step "Top cup with 1 tablespoon of salsa": Measurement Error: 2 instead of 1 tablespoon (done instead: Top cup with 2 tablespoon of salsa)
+  - step "Place the egg from the cup over the lettuce": Order Error: Removing the placed lettuce on one piece of the muffin and placing egg on it and then lining it with lettuce. (done instead: Place the egg from the cup under the lettuce)
+
+Cook R5. Finished dish: came out fine (closed sandwich, egg at the edge, on the board).
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Missing Step: Skipped this step
+  - step "Pour 1 egg into the ramekin cup": Measurement Error: 2 instead of 1 egg (done instead: Pour 2 eggs into the ramekin cup)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Temperature Error: medium instead of high (done instead: Microwave the ramekin cup uncovered on medium for 30 seconds)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Order Error: Step performed before correct order (done instead: Microwave the ramekin cup uncovered on medium for 30 seconds)
+  - step "Cut the English muffin into two pieces with a knife": Preparation Error: Using hand instead of knife (done instead: Cut the English muffin into two pieces with hand)
+  - step "sprinkle 1 tablespoon of cheese on cup": Measurement Error: 2 tbsp instead of 1 tablespoon (done instead: sprinkle 2 tablespoon of cheese on cup)
+  - step "sprinkle 1 tablespoon of cheese on cup": Order Error: Step performed before adding salsa (done instead: sprinkle 2 tablespoon of cheese on cup)
+  - step "Microwave just until cheese melts, about 10 seconds": Timing Error: 20 instead of 10 seconds (done instead: Microwave just until cheese melts, about 20 seconds)
+  - step "Microwave just until cheese melts, about 10 seconds": Order Error: Step performed before adding salsa (done instead: Microwave just until cheese melts, about 20 seconds)
+  - step "Top cup with 1 tablespoon of salsa": Measurement Error: 1 instead of 2 tablespoon (done instead: Top cup with 2 tablespoon of salsa)
+  - step "Top cup with 1 tablespoon of salsa": Order Error: Step performed after microwaving to melt the cheese (done instead: Top cup with 2 tablespoon of salsa)
+
+Cook R6. Finished dish: came out fine (closed sandwich with a lot of lettuce sticking out, on the board).
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Preparation Error: Bowl instead of ramekin cup (done instead: Coat a bowl with cooking spray)
+  - step "sprinkle 1 tablespoon of cheese on cup": Preparation Error: Added butter instead of cheese on cup (done instead: sprinkle 1 tablespoon of butter on cup)
+  - step "sprinkle 1 tablespoon of cheese on cup": Order Error: Step performed before adding and microwaving egg and adding salsa to it (done instead: sprinkle 1 tablespoon of butter on cup)
+  - step "Microwave just until cheese melts, about 10 seconds": Order Error: Step performed before adding egg and salsa to it
+  - step "Cut the English muffin into two pieces with a knife": Preparation Error: hands instead of a knife (done instead: Cut the English muffin into two pieces with hands)
+  - step "Pour 1 egg into the ramekin cup": Order Error: Step performed after adding and melting cheese to the cup
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Temperature Error: Temperature is set to medium instead of high (done instead: Microwave the ramekin cup uncovered on medium for 15 seconds)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Timing Error: 15 seconds instead of 30 seconds (done instead: Microwave the ramekin cup uncovered on medium for 15 seconds)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Order Error: Step performed after adding and melting cheese to the cup (done instead: Microwave the ramekin cup uncovered on medium for 15 seconds)
+  - step "stir the ramekin cup": Order Error: Step performed after adding and melting cheese to the cup
+  - step "Top cup with 1 tablespoon of salsa": Measurement Error: 2 instead of 1 tablespoon (done instead: Top cup with 2 tablespoon of salsa)
+  - step "Top cup with 1 tablespoon of salsa": Order Error: Step performed after adding and melting cheese (done instead: Top cup with 2 tablespoon of salsa)
+  - step "Line the bottom piece of the English muffin with lettuce": Measurement Error: two pieces instead of bottom piece (done instead: Line the two pieces of the English muffin with lettuce)
+  - step "Place the egg from the cup over the lettuce": Order Error: Removing the placed lettuce on one piece of the muffin and placing egg on it and then lining it with lettuce. (done instead: Place the egg from the cup under the lettuce)
+
+Cook R7. Finished dish: came out wrong (sandwich left open: egg and lettuce on the bottom half, top never put on; egg cooked in a large bowl with salsa).
+  - step "Coat a 6-oz. ramekin cup with cooking spray": Missing Step: Skipped this step
+  - step "Pour 1 egg into the ramekin cup": Measurement Error: 2 instead of 1 egg (done instead: Pour 2 eggs into the ramekin cup)
+  - step "Pour 1 egg into the ramekin cup": Order Error: Step performed before correct order (done instead: Pour 2 eggs into the ramekin cup)
+  - step "Microwave the ramekin cup uncovered on high for 30 seconds": Temperature Error: Set microwave to medium temperature instead of high (done instead: Microwave the ramekin cup uncovered on medium for 30 seconds)
+  - step "stir the ramekin cup": Technique Error: Egg is not stirred properly leaving yolk unmixed and did not stir properly (done instead: stir the ramekin cup incompletely)
+  - step "Cut the English muffin into two pieces with a knife": Measurement Error: Cut the muffin into multiple pieces instead of two halves (done instead: cut the muffin into multiple pieces instead of two halves)
+  - step "sprinkle 1 tablespoon of cheese on cup": Measurement Error: 2 instead of 1tablespoon (done instead: sprinkle 2 tablespoon of cheese instead of 1 tablespoon on muffin)
+  - step "sprinkle 1 tablespoon of cheese on cup": Technique Error: cheese is sprinkled on muffin and not in cup (done instead: sprinkle 2 tablespoon of cheese instead of 1 tablespoon on muffin)
+  - step "Microwave just until cheese melts, about 10 seconds": Timing Error: Microwave it for 20 seconds (done instead: Microwave just until cheese melts, about 20 seconds)
+  - step "Microwave just until cheese melts, about 10 seconds": Preparation Error: Add cheese to another bowl (done instead: Microwave just until cheese melts, about 20 seconds)
+  - step "Top cup with 1 tablespoon of salsa": Timing Error: Top cup with 2 tablespoons of salsa (done instead: Top cup with 2 tablespoon of salsa)
+  - step "Top cup with 1 tablespoon of salsa": Preparation Error: Add salsa to the cheese bowl instead of ramekin bowl (done instead: Top cup with 2 tablespoon of salsa)
+  - step "replace the top of the English muffin": Missing Step: Skipped this step
