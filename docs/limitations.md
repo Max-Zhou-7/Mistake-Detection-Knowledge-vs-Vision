@@ -126,16 +126,12 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   picked because they have many Timing / Temperature steps (aggregate counts only, no descriptions). This selects
   for degree errors on purpose; results on them are not typical of CaptainCook4D. Where:
   `docs/subgoal_prediction_plan.md`, section 4.
-- **Small test (A vs B) is tiny and within-recipe.** Half 2 holds 4 normal and 10 erroneous recordings across two
-  recipes, split once by person (no cook in both halves; seed 0 breaks ties) and not stratified on dish outcome. B
-  sees half-1 mistakes of the same recipe, kitchens and annotators, so it measures within-recipe transfer only. Claude
-  proposes the half-2 judgments having seen both lists; method ids are hidden only for Zilu's check. Where:
+- **Small test (A vs B) is tiny and within-recipe.** Two folds over 32 recordings of two recipes: 11 normals for
+  necessity, 5 failed dishes for coverage (20_39 and 20_47 `cant_tell`, left out). Split once by person (no cook in
+  both halves; seed 0 breaks ties), not stratified on dish outcome. Each B list sees the other half's mistakes of the
+  same recipe, kitchens and annotators, so it measures within-recipe transfer only. Judgments are proposed by fresh
+  LLM subagents (one per fold) that see neither method, error text nor dish labels; Zilu checks them. Where:
   `docs/small_test.md`; `labels/small_test_split.csv`.
 - **The blind test lists were never reviewed by a person.** Zilu skipped the planned review of the A lists (the recipes are
   unfamiliar). So no human checked that their conditions are sensible before scoring, and scoring (c)
   has no reference list. Where: `docs/subgoal_prediction_plan.md` (end), `docs/small_test.md`.
-- **Small test: the two folds have different judges.** Half 2 (fold 1) is judged by the main session, which had
-  read the half-1 error text and the dish labels (but no half-2 error text). Half 1 (fold 2) is judged by a fresh
-  subagent that saw no error text and no dish labels. Judge differences are mixed with fold differences, and pooled
-  numbers combine both. The coverage pool is still only 5 failed dishes. Where: `docs/small_test.md`
-  ("Two-fold version").

@@ -20,20 +20,24 @@ Half 2 has only 3 failed dishes (1_136, 20_26, 20_32), too few to compare, so th
 - **Dish labels stay fixed.** `labels/small_test_outcomes.csv` (all 32) was committed in 53c3c39 before any error
   text of either test recipe was opened, so it is fixed before either fold's error text is used. It is not edited
   after that (the browning check below may correct it only if Zilu decides so, and any change is logged).
-- **Order that keeps the half-2 judgments blind:**
+- **Judges: one fresh subagent per fold (Zilu, 2026-12-07).** This session judges neither fold: it has read the
+  half-1 error text, the dish labels and its own notes on the recordings. Each fold is judged by its own fresh
+  subagent (a new agent, not a fork of this conversation), with the same inputs and restrictions:
+  - Gets only: the step frame sheets of its fold's recordings (`figs/small_test/steps/<recording>_<n>.jpg`),
+    `labels/small_test_step_times.csv` (times and step texts, no error fields), its fold's sheet
+    `labels/small_test_judgments_fold<f>.csv` (condition text, `when`, `good_enough`, no method) and the judging
+    rules (below and in the brief).
+  - Told not to open: any error or annotation file (`external/`), any `*_mistakes.txt`, any prompt in `prompts/`,
+    the condition keys, `labels/small_test_outcomes.csv` or other dish/outcome files, the other `figs/small_test/`
+    folders, `results/`, `knowledge/`, and the rest of `docs/` and `labels/`.
+  - Its judgments are committed as they come back; this session does not edit them. Zilu checks them.
+- **Order:**
   1. Half-2 error text is extracted by script into `knowledge/<recipe>_half2_mistakes.txt` and goes only to the
-     model. Claude does not print or read it, and does not read the fold-2 B lists, until all half-2 judgments
-     (A + fold-1 B) are committed.
-  2. Judge half 2 against A + fold-1 B (pooled, method hidden), and commit.
-  3. Then half 1 is judged against A + fold-2 B (pooled, method hidden) by a **fresh subagent** (Zilu, 2026-12-07),
-     because this session has read the half-1 error text. The subagent gets only: the half-1 step frame sheets
-     (`figs/small_test/steps/`), `labels/small_test_step_times.csv` (times and step texts, no error fields),
-     `labels/small_test_judgments_fold2.csv` and the judging rules. It is told not to open any error or annotation
-     file, any `*_mistakes.txt`, the B prompt, the condition key, the dish outcomes, or the rest of `docs/`/`labels/`.
-     Its judgments are committed as they come back; this session does not edit them.
-- **Judges differ by fold:** half 2 is judged by this session (blind to half-2 errors, but it has seen the half-1
-  errors and the dish labels); half 1 by the fresh subagent (blind to all error text and dish labels). Every
-  judgment names its evidence frame so Zilu can check it.
+     model. This session does not print or read it, nor the fold-2 B lists (it only copies them into place).
+  2. B is generated for both folds in one job; the lists are copied to
+     `knowledge/<recipe>_conditions_b_fromhalf<h>.yaml` and both fold sheets are made.
+  3. Fold 1 (half 2) and fold 2 (half 1) are judged, each by its own subagent, and committed.
+- Every judgment names its evidence frame so Zilu can check it.
 - **Browning check (Zilu, 2026-12-07):** 20_26 `no`, 20_32 `no`, 20_47 `cant_tell` agreed; 20_39 changed from `yes`
   to `cant_tell`. These four rows are `checked` in `labels/small_test_outcomes.csv`. This was before any B list was
   generated, and `knowledge/sautedmushrooms_half1_mistakes.txt` was rebuilt so B's input carries the new outcome.
@@ -108,8 +112,8 @@ half 1. This is done before any half-2 condition is judged.
 **Judgment sheet.** One row per (half-2 recording, condition), with A's and B's conditions pooled. Ids are renamed
 to c01, c02… in a shuffled order (seed 0), so the sheet doesn't show which method a condition came from. Duplicates
 across methods are judged once and mapped back. Each row is judged `met` / `not_met` / `uncertain` from the
-recording's frames, with the evidence frame named in `note`. Claude proposes, Zilu checks. File:
-`labels/small_test_judgments.csv`, with the key to methods in `labels/small_test_condition_key.csv`.
+recording's frames, with the evidence frame named in `note`. A fresh subagent proposes (see the two-fold section),
+Zilu checks. Files: `labels/small_test_judgments_fold<f>.csv`, keys in `labels/small_test_condition_key_fold<f>.csv`.
 
 **Scores, per recipe and pooled, per method:**
 
@@ -137,15 +141,15 @@ recording's frames, with the evidence frame named in `note`. Claude proposes, Zi
 4. Extract half-1 errors (only half 1) into `knowledge/{recipe}_half1_errors.yaml`.
 5. B prompt dev on Pinwheels, freeze, determinism check (1 GPU job, ~1 h incl. model load).
 6. B lists for both recipes: 1 GPU job; commit and tag.
-7. Half-2 judgment sheet (pooled, method hidden), Claude's proposals, then Zilu's check.
+7. Judgment sheets for both folds (pooled, method hidden); one fresh subagent per fold proposes, then Zilu checks.
 8. Scores in `docs/small_test.md` (results section), plus a `docs/limitations.md` update.
 
 ## Known weaknesses
 
 - **Tiny.** 5 normal and ≤10 erroneous half-2 recordings across two recipes. One recording changes a score by 10–50
   points.
-- **The proposer isn't blind to method.** Hiding method ids helps Zilu's check, but Claude has seen both lists and
-  writes B's prompt. That is why every proposal names its evidence frame and Zilu checks it.
+- **The judges are LLM subagents.** They don't see methods, error text or dish labels, but they are the same
+  model family that wrote B's prompt. That is why every judgment names its evidence frame and Zilu checks it.
 - **Same recipe, same annotators.** Half 1 and half 2 share recipe, kitchens and annotators (not cooks: the split is
   by person), so B's mistakes may still be the kinds of mistakes half 2 repeats. This measures within-recipe transfer, not transfer to a new
   task.
