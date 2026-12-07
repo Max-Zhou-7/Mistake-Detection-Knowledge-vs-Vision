@@ -1,0 +1,64 @@
+Cook R1. Finished dish: came out fine (round pieces on a plate, as in the normal dishes (jelly on the board is not the dish)).
+  - step "Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks": Technique Error: Filling leaked (done instead: Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but so tight that the filling leaks)
+
+Cook R2. Finished dish: came out wrong (loose, partly unrolled pieces with toothpicks lying beside them and jelly on the plate).
+  - step "Place 8-inch flour tortilla on cutting board": Preparation Error: Use a plate instead of cutting board. (done instead: Place 8-inch flour tortilla on a plate)
+  - step "Clean the knife by wiping it with a paper towel": Preparation Error: Use a kitchen knife instead of a buttering knife (might cut the tortilla) (done instead: Clean the kitchen knife by wiping it with a paper towel)
+  - step "Use the knife to scoop jelly from the jar": Preparation Error: Using kitchen knife instead of buttering knife (might cut the tortilla)
+  - step "Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks": Technique Error: Roll it tightly - The jelly spills out (done instead: Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it very tight.)
+  - step "Secure the rolled tortilla by inserting 5 toothpicks about 1 inch apart": Measurement Error: The toothpicks are inserted at random places (not 1 inch apart) (done instead: Secure the rolled tortilla by inserting 5 toothpicks.)
+  - step "Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin between the last toothpick and the end of the roll": Preparation Error: Not able to trim the ends of the tortilla roll with the butter knife
+  - step "pull the floss ends in opposite directions to slice": Preparation Error: Use a scissor instead of floss to cut pinwheels (done instead: Slice the pinwheels using a scissor)
+  - step "Continue slicing with floss to create 1 more pinwheel": Preparation Error: Use a scissor instead of floss (done instead: Continue cutting with scissors to create 1 more pinwheel)
+  - step "Discard ends of the tortilla": Missing Step: Skipped this step
+  - step "Use a butter knife to scoop nut butter from the jar": Missing Step: Skipped this step
+  - step "Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges": Missing Step: Skipped this step
+  - step "Slide floss under the tortilla, perpendicular to the length of the roll": Missing Step: Skipped this step
+  - step "Place the floss halfway between toothpicks": Missing Step: Skipped this step
+  - step "Cross the floss's two ends over the tortilla roll's top": Missing Step: Skipped this step
+
+Cook R3. Finished dish: came out fine (neat pieces on a plate, as in the normal dishes).
+  - step "Place 8-inch flour tortilla on cutting board": Preparation Error: Toast tortilla on the pan before using it (done instead: Place 8-inch flour tortilla on cutting board after toasting it on pan for 30 seconds)
+  - step "Use a butter knife to scoop nut butter from the jar": Preparation Error: Used a spoon instead of a butter knife (done instead: Use a spoon to scoop nut butter from the jar)
+  - step "Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges": Preparation Error: Used a spoon instead of a butter knife (done instead: Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges using spoon)
+  - step "Clean the knife by wiping it with a paper towel": Preparation Error: Used a spoon instead of a knife (done instead: Clean the spoon by wiping it with a paper towel)
+  - step "Use the knife to scoop jelly from the jar": Preparation Error: Used a spoon instead of a butter knife (done instead: Use the spoon to scoop jelly from the jar)
+  - step "Spread jelly over the nut butter": Preparation Error: Used a spoon instead of a butter knife (done instead: Spread jelly over the nut butter using the spoon)
+  - step "Clean the knife by wiping with a paper towel": Preparation Error: Used a spoon instead of a butter knife (done instead: Clean the spoon by wiping with a paper towel)
+  - step "Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks": Technique Error: Roll it tightly for the filling to leak (done instead: Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but so that the filling leaks)
+  - step "Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin between the last toothpick and the end of the roll": Measurement Error: Left 1 inch margin between the last toothpick and the end of the roll (done instead: Trim the ends of the tortilla roll with the knife, leaving 1 inch margin between the last toothpick and the end of the roll)
+  - step "Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin between the last toothpick and the end of the roll": Preparation Error: Use a normal knife instead of butter knife (done instead: Trim the ends of the tortilla roll with the knife, leaving 1 inch margin between the last toothpick and the end of the roll)
+  - step "Slide floss under the tortilla, perpendicular to the length of the roll": Missing Step: Skipped this step
+  - step "Place the floss halfway between toothpicks": Missing Step: Skipped this step
+  - step "Cross the floss's two ends over the tortilla roll's top": Missing Step: Skipped this step
+  - step "pull the floss ends in opposite directions to slice": Preparation Error: Use knife instead of floss (done instead: Place knife perpendicular to the length of the roll)
+  - step "Continue slicing with floss to create 1 more pinwheel": Preparation Error: Use knife instead of floss (done instead: Place the knife halfway between toothpicks)
+  - step "Continue slicing with floss to create 1 more pinwheel": Preparation Error: Cut using knife (done instead: Cut the the tortilla roll using knife)
+
+Cook R4. Finished dish: came out wrong (pieces partly unrolled, no toothpicks, jelly oozing out over the plate and board).
+  - step "Place 8-inch flour tortilla on cutting board": Preparation Error: Use tortilla after heating it on pan for 1 minute (done instead: Place 8-inch flour tortilla on cutting board after heating it on a pan for 1 minute)
+  - step "Use a butter knife to scoop nut butter from the jar": Preparation Error: Used a knife instead of butter knife (done instead: Use a knife to scoop nut butter from the jar)
+  - step "Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges": Technique Error: Spreading the complete tortilla (done instead: Spread nut butter onto the whole tortilla)
+  - step "Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks": Technique Error: Ensure filling leaks (done instead: Roll the tortilla from one end to the other into a log shape, about 2.5 inches thick. Roll it tight enough to prevent gaps, so that that the filling leaks)
+  - step "Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks": Measurement Error: Log thickness is 2.5 inches (done instead: Roll the tortilla from one end to the other into a log shape, about 2.5 inches thick. Roll it tight enough to prevent gaps, so that that the filling leaks)
+  - step "Secure the rolled tortilla by inserting 5 toothpicks about 1 inch apart": Missing Step: Skip this step
+  - step "Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin between the last toothpick and the end of the roll": Preparation Error: Use a normal knife instead
+  - step "pull the floss ends in opposite directions to slice": Technique Error: Do not pull tightly (done instead: pull the floss ends in opposite directions to slice but at different times)
+  - step "Continue slicing with floss to create 1 more pinwheel": Preparation Error: Use knife instead to slice
+  - step "Continue slicing with floss to create 1 more pinwheel": Preparation Error: Use knife instead to slice (done instead: Continue slicing with knife to create 1 more pinwheel)
+
+Cook R5. Finished dish: came out wrong (large, flat, irregular pieces, partly unrolled, with jelly smears).
+  - step "Place 8-inch flour tortilla on cutting board": Preparation Error: Use a plate instead of a cutting board (done instead: Place 8-inch flour tortilla on a plate)
+  - step "Use the knife to scoop jelly from the jar": Technique Error: Spill some jelly while scooping
+  - step "Clean the knife by wiping with a paper towel": Preparation Error: Leave some jelly on the knife - unhyginic
+  - step "Roll the tortilla from one end to the other into a log shape, about 1.5 inches thick. Roll it tight enough to prevent gaps, but not so tight that the filling leaks": Measurement Error: Roll into a larger log shape
+  - step "Secure the rolled tortilla by inserting 5 toothpicks about 1 inch apart": Measurement Error: use 3 instead of 5 toothpicks
+  - step "Trim the ends of the tortilla roll with the butter knife, leaving 1/2 inch margin between the last toothpick and the end of the roll": Measurement Error: Trim too much
+  - step "Place the floss halfway between toothpicks": Missing Step: Skipped this step
+  - step "Cross the floss's two ends over the tortilla roll's top": Missing Step: Skipped this step
+  - step "pull the floss ends in opposite directions to slice": Missing Step: Skipped this step
+  - step "Continue slicing with floss to create 1 more pinwheel": Preparation Error: Use a knife instead of floss
+  - step "Continue slicing with floss to create 1 more pinwheel": Technique Error: Cut into irregular shapes
+  - step "Continue slicing with floss to create 1 more pinwheel": Missing Step: Skipped this step
+  - step "Spread nut butter onto the tortilla, leaving 1/2-inch uncovered at the edges": Missing Step: Skipped this step
+  - step "Use a butter knife to scoop nut butter from the jar": Missing Step: Skipped this step

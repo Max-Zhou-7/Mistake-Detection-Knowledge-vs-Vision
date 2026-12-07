@@ -1,6 +1,7 @@
 """Generate a task's essential conditions (docs/subgoal_prediction_plan.md, approved scope) with a fixed open LLM.
 
-Inputs: the recipe's task graph only (external/captaincook4d_annotations/task_graphs/<recipe>.json: step texts and
+Inputs: the recipe's task graph only (for Method B prompts, plus <mistakes-dir>/<recipe>_half1_mistakes.txt; see
+docs/small_test.md) (external/captaincook4d_annotations/task_graphs/<recipe>.json: step texts and
 order edges), a dish name for the goal line "Make <dish> that is safe to eat.", and a prompt file from prompts/.
 No other annotation file is read; error and step-annotation files are refused, so test lists stay blind.
 
@@ -76,9 +77,9 @@ def topo_order(steps, edges):
     return order
 
 
-def fill_prompt(template, dish, steps, edges):
+def fill_prompt(template, dish, steps, edges, mistakes=""):
     order = topo_order(steps, edges)
-    return template.format(goal=GOAL.format(dish=dish),
+    return template.format(goal=GOAL.format(dish=dish), mistakes=mistakes.rstrip("\n"),
                            steps="\n".join(f"{s}: {steps[s]}" for s in order),
                            edges="\n".join(f"{a} -> {b}" for a, b in sorted(edges)))
 
@@ -124,6 +125,8 @@ def main():
     ap.add_argument("--revision", default="40c069824f4251a91eefaf281ebe4c544efd3e18")
     ap.add_argument("--max-new-tokens", type=int, default=6144)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--mistakes-dir", help="for prompts with {mistakes}: reads <dir>/<recipe>_half1_mistakes.txt "
+                    "(docs/small_test.md, Method B)")
     args = ap.parse_args()
 
     run = Path(args.run_dir)
@@ -141,7 +144,16 @@ def main():
             stem = f"{recipe}__{Path(pf).stem}"
             if (run / f"{stem}_conditions.yaml").exists():
                 sys.exit(f"{run / stem}_conditions.yaml exists; never overwritten")
-            jobs.append((recipe, dish, pf, template, steps, fill_prompt(template, dish, steps, edges), stem))
+            mistakes, mpath = "", None
+            if "{mistakes}" in template:
+                if not args.mistakes_dir:
+                    sys.exit(f"{pf} needs --mistakes-dir")
+                mpath = Path(args.mistakes_dir) / f"{recipe}_half1_mistakes.txt"
+                if any(b in str(mpath) for b in BLOCKED):
+                    sys.exit(f"refusing blocked input: {mpath}")
+                mistakes = mpath.read_text()
+            jobs.append((recipe, dish, pf, template, steps, fill_prompt(template, dish, steps, edges, mistakes), stem,
+                         mpath, sha256(mistakes) if mpath else None))
 
     import torch
     import transformers
@@ -155,7 +167,7 @@ def main():
 
     cfg_path = run / "config.json"
     failures = 0
-    for recipe, dish, pf, template, steps, prompt, stem in jobs:
+    for recipe, dish, pf, template, steps, prompt, stem, mpath, msha in jobs:
         (run / f"{stem}_prompt.txt").write_text(prompt)
         torch.manual_seed(args.seed)
         raw, n_new = generate(tok, model, prompt, args.max_new_tokens)
@@ -168,6 +180,8 @@ def main():
                   "torch": torch.__version__, "transformers": transformers.__version__,
                   "gpu": torch.cuda.get_device_name(0), "git_commit": git_commit(),
                   "raw_sha256": sha256(raw), "made": time.strftime("%Y-%m-%d %H:%M:%S")}
+        if mpath:
+            config.update({"mistakes_file": str(mpath), "mistakes_sha256": msha})
         cfgs = json.load(open(cfg_path)) if cfg_path.exists() else {}
         cfgs[stem] = config
         json.dump(cfgs, open(cfg_path, "w"), indent=2)
