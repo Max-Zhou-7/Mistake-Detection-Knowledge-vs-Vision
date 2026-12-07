@@ -98,6 +98,12 @@ not times. Mistakes stay examples: B is told not to write one condition per list
   dev data) and outcomes (`labels/recording_outcomes.csv`).
 - At most 3 versions, chosen by the rule checks (`scripts/check_subgoal_list.py`) and by eye, as for A. Then
   freeze it: git tag `subgoal-b-frozen`, plus a determinism check (rerun gives byte-identical raw output).
+- **Frozen (2026-12-07): v1, after one dev run** (job 12463701, `results/subgoal_gen_bdev_12463701`): 8 conditions,
+  rule problems 0. By eye: it turns the dev mistakes into food-state conditions (filling contained, ends trimmed,
+  tortilla on a board) plus safety conditions, without one condition per mistake. One flaw kept: `clean_cutting`
+  requires cutting "with floss" although cook R3 cut with a knife and the dish was fine, against the prompt's
+  guidance. Not revised, to avoid tuning the prompt to one dev list. The determinism rerun runs in the same job as
+  the test lists (`slurm/small_test_b_lists.sbatch`).
 - Run once on both test recipes. Commit, and tag `subgoal-b-test-lists`. Never revised. A parse failure gets only
   the quote-only recovery (`scripts/quote_yaml_values.py`) and is reported as a format failure.
 - Generation goes through `scripts/generate_subgoals.py`, extended with a `--mistakes` input, on one A100 via

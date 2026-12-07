@@ -135,3 +135,6 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 - **The blind test lists were never reviewed by a person.** Zilu skipped the planned review of the A lists (the recipes are
   unfamiliar). So no human checked that their conditions are sensible before scoring, and scoring (c)
   has no reference list. Where: `docs/subgoal_prediction_plan.md` (end), `docs/small_test.md`.
+- **Method B's prompt was frozen after a single dev run, with a known flaw.** On Pinwheels, B v1 required a specific
+  tool (floss) that a cook with a fine dish did not use, against the prompt's own guidance. B lists may over-require
+  tools or methods, which would lower B's necessity. Where: `docs/small_test.md` ("B prompt: develop on Pinwheels").
