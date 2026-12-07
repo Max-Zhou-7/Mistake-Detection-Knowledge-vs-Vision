@@ -243,3 +243,8 @@ copied for reading) with `verdict` = keep / not_essential / reword / wrong_when 
 suggested wording; for wrong_when, the right step or end). Below them, empty `row_type=missing` rows for conditions
 the list lacks: fill `condition`, `when`, `good_enough` and `note`, leave `verdict` empty. The generated files are
 never edited; the review lives only in these CSVs.
+
+**Review skipped (Zilu, 2026-12-07).** Zilu decided not to review the two test lists, because these recipes are
+unfamiliar. The review sheets stay empty, and step (3) of the approved scope is waived. The
+lists are scored as generated. From here on, the error files of activities 1 and 20 may be opened, under the rules of
+`docs/small_test.md` (half-1 errors only, half 2 kept closed until its judgments are done).

@@ -1,7 +1,7 @@
 # Small test: blind list (A) vs list informed by half of the mistakes (B)
 
-Status: design, drafted 2026-12-07, not yet approved. Nothing below has been run. No error file of activity 1 or 20
-has been opened, and no video has been downloaded.
+Status: approved by Zilu 2026-12-07 with three changes: the A-list review is skipped (A is scored as generated), the
+halves are split by person, and the 32 videos may be downloaded after a free-space check.
 
 ## Question
 
@@ -16,21 +16,22 @@ condition list that works better on other recordings of the same recipe than the
 
 ## Recipes and split
 
-| Recipe | Recordings | Normal | Erroneous | Half 1 (normal + erroneous) | Half 2 (normal + erroneous) |
-|---|---|---|---|---|---|
-| Microwave Egg Sandwich (1) | 18 | 5 | 13 | 3 + 7 | 2 + 6 |
-| Sauted Mushrooms (20) | 14 | 6 | 8 | 3 + 4 | 3 + 4 |
+**Split by person (Zilu, 2026-12-07):** `metadata/video_information.csv` records each recording's `person_id`, so the
+halves are split by cook and no cook is in both halves. `scripts/split_halves.py` (seed 0) scores every split of the
+recipe's cooks into two groups by |normal difference| + |erroneous difference| (each half needs at least one normal),
+picks among the best with `random.Random(0)`, and makes half 1 the side with more erroneous recordings (B learns from
+it). Normal ids come from `data_splits/recordings_data_split_normal.json`. No error file is used. Output:
+`labels/small_test_split.csv`.
 
-- Normal ids come from `data_splits/recordings_data_split_normal.json`. All ids come from
-  `metadata/video_information.csv`. Neither is an error file.
-- Split per recipe, stratified on normal / erroneous. Sort each group's ids, shuffle with `random.Random(0)`, and
-  put the first ceil(n/2) in half 1. The script is `scripts/split_halves.py` and the output is
-  `labels/small_test_split.csv` (recording_id, recipe, normal, half). Both are committed before any error file is
-  opened.
-- Half 1 gets the extra recording when a group is odd, so B sees as many mistakes as possible. Half 2 keeps at
-  least 2 normals per recipe.
-- Not stratified on dish outcome, which is unknown until the videos are watched. So half 2 may hold few failed
-  dishes; the split is not redrawn to fix that.
+| Recipe | Half 1 cooks | Half 1 (normal + erroneous) | Half 2 cooks | Half 2 (normal + erroneous) |
+|---|---|---|---|---|
+| Microwave Egg Sandwich (1) | 1, 7 | 3 + 7: 1_14 1_19 1_20 · 1_143 1_28 1_32 1_33 1_42 1_43 1_49 | 3, 6 | 2 + 6: 1_25 1_7 · 1_10 1_136 1_30 1_34 1_36 1_37 |
+| Sauted Mushrooms (20) | 2, 3, 5 | 4 + 4: 20_14 20_17 20_22 20_9 · 20_39 20_44 20_47 20_48 | 4, 8 | 2 + 4: 20_16 20_19 · 20_25 20_26 20_29 20_32 |
+| Pinwheels (10, dev only) | 2, 8 | 2 + 5: 10_18 10_6 · 10_26 10_31 10_42 10_50 10_7 | others | 2 + 3: 10_16 10_24 · 10_46 10_47 10_48 |
+
+- Egg Sandwich has one best split. Mushrooms has 6 tied best splits and Pinwheels 2; the seed picked one.
+- Half 2 holds 4 normal and 10 erroneous recordings across the two test recipes.
+- Not stratified on dish outcome (unknown until the videos are watched); the split is not redrawn to fix that.
 
 ## What B sees
 
@@ -91,9 +92,7 @@ recording's frames, with the evidence frame named in `note`. Claude proposes, Zi
 
 ## Order of work and what needs your OK
 
-0. **Your review of the A lists** (`labels/subgoal_review_*.csv`, currently empty). The approved protocol says no
-   error file of activity 1 or 20 is opened before it. B needs those files, so step 4 waits on the review, or on
-   your explicit OK to skip it.
+0. Review of the A lists: skipped by Zilu (recorded in the plan and in limitations).
 1. Split script and split file: commit (no error file, no video).
 2. **Ask before downloading:** 360p GoPro videos of all 32 recordings, 1.20 GB + 2.05 GB = 3.25 GB, after
    `df -h /projects/MCADS`. Both halves are needed: half 1 for B's consequences, half 2 for judging.
@@ -111,8 +110,8 @@ recording's frames, with the evidence frame named in `note`. Claude proposes, Zi
   points.
 - **The proposer isn't blind to method.** Hiding method ids helps Zilu's check, but Claude has seen both lists and
   writes B's prompt. That is why every proposal names its evidence frame and Zilu checks it.
-- **Same recipe, same annotators.** Half 1 and half 2 share recipe, kitchens and some cooks (person ids repeat), so
-  B's mistakes may be the very mistakes half 2 repeats. This measures within-recipe transfer, not transfer to a new
+- **Same recipe, same annotators.** Half 1 and half 2 share recipe, kitchens and annotators (not cooks: the split is
+  by person), so B's mistakes may still be the kinds of mistakes half 2 repeats. This measures within-recipe transfer, not transfer to a new
   task.
 - **B gets more text.** A longer list can raise coverage and lower necessity; length is reported for that reason.
 - **One split.** With a fixed seed and no repeats, a different split could change the result. A second seed is
