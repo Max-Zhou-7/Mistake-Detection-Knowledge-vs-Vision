@@ -162,3 +162,33 @@ Zilu checks. Files: `labels/small_test_judgments_fold<f>.csv`, keys in `labels/s
 - **B gets more text.** A longer list can raise coverage and lower necessity; length is reported for that reason.
 - **One split.** With a fixed seed and no repeats, a different split could change the result. A second seed is
   possible later but not planned.
+
+## Results (2026-12-10; judgments `proposed`, not yet checked by Zilu)
+
+Judged by two fresh subagents (fold 1: half 2, 236 rows; fold 2: half 1, 324 rows), committed unedited. Full
+per-recording table: `docs/small_test_results_raw.md` (`scripts/score_small_test.py`). Ranges: uncertain counted as
+met / as not met.
+
+| Method | Necessity (11 normals) | Coverage (5 failed dishes) | Fine-dish erroneous flagged (14) | Length (fold 1 / fold 2) |
+|---|---|---|---|---|
+| A | 10-0 | 4-5 | 5-13 | 18 / 18 |
+| B | 11-1 | 4-5 | 6-13 | 17 / 19 |
+
+- **No clear difference.** Within the uncertainty ranges the two methods tie on both scores. Uncertain judgments
+  dominate necessity: every normal recording has at least one uncertain condition under both methods.
+- **Necessity, clear breaks:** A's `cheese_melted` is not met in normal 1_25 (cheese strands still distinct); B has
+  no clear break on any normal.
+- **Coverage, clear breaks:** both methods clearly catch 1_136, 1_143, 20_26 and 20_32; neither clearly catches
+  1_28 (only `cheese_melted`, uncertain).
+- **Does the break touch the failed part?** (not part of the coverage score, by eye from the table) 20_26 and 20_32
+  failed for pale, unbrowned mushrooms. A's clear breaks include `mushrooms_cooked_safe`; B's clear breaks are
+  `shallot_cooked`/`vinegar_incorporated` and `dish_seasoned`, while its `mushrooms_cooked` is only uncertain. So
+  under a stricter "touches the failure" coverage, B would score lower on Mushrooms.
+- **Flags on fine dishes:** A's order conditions (`vinegar_added_after_cooking`, `garlic_added_before_seasoning`)
+  flag 20_29, 20_44 and 20_48; B's `mushrooms_sliced` flags 20_44 and 20_48, and B's `ramekin_coated` flags 1_30
+  and 1_34 (no cooking spray), all with dishes labelled fine.
+- **Rule check:** B fold 1 Egg Sandwich has 2 number-word problems (`sandwich_closed`); not revised.
+- **Judge notes:** fold 1 used `resolved_by=earlier_frames` (not in the vocabulary) in 10 Egg Sandwich `when: end`
+  rows; fold 2 left such rows uncertain from the final step only. This judge difference makes Egg Sandwich
+  uncertain counts differ by fold. Both judges ran one `git status` against the brief (one was blocked; the other
+  showed only its own sheet as changed).

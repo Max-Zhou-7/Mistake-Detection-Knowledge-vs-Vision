@@ -138,3 +138,7 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 - **Method B's prompt was frozen after a single dev run, with a known flaw.** On Pinwheels, B v1 required a specific
   tool (floss) that a cook with a fine dish did not use, against the prompt's own guidance. B lists may over-require
   tools or methods, which would lower B's necessity. Where: `docs/small_test.md` ("B prompt: develop on Pinwheels").
+- **Small test results are dominated by uncertain judgments and are unchecked.** Necessity ranges span 0-10 of 11
+  for A and 1-11 for B, because many conditions (cheese melted, oil hot, garlic cooked, seasoning) can't be seen in
+  6 sampled frames per step at 360p. The two judges also resolved `when: end` rows differently (one from earlier
+  frames). Results are `proposed` until Zilu checks them. Where: `docs/small_test.md` ("Results").
