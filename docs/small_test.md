@@ -179,7 +179,8 @@ met / as not met.
 - **Necessity, clear breaks:** A's `cheese_melted` is not met in normal 1_25 (cheese strands still distinct); B has
   no clear break on any normal.
 - **Coverage, clear breaks:** both methods clearly catch 1_136, 1_143, 20_26 and 20_32; neither clearly catches
-  1_28 (only `cheese_melted`, uncertain).
+  1_28 (only `cheese_melted`, uncertain): its dish failed for an oversized flat egg overhanging the muffin, and
+  neither list has a condition on the egg's size or shape.
 - **Does the break touch the failed part?** (not part of the coverage score, by eye from the table) 20_26 and 20_32
   failed for pale, unbrowned mushrooms. A's clear breaks include `mushrooms_cooked_safe`; B's clear breaks are
   `shallot_cooked`/`vinegar_incorporated` and `dish_seasoned`, while its `mushrooms_cooked` is only uncertain. So
