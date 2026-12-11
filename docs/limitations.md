@@ -144,3 +144,7 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
   dedicated judge, but fold 1's eligible rows only as its own judge chose (10 of 56), so the two folds still differ
   in how hard the rule was pushed. Explained coverage rests on one text-only judge's `explains` calls (85 rows).
   Everything is `proposed` until Zilu checks it. Where: `docs/small_test.md` ("Results", "Rescore").
+- **Benchmark design (draft): recipes chosen for Timing/Temperature errors, judged by LLM subagents.** The three new
+  test recipes are the ones with the most Timing + Temperature error steps, so the benchmark over-represents errors
+  of degree; two of the five test recipes were already studied in the small test. Conditions and dish labels are
+  judged by fresh LLM subagents, checked by Zilu on a subset. Where: `docs/benchmark.md` (sections 2, 3, 6).
