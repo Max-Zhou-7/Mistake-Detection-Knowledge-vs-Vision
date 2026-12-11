@@ -138,7 +138,9 @@ new choice narrows what the results can claim (rule in CLAUDE.md, "Working rules
 - **Method B's prompt was frozen after a single dev run, with a known flaw.** On Pinwheels, B v1 required a specific
   tool (floss) that a cook with a fine dish did not use, against the prompt's own guidance. B lists may over-require
   tools or methods, which would lower B's necessity. Where: `docs/small_test.md` ("B prompt: develop on Pinwheels").
-- **Small test results are dominated by uncertain judgments and are unchecked.** Necessity ranges span 0-10 of 11
-  for A and 1-11 for B, because many conditions (cheese melted, oil hot, garlic cooked, seasoning) can't be seen in
-  6 sampled frames per step at 360p. The two judges also resolved `when: end` rows differently (one from earlier
-  frames). Results are `proposed` until Zilu checks them. Where: `docs/small_test.md` ("Results").
+- **Small test results are dominated by uncertain judgments and are unchecked.** Many conditions (cheese melted,
+  oil hot, garlic cooked, seasoning) can't be seen in 6 sampled frames per step at 360p, so necessity spans 19-1
+  (A) and 19-4 (B) of 25 fine dishes. `resolved_by=earlier_frames` was applied to all eligible fold-2 rows by a
+  dedicated judge, but fold 1's eligible rows only as its own judge chose (10 of 56), so the two folds still differ
+  in how hard the rule was pushed. Explained coverage rests on one text-only judge's `explains` calls (85 rows).
+  Everything is `proposed` until Zilu checks it. Where: `docs/small_test.md` ("Results", "Rescore").

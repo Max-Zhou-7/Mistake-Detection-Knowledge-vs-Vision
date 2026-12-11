@@ -55,6 +55,9 @@ Two judgments are kept apart:
    (e.g. a roll that stays closed through slicing shows the roll was closed enough). It then gets the resolved
    value and `resolved_by=outcome`. Judgments that were not uncertain, or could not be resolved, get
    `resolved_by=none`.
+   For a `when: end` subgoal (no later frames), an `uncertain` clip judgment may instead be resolved from earlier
+   frames of the same recording that clearly show the state, if nothing seen afterwards changes it:
+   `resolved_by=earlier_frames` (allowed by Zilu, 2026-12-11, first used in the small test).
 
 The count of cases that stay `uncertain` after resolution is reported. It estimates how often an assistant would
 have to ask the user.

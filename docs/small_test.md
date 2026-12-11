@@ -193,3 +193,40 @@ met / as not met.
   rows; fold 2 left such rows uncertain from the final step only. This judge difference makes Egg Sandwich
   uncertain counts differ by fold. Both judges ran one `git status` against the brief (one was blocked; the other
   showed only its own sheet as changed).
+
+## Rescore (Zilu, 2026-12-11; no new generation)
+
+Changes: (1) necessity over every fine dish (dish_ok=yes, normal or not), listing the conditions that fail on fine
+dishes; (2) **explained coverage**: a failed dish counts only if a broken condition explains its recorded failure
+reason; (3) `resolved_by=earlier_frames` is allowed (`docs/subgoal_framework.md`), and a fresh subagent applied it
+to fold 2's 47 `when: end` rows with an uncertain clip judgment (17 changed: 4 met, 13 borderline; 30 unchanged).
+Fold 1's judge had already used it (10 of its 56 such rows); those 56 rows were not re-examined.
+
+Explanation judgments: `labels/small_test_explains.csv`, one row per failed dish x condition of its fold (85 rows),
+by another fresh subagent that saw only the failure reason and the condition text (no frames, no judgments, no
+methods): `yes` if the condition, not met, would account for the failure or a clear part of it. Yes per dish: 1_28 0
+(no condition on the egg's size or shape), 1_136 4, 1_143 3, 20_26 2, 20_32 2 (the browning conditions).
+
+Scores (`scripts/score_small_test.py --rescore`, full tables in `docs/small_test_rescore_raw.md`). 25 fine dishes
+(11 normal + 14 erroneous), 5 failed dishes; 20_39 and 20_47 (`cant_tell`) are in neither. Ranges: uncertain counted
+as met / as not met.
+
+| Method | Necessity, fine dishes (25) | of which normal (11) | Explained coverage (5) | Length (fold 1 / fold 2) |
+|---|---|---|---|---|
+| A | 19-1 | 10-0 | 4 | 18 / 18 |
+| B | 19-4 | 11-2 | 2-4 | 17 / 19 |
+
+- **Necessity:** same upper bound (19 of 25 fine dishes meet every condition when uncertain counts as met); B has
+  fewer uncertain judgments on fine dishes. Clear failures on fine dishes:
+  - A (6 dishes): `garlic_added_before_seasoning` and `vinegar_added_after_cooking` (20_29, 20_44, 20_48), `salsa_present`
+    (1_33), `cheese_melted` (normal 1_25), `egg_over_lettuce` (1_36), `all_ingredients_present` (20_29),
+    `mushrooms_prepared_correctly` (20_44), `shallot_and_garlic_prepared` (20_48).
+  - B (6 dishes): `ramekin_coated` (1_30, 1_34), `mushrooms_sliced` (20_44, 20_48), `egg_position` (1_36),
+    `shallot_cooked` (20_29).
+  - Most uncertain-only failures come from conditions the frames can't show: A's `oil_heated`, `cheese_melted`,
+    `salsa_present`; B's `garlic_cooked`, `dish_seasoned`, `shallot_cooked`, `cheese_melted`.
+- **Explained coverage:** A clearly catches 4 of 5 (1_136, 1_143, 20_26, 20_32). B clearly catches 2 (1_136, 1_143);
+  for 20_26 and 20_32 its only explaining condition (`mushrooms_cooked`) is uncertain, so 2-4. Neither catches 1_28.
+- **Reading:** on these 32 recordings, A's blind list is at least as good as B on explained coverage and equal on
+  necessity's upper bound; B's lists are not better for having seen the other half's mistakes. Judgments are all
+  `proposed`, and 1_28's dish label is under Zilu's check (`figs/small_test/1_28_check.jpg`).
